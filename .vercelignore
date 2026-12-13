@@ -8,3 +8,6 @@
 .hallmark
 .env*
 README.md
+reel/
+scripts/
+

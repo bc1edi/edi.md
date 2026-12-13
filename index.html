@@ -41,7 +41,7 @@
       } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=xmas9">
 </head>
 <body class="pattern-grid">
   <div class="page-frame">
@@ -49,22 +49,50 @@
 
     <header id="site-header" class="site-header">
       <div class="container-shell header-inner">
-        <a href="#hero" class="brand-link" data-i18n-aria="brandAria" aria-label="edi.md, back to top">
-          <svg viewBox="0 0 120 120" shape-rendering="crispEdges" class="brand-mark" aria-hidden="true" focusable="false"><rect x="80" y="0" width="40" height="40" fill="#c73a00"/><rect x="0" y="80" width="40" height="40" fill="#c73a00"/><rect x="0" y="0" width="90" height="90" fill="#f54e00"/><rect x="30" y="30" width="90" height="90" fill="#26251e"/><rect x="20" y="20" width="80" height="80" fill="#ffffff"/><rect x="40" y="40" width="40" height="10" fill="#f54e00"/><rect x="40" y="70" width="60" height="10" fill="#26251e"/></svg>
-          <span class="brand-name">edi.md</span>
-        </a>
+        <div class="header-brand-group">
+          <a href="#hero" class="brand-link" data-i18n-aria="brandAria" aria-label="edi.md, back to top">
+            <span class="brand-mark-wrap">
+              <svg viewBox="0 0 120 120" shape-rendering="crispEdges" class="brand-mark" aria-hidden="true" focusable="false"><rect x="80" y="0" width="40" height="40" fill="#c73a00"/><rect x="0" y="80" width="40" height="40" fill="#c73a00"/><rect x="0" y="0" width="90" height="90" fill="#f54e00"/><rect x="30" y="30" width="90" height="90" fill="#26251e"/><rect x="20" y="20" width="80" height="80" fill="#ffffff"/><rect x="40" y="40" width="40" height="10" fill="#f54e00"/><rect x="40" y="70" width="60" height="10" fill="#26251e"/></svg>
+              <svg viewBox="0 0 12 9" shape-rendering="crispEdges" class="xmas-hat xmas-hat--logo" aria-hidden="true" focusable="false"><path d="M4 1h3v1h-3zM3 2h5v1h-5zM2 3h7v1h-7zM2 4h7v1h-7zM9 2h2v2h-2z" fill="#26251e"/><path d="M4 2h3v1h-3zM3 3h6v2h-6z" fill="#e63317"/><path d="M5 2h2v1h-2zM4 3h2v1h-2z" fill="#ff5a36"/><path d="M1 5h9v2h-9z" fill="#26251e"/><path d="M2 5h7v2h-7z" fill="#ffffff"/><path d="M9 3h2v2h-2z" fill="#ffffff"/></svg>
+            </span>
+            <span class="brand-name">edi.md</span>
+          </a>
+          <button type="button" class="xmas-tree-btn xmas-tree-btn--header" data-xmas-tree data-mode="twinkle" aria-label="Albero di Natale" title="Christmas tree">
+            <svg viewBox="0 0 15 19" shape-rendering="crispEdges" class="xmas-tree-svg" aria-hidden="true" focusable="false">
+              <rect class="tree-star" x="7" y="0" width="1" height="3" fill="#ffd600"/>
+              <rect class="tree-star" x="6" y="1" width="3" height="1" fill="#ffd600"/>
+              <path d="M6 3h3v2h-3zM5 5h5v2h-5zM4 7h7v2h-7zM3 9h9v2h-9zM2 11h11v2h-11zM1 13h13v2h-13z" fill="#1e8a55"/>
+              <path d="M7 3h1v12h-1zM6 5h2v2h-2zM5 7h4v2h-4zM4 9h6v2h-6zM3 11h8v2h-8zM2 13h10v2h-10z" fill="#2cc97e"/>
+              <rect x="6" y="15" width="3" height="3" fill="#8b5a2b"/>
+              <rect class="tree-bulb tree-bulb--a" x="7" y="5" width="1" height="1" fill="#f54e00"/>
+              <rect class="tree-bulb tree-bulb--b" x="5" y="8" width="1" height="1" fill="#ffd600"/>
+              <rect class="tree-bulb tree-bulb--c" x="9" y="8" width="1" height="1" fill="#28cdff"/>
+              <rect class="tree-bulb tree-bulb--d" x="4" y="11" width="1" height="1" fill="#f54e00"/>
+              <rect class="tree-bulb tree-bulb--a" x="8" y="11" width="1" height="1" fill="#ffd600"/>
+              <rect class="tree-bulb tree-bulb--b" x="10" y="12" width="1" height="1" fill="#f54e00"/>
+              <rect class="tree-bulb tree-bulb--c" x="3" y="14" width="1" height="1" fill="#28cdff"/>
+              <rect class="tree-bulb tree-bulb--d" x="7" y="14" width="1" height="1" fill="#ffd600"/>
+              <rect class="tree-bulb tree-bulb--a" x="11" y="14" width="1" height="1" fill="#28cdff"/>
+            </svg>
+          </button>
+        </div>
 
         <nav class="desktop-nav" aria-label="Primary">
           <ul>
             <li><a href="#who-we-are" class="nav-link" data-i18n="nav.who">about</a></li>
             <li><a href="#projects" class="nav-link" data-i18n="nav.projects">projects</a></li>
             <li><a href="#skills" class="nav-link" data-i18n="nav.skills">skills</a></li>
-            <li><a href="#team" class="nav-link" data-i18n="nav.team">crew</a></li>
+            <li><a href="#process" class="nav-link" data-i18n="nav.process">workflow</a></li>
             <li><a href="#contacts" class="nav-link" data-i18n="nav.contacts">contact</a></li>
           </ul>
         </nav>
 
         <div class="header-actions">
+          <button type="button" class="audio-toggle" data-audio-toggle aria-pressed="false" data-i18n-aria="cta.audioOnAria" aria-label="Enable audio">
+            <svg viewBox="0 0 11 9" shape-rendering="crispEdges" class="audio-toggle__icon audio-toggle__icon--off" aria-hidden="true" focusable="false"><path d="M4 1h1v7H4zM3 2h1v5H3zM1 3h2v3H1zM7 2h1v1H7zM9 2h1v1H9zM8 3h1v2H8zM7 5h1v1H7zM9 5h1v1H9z" fill="currentColor"/></svg>
+            <svg viewBox="0 0 11 9" shape-rendering="crispEdges" class="audio-toggle__icon audio-toggle__icon--on" aria-hidden="true" focusable="false"><path d="M4 1h1v7H4zM3 2h1v5H3zM1 3h2v3H1zM7 3h1v3H7zM9 2h1v5H9zM8 1h1v1H8zM8 7h1v1H8z" fill="currentColor"/></svg>
+          </button>
+
           <div class="lang-switch" role="group" data-i18n-aria="cta.langGroupAria" aria-label="Language">
             <button type="button" class="lang-switch__btn" data-set-lang="en" aria-pressed="true">EN</button>
             <button type="button" class="lang-switch__btn" data-set-lang="it" aria-pressed="false">IT</button>
@@ -80,6 +108,7 @@
       <div class="scroll-progress" aria-hidden="true">
         <div id="scroll-progress" class="scroll-progress__bar"></div>
       </div>
+      <div class="xmas-lights" data-xmas-lights aria-hidden="true"></div>
     </header>
 
     <div id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Main menu" hidden>
@@ -98,7 +127,6 @@
             <li><a href="#projects" class="mobile-menu__link" data-i18n="nav.projects">projects</a></li>
             <li><a href="#skills" class="mobile-menu__link" data-i18n="nav.skills">skills</a></li>
             <li><a href="#process" class="mobile-menu__link" data-i18n="nav.process">workflow</a></li>
-            <li><a href="#team" class="mobile-menu__link" data-i18n="nav.team">crew</a></li>
             <li><a href="#contacts" class="mobile-menu__link" data-i18n="nav.contacts">contact</a></li>
           </ul>
         </nav>
@@ -118,83 +146,126 @@
 
     <main id="main">
       <!-- ── 1. HERO ──────────────────────────────────────────────────── -->
-      <section id="hero" class="hero-runway" aria-labelledby="hero-title" data-collision-runway>
-        <div class="hero">
-          <div class="hero-bg" aria-hidden="true">
-            <svg viewBox="0 0 26 10" shape-rendering="crispEdges" class="hero-cloud-1 animate-drift" aria-hidden="true" focusable="false"><path d="M9 0h6v1h-6zM7 1h2v1h-2zM15 1h2v1h-2zM6 2h1v1h-1zM17 2h1v1h-1zM19 2h3v1h-3zM3 3h3v1h-3zM18 3h1v1h-1zM22 3h1v1h-1zM2 4h1v1h-1zM23 4h1v1h-1zM1 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM25 6h1v1h-1zM0 7h1v1h-1zM25 7h1v1h-1zM1 8h1v1h-1zM24 8h1v1h-1zM2 9h22v1h-22z" style="fill:var(--cloud-border)"></path><path d="M9 1h6v1h-6zM7 2h10v1h-10zM6 3h12v1h-12zM19 3h3v1h-3zM3 4h20v1h-20zM2 5h22v1h-22zM2 6h22v1h-22z" style="fill:var(--cloud)"></path><path d="M1 6h1v1h-1zM24 6h1v1h-1zM1 7h24v1h-24zM2 8h22v1h-22z" style="fill:var(--cloud-shade)"></path></svg>
-            <svg viewBox="0 0 18 8" shape-rendering="crispEdges" class="hero-cloud-2 animate-drift" aria-hidden="true" focusable="false"><path d="M5 0h4v1h-4zM3 1h2v1h-2zM9 1h2v1h-2zM12 1h2v1h-2zM2 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM15 3h2v1h-2zM0 4h1v1h-1zM17 4h1v1h-1zM0 5h1v1h-1zM17 5h1v1h-1zM1 6h1v1h-1zM16 6h1v1h-1zM2 7h14v1h-14z" style="fill:var(--cloud-border)"></path><path d="M5 1h4v1h-4zM3 2h8v1h-8zM12 2h2v1h-2zM2 3h13v1h-13zM2 4h14v1h-14z" style="fill:var(--cloud)"></path><path d="M1 4h1v1h-1zM16 4h1v1h-1zM1 5h16v1h-16zM2 6h14v1h-14z" style="fill:var(--cloud-shade)"></path></svg>
-            <svg viewBox="0 0 26 10" shape-rendering="crispEdges" class="hero-cloud-3 animate-drift" aria-hidden="true" focusable="false"><path d="M9 0h6v1h-6zM7 1h2v1h-2zM15 1h2v1h-2zM6 2h1v1h-1zM17 2h1v1h-1zM19 2h3v1h-3zM3 3h3v1h-3zM18 3h1v1h-1zM22 3h1v1h-1zM2 4h1v1h-1zM23 4h1v1h-1zM1 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM25 6h1v1h-1zM0 7h1v1h-1zM25 7h1v1h-1zM1 8h1v1h-1zM24 8h1v1h-1zM2 9h22v1h-22z" style="fill:var(--cloud-border)"></path><path d="M9 1h6v1h-6zM7 2h10v1h-10zM6 3h12v1h-12zM19 3h3v1h-3zM3 4h20v1h-20zM2 5h22v1h-22zM2 6h22v1h-22z" style="fill:var(--cloud)"></path><path d="M1 6h1v1h-1zM24 6h1v1h-1zM1 7h24v1h-24zM2 8h22v1h-22z" style="fill:var(--cloud-shade)"></path></svg>
-            <svg viewBox="0 0 18 8" shape-rendering="crispEdges" class="hero-cloud-4 animate-drift" aria-hidden="true" focusable="false"><path d="M5 0h4v1h-4zM3 1h2v1h-2zM9 1h2v1h-2zM12 1h2v1h-2zM2 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM15 3h2v1h-2zM0 4h1v1h-1zM17 4h1v1h-1zM0 5h1v1h-1zM17 5h1v1h-1zM1 6h1v1h-1zM16 6h1v1h-1zM2 7h14v1h-14z" style="fill:var(--cloud-border)"></path><path d="M5 1h4v1h-4zM3 2h8v1h-8zM12 2h2v1h-2zM2 3h13v1h-13zM2 4h14v1h-14z" style="fill:var(--cloud)"></path><path d="M1 4h1v1h-1zM16 4h1v1h-1zM1 5h16v1h-16zM2 6h14v1h-14z" style="fill:var(--cloud-shade)"></path></svg>
-            <svg viewBox="0 0 27 27" shape-rendering="crispEdges" class="hero-star-1 animate-spin-slow" aria-hidden="true" focusable="false"><path d="M11 1h5v1h-5zM10 2h1v1h-1zM16 2h1v1h-1zM9 3h1v1h-1zM17 3h1v1h-1zM8 4h1v1h-1zM18 4h1v1h-1zM8 5h1v1h-1zM18 5h1v1h-1zM4 6h5v1h-5zM18 6h5v1h-5zM3 7h1v1h-1zM9 7h1v1h-1zM17 7h1v1h-1zM23 7h1v1h-1zM2 8h1v1h-1zM9 8h1v1h-1zM17 8h1v1h-1zM24 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM16 9h1v1h-1zM25 9h1v1h-1zM1 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM25 10h1v1h-1zM1 11h1v1h-1zM11 11h5v1h-5zM25 11h1v1h-1zM1 12h1v1h-1zM11 12h1v1h-1zM15 12h1v1h-1zM25 12h1v1h-1zM1 13h1v1h-1zM10 13h2v1h-2zM15 13h2v1h-2zM25 13h1v1h-1zM2 14h1v1h-1zM9 14h2v1h-2zM11 14h1v1h-1zM15 14h1v1h-1zM16 14h2v1h-2zM24 14h1v1h-1zM3 15h1v1h-1zM6 15h3v1h-3zM11 15h5v1h-5zM18 15h3v1h-3zM23 15h1v1h-1zM4 16h2v1h-2zM13 16h1v1h-1zM21 16h2v1h-2zM4 17h1v1h-1zM13 17h1v1h-1zM22 17h1v1h-1zM4 18h1v1h-1zM13 18h1v1h-1zM22 18h1v1h-1zM4 19h1v1h-1zM13 19h1v1h-1zM22 19h1v1h-1zM4 20h1v1h-1zM13 20h1v1h-1zM22 20h1v1h-1zM4 21h1v1h-1zM13 21h1v1h-1zM22 21h1v1h-1zM5 22h1v1h-1zM13 22h1v1h-1zM21 22h1v1h-1zM6 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM20 23h1v1h-1zM7 24h5v1h-5zM15 24h5v1h-5z" style="fill:var(--secondary)"></path></svg>
-            <svg viewBox="0 0 27 27" shape-rendering="crispEdges" class="hero-star-2 animate-sway" aria-hidden="true" focusable="false"><path d="M11 1h5v1h-5zM10 2h1v1h-1zM16 2h1v1h-1zM9 3h1v1h-1zM17 3h1v1h-1zM8 4h1v1h-1zM18 4h1v1h-1zM8 5h1v1h-1zM18 5h1v1h-1zM4 6h5v1h-5zM18 6h5v1h-5zM3 7h1v1h-1zM9 7h1v1h-1zM17 7h1v1h-1zM23 7h1v1h-1zM2 8h1v1h-1zM9 8h1v1h-1zM17 8h1v1h-1zM24 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM16 9h1v1h-1zM25 9h1v1h-1zM1 10h1v1h-1zM10 10h1v1h-1zM16 10h1v1h-1zM25 10h1v1h-1zM1 11h1v1h-1zM25 11h1v1h-1zM1 12h1v1h-1zM25 12h1v1h-1zM1 13h1v1h-1zM25 13h1v1h-1zM2 14h1v1h-1zM9 14h2v1h-2zM16 14h2v1h-2zM24 14h1v1h-1zM3 15h1v1h-1zM6 15h3v1h-3zM18 15h3v1h-3zM23 15h1v1h-1zM4 16h2v1h-2zM21 16h2v1h-2zM4 17h1v1h-1zM13 17h1v1h-1zM22 17h1v1h-1zM4 18h1v1h-1zM13 18h1v1h-1zM22 18h1v1h-1zM4 19h1v1h-1zM13 19h1v1h-1zM22 19h1v1h-1zM4 20h1v1h-1zM13 20h1v1h-1zM22 20h1v1h-1zM4 21h1v1h-1zM13 21h1v1h-1zM22 21h1v1h-1zM5 22h1v1h-1zM13 22h1v1h-1zM21 22h1v1h-1zM6 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM20 23h1v1h-1zM7 24h5v1h-5zM15 24h5v1h-5z" style="fill:var(--secondary)"></path><path d="M13 10h1v1h-1zM11 11h5v1h-5zM11 12h1v1h-1zM15 12h1v1h-1zM10 13h2v1h-2zM15 13h2v1h-2zM11 14h1v1h-1zM15 14h1v1h-1zM11 15h5v1h-5zM13 16h1v1h-1z" style="fill:var(--accent)"></path></svg>
+      <section id="hero" class="hero" aria-labelledby="hero-title" data-hero-stage>
+        <div class="hero-bg" aria-hidden="true">
+          <svg viewBox="0 0 26 10" shape-rendering="crispEdges" class="hero-cloud-1 animate-drift" aria-hidden="true" focusable="false"><path d="M9 0h6v1h-6zM7 1h2v1h-2zM15 1h2v1h-2zM6 2h1v1h-1zM17 2h1v1h-1zM19 2h3v1h-3zM3 3h3v1h-3zM18 3h1v1h-1zM22 3h1v1h-1zM2 4h1v1h-1zM23 4h1v1h-1zM1 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM25 6h1v1h-1zM0 7h1v1h-1zM25 7h1v1h-1zM1 8h1v1h-1zM24 8h1v1h-1zM2 9h22v1h-22z" style="fill:var(--cloud-border)"></path><path d="M9 1h6v1h-6zM7 2h10v1h-10zM6 3h12v1h-12zM19 3h3v1h-3zM3 4h20v1h-20zM2 5h22v1h-22zM2 6h22v1h-22z" style="fill:var(--cloud)"></path><path d="M1 6h1v1h-1zM24 6h1v1h-1zM1 7h24v1h-24zM2 8h22v1h-22z" style="fill:var(--cloud-shade)"></path></svg>
+          <svg viewBox="0 0 18 8" shape-rendering="crispEdges" class="hero-cloud-2 animate-drift" aria-hidden="true" focusable="false"><path d="M5 0h4v1h-4zM3 1h2v1h-2zM9 1h2v1h-2zM12 1h2v1h-2zM2 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM15 3h2v1h-2zM0 4h1v1h-1zM17 4h1v1h-1zM0 5h1v1h-1zM17 5h1v1h-1zM1 6h1v1h-1zM16 6h1v1h-1zM2 7h14v1h-14z" style="fill:var(--cloud-border)"></path><path d="M5 1h4v1h-4zM3 2h8v1h-8zM12 2h2v1h-2zM2 3h13v1h-13zM2 4h14v1h-14z" style="fill:var(--cloud)"></path><path d="M1 4h1v1h-1zM16 4h1v1h-1zM1 5h16v1h-16zM2 6h14v1h-14z" style="fill:var(--cloud-shade)"></path></svg>
+          <svg viewBox="0 0 26 10" shape-rendering="crispEdges" class="hero-cloud-3 animate-drift" aria-hidden="true" focusable="false"><path d="M9 0h6v1h-6zM7 1h2v1h-2zM15 1h2v1h-2zM6 2h1v1h-1zM17 2h1v1h-1zM19 2h3v1h-3zM3 3h3v1h-3zM18 3h1v1h-1zM22 3h1v1h-1zM2 4h1v1h-1zM23 4h1v1h-1zM1 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM25 6h1v1h-1zM0 7h1v1h-1zM25 7h1v1h-1zM1 8h1v1h-1zM24 8h1v1h-1zM2 9h22v1h-22z" style="fill:var(--cloud-border)"></path><path d="M9 1h6v1h-6zM7 2h10v1h-10zM6 3h12v1h-12zM19 3h3v1h-3zM3 4h20v1h-20zM2 5h22v1h-22zM2 6h22v1h-22z" style="fill:var(--cloud)"></path><path d="M1 6h1v1h-1zM24 6h1v1h-1zM1 7h24v1h-24zM2 8h22v1h-22z" style="fill:var(--cloud-shade)"></path></svg>
+          <svg viewBox="0 0 18 8" shape-rendering="crispEdges" class="hero-cloud-4 animate-drift" aria-hidden="true" focusable="false"><path d="M5 0h4v1h-4zM3 1h2v1h-2zM9 1h2v1h-2zM12 1h2v1h-2zM2 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM15 3h2v1h-2zM0 4h1v1h-1zM17 4h1v1h-1zM0 5h1v1h-1zM17 5h1v1h-1zM1 6h1v1h-1zM16 6h1v1h-1zM2 7h14v1h-14z" style="fill:var(--cloud-border)"></path><path d="M5 1h4v1h-4zM3 2h8v1h-8zM12 2h2v1h-2zM2 3h13v1h-13zM2 4h14v1h-14z" style="fill:var(--cloud)"></path><path d="M1 4h1v1h-1zM16 4h1v1h-1zM1 5h16v1h-16zM2 6h14v1h-14z" style="fill:var(--cloud-shade)"></path></svg>
+          <svg viewBox="0 0 27 27" shape-rendering="crispEdges" class="hero-star-1 animate-spin-slow" aria-hidden="true" focusable="false"><path d="M11 1h5v1h-5zM10 2h1v1h-1zM16 2h1v1h-1zM9 3h1v1h-1zM17 3h1v1h-1zM8 4h1v1h-1zM18 4h1v1h-1zM8 5h1v1h-1zM18 5h1v1h-1zM4 6h5v1h-5zM18 6h5v1h-5zM3 7h1v1h-1zM9 7h1v1h-1zM17 7h1v1h-1zM23 7h1v1h-1zM2 8h1v1h-1zM9 8h1v1h-1zM17 8h1v1h-1zM24 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM16 9h1v1h-1zM25 9h1v1h-1zM1 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM25 10h1v1h-1zM1 11h1v1h-1zM11 11h5v1h-5zM25 11h1v1h-1zM1 12h1v1h-1zM11 12h1v1h-1zM15 12h1v1h-1zM25 12h1v1h-1zM1 13h1v1h-1zM10 13h2v1h-2zM15 13h2v1h-2zM25 13h1v1h-1zM2 14h1v1h-1zM9 14h2v1h-2zM11 14h1v1h-1zM15 14h1v1h-1zM16 14h2v1h-2zM24 14h1v1h-1zM3 15h1v1h-1zM6 15h3v1h-3zM11 15h5v1h-5zM18 15h3v1h-3zM23 15h1v1h-1zM4 16h2v1h-2zM13 16h1v1h-1zM21 16h2v1h-2zM4 17h1v1h-1zM13 17h1v1h-1zM22 17h1v1h-1zM4 18h1v1h-1zM13 18h1v1h-1zM22 18h1v1h-1zM4 19h1v1h-1zM13 19h1v1h-1zM22 19h1v1h-1zM4 20h1v1h-1zM13 20h1v1h-1zM22 20h1v1h-1zM4 21h1v1h-1zM13 21h1v1h-1zM22 21h1v1h-1zM5 22h1v1h-1zM13 22h1v1h-1zM21 22h1v1h-1zM6 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM20 23h1v1h-1zM7 24h5v1h-5zM15 24h5v1h-5z" style="fill:var(--secondary)"></path></svg>
+          <svg viewBox="0 0 27 27" shape-rendering="crispEdges" class="hero-star-2 animate-sway" aria-hidden="true" focusable="false"><path d="M11 1h5v1h-5zM10 2h1v1h-1zM16 2h1v1h-1zM9 3h1v1h-1zM17 3h1v1h-1zM8 4h1v1h-1zM18 4h1v1h-1zM8 5h1v1h-1zM18 5h1v1h-1zM4 6h5v1h-5zM18 6h5v1h-5zM3 7h1v1h-1zM9 7h1v1h-1zM17 7h1v1h-1zM23 7h1v1h-1zM2 8h1v1h-1zM9 8h1v1h-1zM17 8h1v1h-1zM24 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM16 9h1v1h-1zM25 9h1v1h-1zM1 10h1v1h-1zM10 10h1v1h-1zM16 10h1v1h-1zM25 10h1v1h-1zM1 11h1v1h-1zM25 11h1v1h-1zM1 12h1v1h-1zM25 12h1v1h-1zM1 13h1v1h-1zM25 13h1v1h-1zM2 14h1v1h-1zM9 14h2v1h-2zM16 14h2v1h-2zM24 14h1v1h-1zM3 15h1v1h-1zM6 15h3v1h-3zM18 15h3v1h-3zM23 15h1v1h-1zM4 16h2v1h-2zM21 16h2v1h-2zM4 17h1v1h-1zM13 17h1v1h-1zM22 17h1v1h-1zM4 18h1v1h-1zM13 18h1v1h-1zM22 18h1v1h-1zM4 19h1v1h-1zM13 19h1v1h-1zM22 19h1v1h-1zM4 20h1v1h-1zM13 20h1v1h-1zM22 20h1v1h-1zM4 21h1v1h-1zM13 21h1v1h-1zM22 21h1v1h-1zM5 22h1v1h-1zM13 22h1v1h-1zM21 22h1v1h-1zM6 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM20 23h1v1h-1zM7 24h5v1h-5zM15 24h5v1h-5z" style="fill:var(--secondary)"></path><path d="M13 10h1v1h-1zM11 11h5v1h-5zM11 12h1v1h-1zM15 12h1v1h-1zM10 13h2v1h-2zM15 13h2v1h-2zM11 14h1v1h-1zM15 14h1v1h-1zM11 15h5v1h-5zM13 16h1v1h-1z" style="fill:var(--accent)"></path></svg>
+          <div class="xmas-sleigh" aria-hidden="true">
+            <svg viewBox="0 0 36 12" shape-rendering="crispEdges" class="xmas-sleigh__svg" aria-hidden="true" focusable="false">
+              <!-- Gold sparkle trail -->
+              <rect x="0" y="7" width="1" height="1" fill="#ffd600" opacity="0.55"/>
+              <rect x="3" y="5" width="1" height="1" fill="#f54e00" opacity="0.65"/>
+              <rect x="6" y="7" width="1" height="1" fill="#ffd600" opacity="0.85"/>
+              <!-- Mini pixel sleigh + Santa -->
+              <rect x="9" y="8" width="9" height="1" fill="#26251e"/>
+              <rect x="10" y="9" width="8" height="1" fill="#ffd600"/>
+              <rect x="10" y="5" width="7" height="3" fill="#e63317"/>
+              <rect x="11" y="3" width="3" height="2" fill="#e63317"/>
+              <rect x="12" y="2" width="2" height="1" fill="#ffffff"/>
+              <rect x="14" y="4" width="2" height="2" fill="#2cc97e"/>
+              <!-- Reins -->
+              <rect x="17" y="6" width="6" height="1" fill="#26251e" opacity="0.55"/>
+              <!-- Reindeer 1 -->
+              <rect x="23" y="5" width="4" height="2" fill="#26251e"/>
+              <rect x="26" y="3" width="2" height="2" fill="#26251e"/>
+              <rect x="26" y="2" width="1" height="1" fill="#26251e"/>
+              <rect x="23" y="7" width="1" height="2" fill="#26251e"/>
+              <rect x="26" y="7" width="1" height="2" fill="#26251e"/>
+              <!-- Lead reindeer (Rudolph red pixel nose!) -->
+              <rect x="29" y="4" width="4" height="2" fill="#26251e"/>
+              <rect x="32" y="2" width="2" height="2" fill="#26251e"/>
+              <rect x="32" y="1" width="1" height="1" fill="#26251e"/>
+              <rect x="34" y="3" width="1" height="1" fill="#f54e00"/>
+              <rect x="29" y="6" width="1" height="2" fill="#26251e"/>
+              <rect x="32" y="6" width="1" height="2" fill="#26251e"/>
+            </svg>
           </div>
+        </div>
 
-          <div class="container-shell hero-center">
-            <p class="hero-badge">
-              <span class="hero-badge__dot" aria-hidden="true"></span>
-              vibecoder · orchestrator · enthusiast
-            </p>
+        <div class="container-shell hero-center">
+          <p class="hero-badge" data-platform="badge">
+            <span class="hero-badge__dot" aria-hidden="true"></span>
+            vibecoder · orchestrator · enthusiast
+          </p>
 
-            <h1 id="hero-title" class="hero-title">
-              <span class="sr-only" data-i18n="hero.srTitle">Vibe first, code follows</span>
-              <span aria-hidden="true" class="hero-title__line1"><span class="hero-char" style="animation-delay:60ms">V</span><span class="hero-char" style="animation-delay:95ms">I</span><span class="hero-char" style="animation-delay:130ms">B</span><span class="hero-char" style="animation-delay:165ms">E</span><span class="hero-char--space"></span><span class="hero-char" style="animation-delay:235ms">F</span><span class="hero-char" style="animation-delay:270ms">I</span><span class="hero-char" style="animation-delay:305ms">R</span><span class="hero-char" style="animation-delay:340ms">S</span><span class="hero-char" style="animation-delay:375ms">T</span></span>
-              <span aria-hidden="true" class="hero-title__line2"><span class="hero-char" style="animation-delay:240ms">C</span><span class="hero-char" style="animation-delay:272ms">O</span><span class="hero-char" style="animation-delay:304ms">D</span><span class="hero-char" style="animation-delay:336ms">E</span><span class="hero-char--space"></span><span class="hero-char" style="animation-delay:400ms">F</span><span class="hero-char" style="animation-delay:432ms">O</span><span class="hero-char" style="animation-delay:464ms">L</span><span class="hero-char" style="animation-delay:496ms">L</span><span class="hero-char" style="animation-delay:528ms">O</span><span class="hero-char" style="animation-delay:560ms">W</span><span class="hero-char" style="animation-delay:592ms">S</span></span>
-            </h1>
+          <h1 id="hero-title" class="hero-title">
+            <span class="sr-only" data-i18n="hero.srTitle">Vibe first, code follows</span>
+            <span aria-hidden="true" class="hero-title__line1" data-platform="line1"><span class="hero-char" style="animation-delay:60ms">V</span><span class="hero-char" style="animation-delay:95ms">I</span><span class="hero-char" style="animation-delay:130ms">B</span><span class="hero-char" style="animation-delay:165ms">E</span><span class="hero-char--space"></span><span class="hero-char" style="animation-delay:235ms">F</span><span class="hero-char" style="animation-delay:270ms">I</span><span class="hero-char" style="animation-delay:305ms">R</span><span class="hero-char" style="animation-delay:340ms">S</span><span class="hero-char" style="animation-delay:375ms">T</span></span>
+            <span aria-hidden="true" class="hero-title__line2" data-platform="line2"><span class="hero-char" style="animation-delay:240ms">C</span><span class="hero-char" style="animation-delay:272ms">O</span><span class="hero-char" style="animation-delay:304ms">D</span><span class="hero-char" style="animation-delay:336ms">E</span><span class="hero-char--space"></span><span class="hero-char" style="animation-delay:400ms">F</span><span class="hero-char" style="animation-delay:432ms">O</span><span class="hero-char" style="animation-delay:464ms">L</span><span class="hero-char" style="animation-delay:496ms">L</span><span class="hero-char" style="animation-delay:528ms">O</span><span class="hero-char" style="animation-delay:560ms">W</span><span class="hero-char" style="animation-delay:592ms">S</span></span>
+          </h1>
 
-            <p class="hero-sub" data-i18n="hero.sub">human direction, autonomous execution</p>
+          <p class="hero-sub" data-i18n="hero.sub">human direction, autonomous execution</p>
 
-            <div class="hero-ctas">
-              <a href="#contacts" class="pixel-btn pixel-btn--lg"><span data-i18n="cta.talk">let's talk!</span> <svg viewBox="0 0 8 7" shape-rendering="crispEdges" class="pixel-arrow" aria-hidden="true" focusable="false"><path d="M4 0h1v1h-1zM4 1h2v1h-2zM0 2h7v1h-7zM0 3h8v1h-8zM0 4h7v1h-7zM4 5h2v1h-2zM4 6h1v1h-1z" style="fill:currentColor"></path></svg></a>
-              <a href="#projects" class="inline-cta"><span data-i18n="hero.explore">explore projects</span> <svg viewBox="0 0 8 7" shape-rendering="crispEdges" class="pixel-arrow" aria-hidden="true" focusable="false"><path d="M4 0h1v1h-1zM4 1h2v1h-2zM0 2h7v1h-7zM0 3h8v1h-8zM0 4h7v1h-7zM4 5h2v1h-2zM4 6h1v1h-1z" style="fill:currentColor"></path></svg></a>
-            </div>
+          <div class="hero-ctas">
+            <a href="#contacts" class="pixel-btn pixel-btn--lg xmas-cta-wrap" data-platform="cta-talk"><span data-i18n="cta.talk">let's talk!</span> <svg viewBox="0 0 8 7" shape-rendering="crispEdges" class="pixel-arrow" aria-hidden="true" focusable="false"><path d="M4 0h1v1h-1zM4 1h2v1h-2zM0 2h7v1h-7zM0 3h8v1h-8zM0 4h7v1h-7zM4 5h2v1h-2zM4 6h1v1h-1z" style="fill:currentColor"></path></svg><svg viewBox="0 0 11 9" shape-rendering="crispEdges" class="xmas-cta-bow" aria-hidden="true" focusable="false"><path d="M1 1h3v1h1v1h1V2h1V1h3v3H9v1H7v1h2v2H7V7H6v1H5V7H4v1H2V6h2V5H2V4H1V1z" fill="#26251e"/><path d="M2 2h2v2H2V2zM7 2h2v2H7V2zM4 3h3v2H4V3zM3 6h2v1H3V6zM6 6h2v1H6V6z" fill="#2cc97e"/><path d="M5 3h1v2H5V3z" fill="#ffd600"/></svg></a>
+            <a href="#projects" class="inline-cta" data-platform="cta-explore"><span data-i18n="hero.explore">explore projects</span> <svg viewBox="0 0 8 7" shape-rendering="crispEdges" class="pixel-arrow" aria-hidden="true" focusable="false"><path d="M4 0h1v1h-1zM4 1h2v1h-2zM0 2h7v1h-7zM0 3h8v1h-8zM0 4h7v1h-7zM4 5h2v1h-2zM4 6h1v1h-1z" style="fill:currentColor"></path></svg></a>
           </div>
+        </div>
 
-          <div class="collision-stage" data-collision-stage>
-            <div class="collision-stage__floor" aria-hidden="true"></div>
+        <div class="hero-floor-track" data-platform="floor" aria-hidden="true">
+          <div class="hero-floor-track__line"></div>
+          <button type="button" class="xmas-tree-btn xmas-tree-btn--hero" data-xmas-tree data-mode="twinkle" aria-label="Albero di Natale" title="Christmas tree">
+            <svg viewBox="0 0 21 27" shape-rendering="crispEdges" class="xmas-tree-svg xmas-tree-svg--hero" aria-hidden="true" focusable="false">
+              <!-- Pixel ink outline & gold topper star -->
+              <rect class="tree-star" x="10" y="0" width="1" height="4" fill="#ffd600"/>
+              <rect class="tree-star" x="8" y="1" width="5" height="2" fill="#ffd600"/>
+              <rect x="10" y="1" width="1" height="2" fill="#ffffff"/>
+              <!-- Crisp 2px dark outline behind pine tiers -->
+              <path d="M9 4h3v2h2v2h2v2h1v2h2v2h1v3h1v3h-4v2h-1v2H5v-2H4v-2H0v-3h1v-3h2v-2h1v-2h2V8h2V6h1z" fill="#26251e"/>
+              <!-- Evergreen pixel tiers -->
+              <path d="M9 5h3v2H9zM7 7h7v2H7zM6 9h9v2H6zM4 11h13v2H4zM3 13h15v3H3zM1 16h19v3H1z" fill="#177848"/>
+              <path d="M10 5h1v14h-1zM8 7h5v2H8zM7 9h7v2H7zM5 11h11v2H5zM4 13h13v3H4zM2 16h17v3H2z" fill="#2cc97e"/>
+              <!-- Snow accents on branches -->
+              <rect x="8" y="7" width="2" height="1" fill="#ffffff" opacity="0.9"/>
+              <rect x="13" y="9" width="2" height="1" fill="#ffffff" opacity="0.9"/>
+              <rect x="5" y="12" width="3" height="1" fill="#ffffff" opacity="0.9"/>
+              <rect x="15" y="15" width="3" height="1" fill="#ffffff" opacity="0.9"/>
+              <rect x="2" y="18" width="4" height="1" fill="#ffffff" opacity="0.9"/>
+              <!-- Trunk & mini pixel gifts under tree -->
+              <rect x="9" y="19" width="3" height="5" fill="#7c4f24"/>
+              <rect x="10" y="19" width="1" height="5" fill="#a86d38"/>
+              <!-- Left gift (orange + gold ribbon) -->
+              <rect x="3" y="20" width="5" height="4" fill="#26251e"/>
+              <rect x="4" y="21" width="3" height="3" fill="#f54e00"/>
+              <rect x="5" y="20" width="1" height="4" fill="#ffd600"/>
+              <!-- Right gift (cyan + red ribbon) -->
+              <rect x="13" y="21" width="5" height="3" fill="#26251e"/>
+              <rect x="14" y="22" width="3" height="2" fill="#28cdff"/>
+              <rect x="15" y="21" width="1" height="3" fill="#e63317"/>
+              <!-- Snow base -->
+              <rect x="2" y="24" width="17" height="2" fill="#ffffff"/>
+              <rect x="3" y="25" width="15" height="1" fill="#c9e3f2"/>
+              <!-- Twinkling pixel ornaments -->
+              <rect class="tree-bulb tree-bulb--a" x="10" y="7" width="1" height="1" fill="#f54e00"/>
+              <rect class="tree-bulb tree-bulb--b" x="8" y="10" width="1" height="1" fill="#ffd600"/>
+              <rect class="tree-bulb tree-bulb--c" x="12" y="10" width="1" height="1" fill="#28cdff"/>
+              <rect class="tree-bulb tree-bulb--d" x="6" y="13" width="1" height="1" fill="#f54e00"/>
+              <rect class="tree-bulb tree-bulb--a" x="11" y="13" width="1" height="1" fill="#ffd600"/>
+              <rect class="tree-bulb tree-bulb--b" x="15" y="13" width="1" height="1" fill="#28cdff"/>
+              <rect class="tree-bulb tree-bulb--c" x="4" y="16" width="1" height="1" fill="#ffd600"/>
+              <rect class="tree-bulb tree-bulb--d" x="9" y="17" width="1" height="1" fill="#f54e00"/>
+              <rect class="tree-bulb tree-bulb--a" x="14" y="17" width="1" height="1" fill="#28cdff"/>
+              <rect class="tree-bulb tree-bulb--b" x="17" y="17" width="1" height="1" fill="#ffd600"/>
+            </svg>
+          </button>
+        </div>
 
-            <div class="actor actor--edi" data-actor="edi">
-              <button type="button" class="mascot-btn" data-edi-tap data-i18n-aria="hero.ediAria" aria-label="Tap Edi">
-                <span class="actor__sprite actor__sprite--active"><img src="./assets/sprites/edi-stand.svg" alt="" class="pixel-sprite animate-bob" width="45" height="86"></span>
-                <span class="actor__sprite actor__sprite--fallen"><svg viewBox="0 0 36 8" shape-rendering="crispEdges" class="dizzy-stars-overlay" aria-hidden="true" focusable="false"><g class="dizzy-star dizzy-star--1"><path d="M7 1h1v1H7zM6 2h3v1H6zM7 3h1v1H7z" style="fill:#f54e00"/><path d="M7 2h1v1H7z" style="fill:#ffffff"/></g><g class="dizzy-star dizzy-star--2"><path d="M17 3h1v1h-1zM16 4h3v1h-3zM17 5h1v1h-1z" style="fill:#f7931a"/><path d="M17 4h1v1h-1z" style="fill:#fff1e6"/></g><g class="dizzy-star dizzy-star--3"><path d="M27 1h1v1h-1zM26 2h3v1h-3zM27 3h1v1h-1z" style="fill:#2cc97e"/><path d="M27 2h1v1h-1z" style="fill:#ffffff"/></g></svg><img src="./assets/sprites/edi-fallen.svg" alt="" class="pixel-sprite" width="88" height="80"></span>
-              </button>
-              <span class="mascot-bubble mascot-bubble--left" aria-hidden="true">
-                <span class="mascot-bubble__box">
-                  <span data-edi-bubble>vibe coding...</span>
-                  <span class="mascot-bubble__tail-1"></span>
-                  <span class="mascot-bubble__tail-2"></span>
-                </span>
-              </span>
-              <span class="sr-only" aria-live="polite" data-edi-live></span>
-            </div>
+        <canvas class="hero-snow-webgl" data-hero-snow aria-hidden="true"></canvas>
+        <canvas class="hero-stage-canvas" data-hero-canvas aria-hidden="true"></canvas>
 
-            <div class="collision-burst" data-collision-burst aria-hidden="true">
-              <svg viewBox="0 0 96 64" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><polygon points="48,2 58,16 78,6 72,24 94,28 76,40 88,56 64,48 54,62 44,48 22,60 28,42 4,38 24,26 10,8 34,18" fill="#fff1e6" stroke="#26251e" stroke-width="4" stroke-linejoin="miter"/><polygon points="48,10 55,21 71,14 66,27 83,30 69,38 77,50 59,44 52,55 44,44 29,52 33,39 15,36 30,27 20,16 37,23" fill="#f54e00"/><text x="48" y="38" text-anchor="middle" font-family="'Pixelify Sans', monospace" font-weight="700" font-size="22" fill="#ffffff" stroke="#14130e" stroke-width="3" paint-order="stroke">BONK!</text></svg>
-            </div>
-
-            <div class="actor actor--bitcode mascot-stage--hero" data-actor="bitcode" data-mascot-stage>
-              <div class="actor__entry">
-                <button type="button" class="mascot-btn" data-mascot-kickflip data-i18n-aria="hero.mascotAria" aria-label="Tap BITCODE">
-                  <span class="mascot-flip">
-                    <span class="actor__sprite actor__sprite--active"><img src="./assets/sprites/bitcode-parachute.svg" alt="" class="pixel-sprite" width="83" height="136"></span>
-                    <span class="actor__sprite actor__sprite--fallen"><svg viewBox="0 0 36 8" shape-rendering="crispEdges" class="dizzy-stars-overlay" aria-hidden="true" focusable="false"><g class="dizzy-star dizzy-star--1"><path d="M7 1h1v1H7zM6 2h3v1H6zM7 3h1v1H7z" style="fill:#f54e00"/><path d="M7 2h1v1H7z" style="fill:#ffffff"/></g><g class="dizzy-star dizzy-star--2"><path d="M17 3h1v1h-1zM16 4h3v1h-3zM17 5h1v1h-1z" style="fill:#f7931a"/><path d="M17 4h1v1h-1z" style="fill:#fff1e6"/></g><g class="dizzy-star dizzy-star--3"><path d="M27 1h1v1h-1zM26 2h3v1h-3zM27 3h1v1h-1z" style="fill:#2cc97e"/><path d="M27 2h1v1h-1z" style="fill:#ffffff"/></g></svg><img src="./assets/sprites/bitcode-fallen.svg" alt="" class="pixel-sprite" width="111" height="47"></span>
-                  </span>
-                </button>
-                <span class="mascot-bubble" aria-hidden="true">
-                  <span class="mascot-bubble__box">
-                    <span data-mascot-bubble>dropping in! · tap me</span>
-                    <span class="mascot-bubble__tail-1"></span>
-                    <span class="mascot-bubble__tail-2"></span>
-                  </span>
-                </span>
-              </div>
-              <span class="sr-only" aria-live="polite" data-mascot-live></span>
-            </div>
-          </div>
-
-          <div class="container-shell hero-bottom">
-            <p class="hero-bottom__desc" data-i18n="hero.desc">
-              Digital products built with code, AI agents, and human direction — between the faktotum lab, AI publishing, and Bitcoin infrastructure.
-            </p>
+        <div class="container-shell hero-bottom">
+          <p class="hero-bottom__desc" data-i18n="hero.desc">
+            Digital products built with code, AI agents, and human direction — between the faktotum lab, AI publishing, and Bitcoin infrastructure.
+          </p>
+          <div class="hero-bottom__actions">
+            <button type="button" class="hero-audio-cue" data-audio-cue>
+              <svg viewBox="0 0 11 9" shape-rendering="crispEdges" class="hero-audio-cue__icon" aria-hidden="true" focusable="false"><path d="M4 1h1v7H4zM3 2h1v5H3zM1 3h2v3H1zM7 3h1v3H7zM9 2h1v5H9zM8 1h1v1H8zM8 7h1v1H8z" fill="currentColor"/></svg>
+              <span data-i18n="hero.soundCue">sound on</span>
+            </button>
             <a href="#about" class="hero-scroll-cue"><span data-i18n="hero.scroll">scroll</span> <svg viewBox="0 0 8 7" shape-rendering="crispEdges" class="pixel-arrow" aria-hidden="true" focusable="false"><path d="M4 0h1v1h-1zM4 1h2v1h-2zM0 2h7v1h-7zM0 3h8v1h-8zM0 4h7v1h-7zM4 5h2v1h-2zM4 6h1v1h-1z" style="fill:currentColor"></path></svg></a>
           </div>
         </div>
@@ -379,7 +450,7 @@
       aria-expanded="false" aria-controls="proj-panel-addr-onlysats"
       data-accordion-trigger>
       <span class="accordion-num">02</span>
-      <span class="project-logo" aria-hidden="true"><img src="./assets/logos/onlysats.png" alt="" width="56" height="56" loading="lazy"></span>
+      <span class="project-logo" aria-hidden="true"><img src="./assets/logos/onlysats.svg" alt="" width="56" height="56" loading="lazy"></span>
       <span class="accordion-heading-wrap">
         <span class="accordion-name-row">
           <span class="accordion-name">addr1 + addr2 / OnlySats</span>
@@ -416,7 +487,7 @@
       aria-expanded="false" aria-controls="proj-panel-habilis"
       data-accordion-trigger>
       <span class="accordion-num">03</span>
-      <span class="project-logo project-logo--cover" aria-hidden="true"><img src="./assets/logos/habilis.png" alt="" width="56" height="56" loading="lazy"></span>
+      <span class="project-logo" aria-hidden="true"><img src="./assets/logos/habilis.svg" alt="" width="56" height="56" loading="lazy"></span>
       <span class="accordion-heading-wrap">
         <span class="accordion-name-row">
           <span class="accordion-name">habilis</span>
@@ -653,275 +724,170 @@
             <li data-reveal="up" data-shown="false" style="--reveal-delay:0ms">
               <article>
                 <div class="skill-card">
-                  <svg viewBox="0 0 17 10" shape-rendering="crispEdges" class="skill-card__art skill-card__art--robot animate-hop" aria-hidden="true" focusable="false"><g><path d="M0 0h1v1h-1zM16 0h1v1h-1zM1 1h1v1h-1zM15 1h1v1h-1zM2 2h1v1h-1zM14 2h1v1h-1zM2 3h13v1h-13zM2 4h1v1h-1zM14 4h1v1h-1zM2 5h1v1h-1zM14 5h1v1h-1zM2 6h1v1h-1zM14 6h1v1h-1zM2 7h1v1h-1zM14 7h1v1h-1zM2 8h1v1h-1zM14 8h1v1h-1zM2 9h13v1h-13z" style="fill:var(--ink)"></path></g><g class="animate-look"><path d="M5 5h2v1h-2zM10 5h2v1h-2zM5 6h2v1h-2zM10 6h2v1h-2z" style="fill:var(--ink)"></path></g></svg>
+                  <div class="skill-card__window">
+                    <div class="skill-card__bar">
+                      <span class="skill-card__id">
+                        <span class="skill-card__badge-icon" aria-hidden="true"><img src="./assets/logos/habilis.svg" alt="" width="16" height="16" loading="lazy"></span>
+                        <span class="skill-card__label">HABILIS</span>
+                      </span>
+                      <button type="button" class="skill-card__toggle" data-clip-toggle="habilis" data-state="playing" aria-pressed="false" aria-label="Pause Habilis clip" title="Pause Habilis clip">
+                        <span class="skill-card__dot" aria-hidden="true"></span>
+                        <svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="skill-card__icon skill-card__icon--pause" aria-hidden="true" focusable="false"><path d="M1 0h2v7h-2zM4 0h2v7h-2z" style="fill:currentColor"/></svg>
+                        <svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="skill-card__icon skill-card__icon--play" aria-hidden="true" focusable="false"><path d="M1 0h1v7h-1zM2 1h1v5h-1zM3 2h1v3h-1zM4 3h1v1h-1z" style="fill:currentColor"/></svg>
+                      </button>
+                    </div>
+                    <div class="skill-card__viewport">
+                      <video class="skill-card__video" autoplay loop muted playsinline preload="metadata" width="480" height="320" poster="./assets/clips/habilis-poster.png" data-skill-clip="habilis" aria-hidden="true">
+                        <source src="./assets/clips/habilis.webm" type="video/webm">
+                        <source src="./assets/clips/habilis.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
                   <h3 class="skill-card__title" data-i18n="skills.c1Title">AI Agents &amp; Workflows</h3>
                 </div>
                 <div class="skill-list">
+                  <span class="skill-chip">Habilis</span>
                   <span class="skill-chip">Multi-Agent Swarms</span>
                   <span class="skill-chip">CLI Agents</span>
-                  <span class="skill-chip">Deterministic Pipelines</span>
                   <span class="skill-chip">Automation</span>
                 </div>
-                <p class="skill-desc" data-i18n="skills.c1Desc">Multi-agent pipelines, custom CLIs, and deterministic automations orchestrated around your real workflow.</p>
+                <p class="skill-desc" data-i18n="skills.c1Desc">Multi-agent pipelines, custom CLIs, and repeatable automations (like the five-agent workflow behind Habilis) built around your real tasks.</p>
               </article>
             </li>
 
             <li class="skill-col--offset" data-reveal="up" data-shown="false" style="--reveal-delay:130ms">
               <article>
                 <div class="skill-card">
-                  <svg viewBox="0 0 17 7" shape-rendering="crispEdges" class="skill-card__art skill-card__art--eye" aria-hidden="true" focusable="false"><g class="animate-blink"><path d="M5 0h7v1h-7zM3 1h2v1h-2zM12 1h2v1h-2zM1 2h2v1h-2zM7 2h3v1h-3zM14 2h2v1h-2zM0 3h1v1h-1zM6 3h5v1h-5zM16 3h1v1h-1zM1 4h2v1h-2zM7 4h3v1h-3zM14 4h2v1h-2zM3 5h2v1h-2zM12 5h2v1h-2zM5 6h7v1h-7z" style="fill:var(--ink)"></path></g><g class="animate-blink-closed opacity-0"><path d="M0 3h2v1h-2zM15 3h2v1h-2zM2 4h2v1h-2zM13 4h2v1h-2zM4 5h9v1h-9zM5 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1z" style="fill:var(--ink)"></path></g></svg>
+                  <div class="skill-card__window">
+                    <div class="skill-card__bar">
+                      <span class="skill-card__id">
+                        <span class="skill-card__badge-icon" aria-hidden="true"><img src="./assets/logos/metevo.svg" alt="" width="16" height="12" loading="lazy"></span>
+                        <span class="skill-card__label">METEVO</span>
+                      </span>
+                      <button type="button" class="skill-card__toggle" data-clip-toggle="metevo" data-state="playing" aria-pressed="false" aria-label="Pause METEVO clip" title="Pause METEVO clip">
+                        <span class="skill-card__dot" aria-hidden="true"></span>
+                        <svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="skill-card__icon skill-card__icon--pause" aria-hidden="true" focusable="false"><path d="M1 0h2v7h-2zM4 0h2v7h-2z" style="fill:currentColor"/></svg>
+                        <svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="skill-card__icon skill-card__icon--play" aria-hidden="true" focusable="false"><path d="M1 0h1v7h-1zM2 1h1v5h-1zM3 2h1v3h-1zM4 3h1v1h-1z" style="fill:currentColor"/></svg>
+                      </button>
+                    </div>
+                    <div class="skill-card__viewport">
+                      <video class="skill-card__video" autoplay loop muted playsinline preload="metadata" width="480" height="320" poster="./assets/clips/metevo-poster.png" data-skill-clip="metevo" aria-hidden="true">
+                        <source src="./assets/clips/metevo.webm" type="video/webm">
+                        <source src="./assets/clips/metevo.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
                   <h3 class="skill-card__title" data-i18n="skills.c2Title">Web App &amp; MVP</h3>
                 </div>
                 <div class="skill-list">
-                  <span class="skill-chip">Next.js &amp; Static</span>
-                  <span class="skill-chip">Clickable Prototypes</span>
+                  <span class="skill-chip">METEVO</span>
+                  <span class="skill-chip">React Native &amp; Web</span>
                   <span class="skill-chip">Design Systems</span>
-                  <span class="skill-chip">Prompt to Deploy</span>
+                  <span class="skill-chip">QVAC + Go</span>
                 </div>
-                <p class="skill-desc" data-i18n="skills.c2Desc">Clickable prototypes, web apps, and bespoke design systems shipped in days with full code ownership.</p>
+                <p class="skill-desc" data-i18n="skills.c2Desc">Clickable prototypes, web and mobile MVPs like METEVO, and custom design systems shipped in days with full code ownership.</p>
               </article>
             </li>
 
             <li data-reveal="up" data-shown="false" style="--reveal-delay:260ms">
               <article>
                 <div class="skill-card">
-                  <svg viewBox="0 0 17 10" shape-rendering="crispEdges" class="skill-card__art skill-card__art--cloud animate-float" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM4 1h1v1h-1zM7 1h4v1h-4zM5 2h2v1h-2zM11 2h1v1h-1zM5 3h2v1h-2zM12 3h1v1h-1zM2 4h3v1h-3zM7 4h1v1h-1zM13 4h2v1h-2zM1 5h1v1h-1zM8 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM9 6h1v1h-1zM16 6h1v1h-1zM0 7h1v1h-1zM10 7h1v1h-1zM16 7h1v1h-1zM1 8h9v1h-9zM11 8h1v1h-1zM13 8h3v1h-3zM12 9h1v1h-1z" style="fill:var(--ink)"/></svg>
+                  <div class="skill-card__window">
+                    <div class="skill-card__bar">
+                      <span class="skill-card__id">
+                        <span class="skill-card__badge-icon" aria-hidden="true"><svg viewBox="0 0 16 10" shape-rendering="crispEdges" class="skill-card__zero-cloud" width="16" height="10" aria-hidden="true" focusable="false"><path fill="#26251e" d="M6 2h4v1h-4zM4 3h2v1h-2zM10 3h2v1h-2zM2 4h2v1h-2zM12 4h2v1h-2zM1 5h1v2h-1zM14 5h1v2h-1zM2 7h12v1h-12z"/><path fill="#f54e00" d="M3 1h2v1h-2zM4 2h2v1h-2zM5 3h2v1h-2zM6 4h2v1h-2zM7 5h2v1h-2zM8 6h2v1h-2zM9 7h2v1h-2zM10 8h2v1h-2z"/></svg></span>
+                        <span class="skill-card__label">LOCAL STACK</span>
+                      </span>
+                      <button type="button" class="skill-card__toggle" data-clip-toggle="local-ai" data-state="playing" aria-pressed="false" aria-label="Pause Local Stack clip" title="Pause Local Stack clip">
+                        <span class="skill-card__dot" aria-hidden="true"></span>
+                        <svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="skill-card__icon skill-card__icon--pause" aria-hidden="true" focusable="false"><path d="M1 0h2v7h-2zM4 0h2v7h-2z" style="fill:currentColor"/></svg>
+                        <svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="skill-card__icon skill-card__icon--play" aria-hidden="true" focusable="false"><path d="M1 0h1v7h-1zM2 1h1v5h-1zM3 2h1v3h-1zM4 3h1v1h-1z" style="fill:currentColor"/></svg>
+                      </button>
+                    </div>
+                    <div class="skill-card__viewport">
+                      <video class="skill-card__video" autoplay loop muted playsinline preload="metadata" width="480" height="320" poster="./assets/clips/local-ai-poster.png" data-skill-clip="local-ai" aria-hidden="true">
+                        <source src="./assets/clips/local-ai.webm" type="video/webm">
+                        <source src="./assets/clips/local-ai.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
                   <h3 class="skill-card__title" data-i18n="skills.c3Title">Local AI &amp; Hardware Setup</h3>
                 </div>
                 <div class="skill-list">
+                  <span class="skill-chip">Ryzen 7 · 42GB</span>
                   <span class="skill-chip">Ollama / QVAC</span>
+                  <span class="skill-chip">Pi 4 · 3.5&quot; TFT</span>
                   <span class="skill-chip">Zero Cloud</span>
-                  <span class="skill-chip">Local LLM Rigs</span>
-                  <span class="skill-chip">Self-Hosted Ops</span>
                 </div>
-                <p class="skill-desc" data-i18n="skills.c3Desc">Local LLM rigs with Ollama or QVAC, self-hosted services, and private stacks with zero mandatory cloud.</p>
+                <p class="skill-desc" data-i18n="skills.c3Desc">Local LLM rigs (Ryzen 7 8845HS, 42GB RAM, Ollama), companion Raspberry Pi 4 displays, and private self-hosted stacks with zero mandatory cloud.</p>
               </article>
             </li>
 
             <li class="skill-col--offset" data-reveal="up" data-shown="false" style="--reveal-delay:390ms">
               <article>
                 <div class="skill-card">
-                  <svg viewBox="0 0 11 12" shape-rendering="crispEdges" class="skill-card__art skill-card__art--bolt animate-heartbeat" aria-hidden="true" focusable="false"><path d="M5 0h5v1h-5zM4 1h1v1h-1zM8 1h1v1h-1zM3 2h1v1h-1zM7 2h1v1h-1zM2 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM5 4h5v1h-5zM0 5h1v1h-1zM9 5h1v1h-1zM0 6h5v1h-5zM8 6h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM2 11h2v1h-2z" style="fill:var(--ink)"/></svg>
+                  <div class="skill-card__window">
+                    <div class="skill-card__bar">
+                      <span class="skill-card__id">
+                        <span class="skill-card__badge-icon" aria-hidden="true"><img src="./assets/logos/bitcode.svg" alt="" width="16" height="16" loading="lazy"></span>
+                        <span class="skill-card__label">BITCODE</span>
+                      </span>
+                      <button type="button" class="skill-card__toggle" data-clip-toggle="bitcode" data-state="playing" aria-pressed="false" aria-label="Pause Bitcode clip" title="Pause Bitcode clip">
+                        <span class="skill-card__dot" aria-hidden="true"></span>
+                        <svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="skill-card__icon skill-card__icon--pause" aria-hidden="true" focusable="false"><path d="M1 0h2v7h-2zM4 0h2v7h-2z" style="fill:currentColor"/></svg>
+                        <svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="skill-card__icon skill-card__icon--play" aria-hidden="true" focusable="false"><path d="M1 0h1v7h-1zM2 1h1v5h-1zM3 2h1v3h-1zM4 3h1v1h-1z" style="fill:currentColor"/></svg>
+                      </button>
+                    </div>
+                    <div class="skill-card__viewport">
+                      <video class="skill-card__video" autoplay loop muted playsinline preload="metadata" width="480" height="320" poster="./assets/clips/bitcode-poster.png" data-skill-clip="bitcode" aria-hidden="true">
+                        <source src="./assets/clips/bitcode.webm" type="video/webm">
+                        <source src="./assets/clips/bitcode.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
                   <h3 class="skill-card__title" data-i18n="skills.c4Title">Bitcoin / Lightning Tools</h3>
                 </div>
                 <div class="skill-list">
+                  <span class="skill-chip">Bitcode</span>
                   <span class="skill-chip">Lightning &amp; RGB</span>
-                  <span class="skill-chip">Nodes &amp; On-Chain</span>
                   <span class="skill-chip">Cashu &amp; WDK</span>
                   <span class="skill-chip">Code-Enforced Caps</span>
                 </div>
-                <p class="skill-desc" data-i18n="skills.c4Desc">Lightning, RGB, Cashu, and on-chain tooling wired into agents with explicit approval and code-enforced limits.</p>
+                <p class="skill-desc" data-i18n="skills.c4Desc">Lightning, RGB, Cashu, and on-chain tools like Bitcode wired into agents with explicit approval and code-enforced spending limits.</p>
               </article>
             </li>
           </ul>
         </div>
       </section>
 
-      <!-- ── 7. PROCESS / WORKFLOW LEVELS ─────────────────────────────── -->
-      <section id="process" class="process-section section-dark" aria-labelledby="process-title">
-        <svg viewBox="0 0 360 8" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" class="jagged-top" aria-hidden="true" focusable="false"><path d="M0 5h1v3h-1zM1 6h1v2h-1zM2 7h1v1h-1zM3 6h1v2h-1zM4 5h1v3h-1zM5 4h3v4h-3zM8 3h2v5h-2zM10 4h1v4h-1zM11 3h1v5h-1zM12 4h1v4h-1zM13 2h1v6h-1zM14 5h2v3h-2zM16 4h2v4h-2zM18 3h3v5h-3zM21 4h2v4h-2zM23 3h1v5h-1zM24 2h1v6h-1zM25 4h1v4h-1zM26 5h1v3h-1zM27 4h1v4h-1zM28 3h3v5h-3zM31 4h1v4h-1zM32 3h1v5h-1zM33 2h1v6h-1zM34 1h1v7h-1zM35 3h4v5h-4zM39 4h1v4h-1zM40 5h1v3h-1zM41 4h1v4h-1zM42 5h1v3h-1zM43 4h2v4h-2zM45 3h1v5h-1zM46 4h1v4h-1zM47 5h1v3h-1zM48 4h1v4h-1zM49 5h4v3h-4zM53 6h1v2h-1zM54 7h1v1h-1zM55 6h3v2h-3zM58 7h2v1h-2zM60 6h2v2h-2zM62 7h4v1h-4zM66 6h1v2h-1zM67 5h1v3h-1zM68 6h1v2h-1zM69 7h3v1h-3zM72 6h1v2h-1zM73 7h1v1h-1zM74 4h1v4h-1zM75 7h2v1h-2zM77 6h2v2h-2zM79 7h13v1h-13zM92 6h2v2h-2zM94 7h1v1h-1zM95 6h2v2h-2zM97 7h1v1h-1zM98 6h1v2h-1zM99 7h4v1h-4zM103 6h1v2h-1zM104 7h3v1h-3zM107 6h1v2h-1zM108 7h1v1h-1zM109 6h1v2h-1zM110 5h3v3h-3zM113 6h4v2h-4zM117 7h2v1h-2zM119 6h1v2h-1zM120 2h1v6h-1zM121 5h1v3h-1zM122 6h3v2h-3zM125 7h1v1h-1zM126 6h1v2h-1zM127 7h1v1h-1zM128 3h1v5h-1zM129 6h1v2h-1zM130 5h1v3h-1zM131 4h1v4h-1zM132 5h1v3h-1zM133 2h1v6h-1zM134 5h2v3h-2zM136 6h3v2h-3zM139 7h3v1h-3zM142 6h1v2h-1zM143 7h2v1h-2zM145 6h1v2h-1zM146 7h1v1h-1zM147 6h1v2h-1zM148 5h1v3h-1zM149 4h3v4h-3zM152 5h1v3h-1zM153 6h2v2h-2zM155 7h4v1h-4zM159 6h4v2h-4zM163 5h2v3h-2zM165 6h3v2h-3zM168 7h1v1h-1zM169 6h2v2h-2zM171 7h2v1h-2zM173 6h1v2h-1zM174 4h1v4h-1zM175 6h3v2h-3zM178 5h1v3h-1zM179 4h1v4h-1zM180 3h1v5h-1zM181 4h1v4h-1zM182 3h4v5h-4zM186 4h1v4h-1zM187 3h2v5h-2zM189 4h1v4h-1zM190 3h2v5h-2zM192 4h1v4h-1zM193 5h1v3h-1zM194 4h1v4h-1zM195 3h3v5h-3zM198 4h1v4h-1zM199 3h1v5h-1zM200 2h1v6h-1zM201 4h2v4h-2zM203 5h1v3h-1zM204 6h3v2h-3zM207 5h1v3h-1zM208 4h1v4h-1zM209 3h4v5h-4zM213 4h1v4h-1zM214 5h1v3h-1zM215 6h2v2h-2zM217 7h2v1h-2zM219 6h2v2h-2zM221 5h3v3h-3zM224 4h3v4h-3zM227 3h9v5h-9zM236 4h2v4h-2zM238 5h1v3h-1zM239 4h2v4h-2zM241 3h2v5h-2zM243 0h1v8h-1zM244 1h1v7h-1zM245 3h1v5h-1zM246 2h1v6h-1zM247 1h1v7h-1zM248 5h1v3h-1zM249 6h1v2h-1zM250 5h1v3h-1zM251 6h4v2h-4zM255 7h6v1h-6zM261 6h3v2h-3zM264 5h4v3h-4zM268 4h2v4h-2zM270 5h3v3h-3zM273 4h1v4h-1zM274 3h1v5h-1zM275 1h1v7h-1zM276 3h3v5h-3zM279 4h1v4h-1zM280 3h1v5h-1zM281 6h1v2h-1zM282 4h1v4h-1zM283 7h2v1h-2zM285 6h1v2h-1zM286 5h1v3h-1zM287 6h2v2h-2zM289 5h3v3h-3zM292 6h2v2h-2zM294 7h5v1h-5zM299 3h1v5h-1zM300 5h1v3h-1zM301 6h2v2h-2zM303 5h3v3h-3zM306 6h2v2h-2zM308 5h2v3h-2zM310 4h1v4h-1zM311 3h1v5h-1zM312 6h2v2h-2zM314 7h1v1h-1zM315 4h1v4h-1zM316 7h2v1h-2zM318 6h2v2h-2zM320 5h1v3h-1zM321 4h1v4h-1zM322 7h3v1h-3zM325 6h4v2h-4zM329 7h1v1h-1zM330 6h2v2h-2zM332 5h2v3h-2zM334 4h1v4h-1zM335 5h2v3h-2zM337 6h1v2h-1zM338 7h1v1h-1zM339 6h1v2h-1zM340 7h1v1h-1zM341 6h3v2h-3zM344 7h1v1h-1zM345 6h1v2h-1zM346 5h1v3h-1zM347 6h1v2h-1zM348 5h1v3h-1zM349 6h2v2h-2zM351 5h1v3h-1zM352 6h2v2h-2zM354 7h1v1h-1zM355 5h1v3h-1zM356 6h3v2h-3zM359 5h1v3h-1z" style="fill:var(--ink)"></path></svg>
-
-        <div class="container-shell">
+      <!-- ── 7. PROCESS / FROM IDEA TO DEPLOY (MARQUEE RIBBONS) ──────── -->
+      <section id="process" class="process-section" aria-labelledby="process-title">
+        <div class="container-shell process-header">
           <p class="process-eyebrow" data-i18n="process.eyebrow">how a project ships</p>
           <h2 id="process-title" class="process-title" data-i18n-html="process.title">from idea to <span>deploy</span></h2>
           <p class="process-lead" data-i18n="process.lead">
-            Four clear levels to turn a raw brief into working software — fast feedback loops, zero bureaucracy, full ownership.
+            Four clear steps to turn a raw brief into working software — fast feedback loops, zero bureaucracy, full ownership.
           </p>
+        </div>
 
-          <ol id="process-grid" class="process-grid">
-            <li>
-              <article class="level-card">
-                <div class="level-card__top">
-                  <span class="level-card__num" data-i18n="process.lv1">level 01</span>
-                  <span class="level-badge" aria-hidden="true"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" class="level-badge__lock" aria-hidden="true" focusable="false"><path d="M2 0h5v1h-5zM1 1h1v1h-1zM7 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM0 3h9v1h-9zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM0 7h1v1h-1zM8 7h1v1h-1zM0 8h9v1h-9z" style="fill:#8a8a8a"></path></svg><svg viewBox="0 0 8 6" shape-rendering="crispEdges" class="level-badge__check" aria-hidden="true" focusable="false"><path d="M7 0h1v1h-1zM6 1h2v1h-2zM0 2h1v1h-1zM5 2h2v1h-2zM0 3h2v1h-2zM4 3h2v1h-2zM1 4h4v1h-4zM2 5h2v1h-2z" style="fill:var(--secondary)"></path></svg><span data-level-state>locked</span></span>
-                </div>
-                <div class="level-tile" aria-hidden="true"><svg viewBox="0 0 11 11" shape-rendering="crispEdges" class="level-anim-egg" aria-hidden="true" focusable="false"><path d="M4 0h3v1h-3zM3 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM8 2h1v1h-1zM1 3h1v1h-1zM9 3h1v1h-1zM1 4h1v1h-1zM9 4h1v1h-1zM0 5h1v1h-1zM10 5h1v1h-1zM0 6h1v1h-1zM10 6h1v1h-1zM0 7h1v1h-1zM10 7h1v1h-1zM0 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM9 9h1v1h-1zM2 10h7v1h-7z" class="px-outline"></path><path d="M4 1h3v1h-3zM3 2h2v1h-2zM6 2h2v1h-2zM2 3h7v1h-7zM2 4h1v1h-1zM4 4h5v1h-5zM1 5h6v1h-6zM8 5h2v1h-2zM1 6h9v1h-9zM1 7h2v1h-2zM4 7h6v1h-6zM1 8h9v1h-9zM2 9h7v1h-7z" class="px-dark"></path><path d="M5 2h1v1h-1zM3 4h1v1h-1zM7 5h1v1h-1zM3 7h1v1h-1z" class="px-mid"></path></svg></div>
-                <p class="level-card__stage" data-i18n="process.s1Date">step 01 · brief</p>
-                <h3 class="level-card__title" data-i18n="process.s1Title">Idea &amp; Constraints</h3>
-                <p class="level-card__text" data-i18n="process.s1Text">We lock down the real problem, security/privacy constraints, and system architecture before a single line of code is written.</p>
-                <div class="level-card__tags">
-                  <span class="level-tag">Brief</span>
-                  <span class="level-tag">Architecture</span>
-                  <span class="level-tag">Scope</span>
-                </div>
-              </article>
-            </li>
-
-            <li>
-              <article class="level-card">
-                <div class="level-card__top">
-                  <span class="level-card__num" data-i18n="process.lv2">level 02</span>
-                  <span class="level-badge" aria-hidden="true"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" class="level-badge__lock" aria-hidden="true" focusable="false"><path d="M2 0h5v1h-5zM1 1h1v1h-1zM7 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM0 3h9v1h-9zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM0 7h1v1h-1zM8 7h1v1h-1zM0 8h9v1h-9z" style="fill:#8a8a8a"></path></svg><svg viewBox="0 0 8 6" shape-rendering="crispEdges" class="level-badge__check" aria-hidden="true" focusable="false"><path d="M7 0h1v1h-1zM6 1h2v1h-2zM0 2h1v1h-1zM5 2h2v1h-2zM0 3h2v1h-2zM4 3h2v1h-2zM1 4h4v1h-4zM2 5h2v1h-2z" style="fill:var(--secondary)"></path></svg><span data-level-state>locked</span></span>
-                </div>
-                <div class="level-tile" aria-hidden="true"><svg viewBox="0 0 11 11" shape-rendering="crispEdges" class="level-anim-hatch" aria-hidden="true" focusable="false"><path d="M4 0h3v1h-3zM3 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM8 2h1v1h-1zM1 3h1v1h-1zM9 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM0 5h3v1h-3zM4 5h1v1h-1zM6 5h1v1h-1zM8 5h3v1h-3zM0 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM0 7h1v1h-1zM10 7h1v1h-1zM0 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM9 9h1v1h-1zM2 10h7v1h-7z" class="px-outline"></path><path d="M4 1h3v1h-3zM3 2h5v1h-5zM2 3h7v1h-7zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM1 6h4v1h-4zM6 6h4v1h-4zM1 7h9v1h-9zM1 8h9v1h-9zM2 9h7v1h-7z" class="px-dark"></path></svg></div>
-                <p class="level-card__stage" data-i18n="process.s2Date">step 02 · prototype</p>
-                <h3 class="level-card__title" data-i18n="process.s2Title">Vibe &amp; Prototype</h3>
-                <p class="level-card__text" data-i18n="process.s2Text">Interactive interface or CLI spike built fast so you can click, test, and steer the product while it takes shape.</p>
-                <div class="level-card__tags">
-                  <span class="level-tag">Prototype</span>
-                  <span class="level-tag">Design System</span>
-                  <span class="level-tag">UX</span>
-                </div>
-              </article>
-            </li>
-
-            <li>
-              <article class="level-card">
-                <div class="level-card__top">
-                  <span class="level-card__num" data-i18n="process.lv3">level 03</span>
-                  <span class="level-badge" aria-hidden="true"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" class="level-badge__lock" aria-hidden="true" focusable="false"><path d="M2 0h5v1h-5zM1 1h1v1h-1zM7 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM0 3h9v1h-9zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM0 7h1v1h-1zM8 7h1v1h-1zM0 8h9v1h-9z" style="fill:#8a8a8a"></path></svg><svg viewBox="0 0 8 6" shape-rendering="crispEdges" class="level-badge__check" aria-hidden="true" focusable="false"><path d="M7 0h1v1h-1zM6 1h2v1h-2zM0 2h1v1h-1zM5 2h2v1h-2zM0 3h2v1h-2zM4 3h2v1h-2zM1 4h4v1h-4zM2 5h2v1h-2z" style="fill:var(--secondary)"></path></svg><span data-level-state>locked</span></span>
-                </div>
-                <div class="level-tile" aria-hidden="true"><svg viewBox="0 0 11 8" shape-rendering="crispEdges" class="level-anim-run" aria-hidden="true" focusable="false"><path d="M1 0h1v1h-1zM5 0h1v1h-1zM9 0h1v1h-1zM1 1h1v1h-1zM5 1h1v1h-1zM9 1h1v1h-1zM1 2h2v1h-2zM5 2h1v1h-1zM8 2h2v1h-2zM2 3h1v1h-1zM4 3h3v1h-3zM8 3h1v1h-1zM2 4h7v1h-7zM3 5h5v1h-5zM3 6h5v1h-5zM4 7h3v1h-3z" class="px-outline"></path></svg></div>
-                <p class="level-card__stage" data-i18n="process.s3Date">step 03 · build</p>
-                <h3 class="level-card__title" data-i18n="process.s3Title">Agents &amp; Code</h3>
-                <p class="level-card__text" data-i18n="process.s3Text">Multi-agent orchestration handles code, local LLM/Bitcoin integrations, and automated checks under human review.</p>
-                <div class="level-card__tags">
-                  <span class="level-tag">AI Agents</span>
-                  <span class="level-tag">CLI</span>
-                  <span class="level-tag">Local LLM</span>
-                  <span class="level-tag">Testing</span>
-                </div>
-              </article>
-            </li>
-
-            <li>
-              <article class="level-card">
-                <div class="level-card__top">
-                  <span class="level-card__num" data-i18n="process.lv4">level 04</span>
-                  <span class="level-badge" aria-hidden="true"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" class="level-badge__lock" aria-hidden="true" focusable="false"><path d="M2 0h5v1h-5zM1 1h1v1h-1zM7 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM0 3h9v1h-9zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM0 7h1v1h-1zM8 7h1v1h-1zM0 8h9v1h-9z" style="fill:#8a8a8a"></path></svg><svg viewBox="0 0 8 6" shape-rendering="crispEdges" class="level-badge__check" aria-hidden="true" focusable="false"><path d="M7 0h1v1h-1zM6 1h2v1h-2zM0 2h1v1h-1zM5 2h2v1h-2zM0 3h2v1h-2zM4 3h2v1h-2zM1 4h4v1h-4zM2 5h2v1h-2z" style="fill:var(--secondary)"></path></svg><span data-level-state>locked</span></span>
-                </div>
-                <div class="level-tile" aria-hidden="true"><svg viewBox="0 0 11 7" shape-rendering="crispEdges" class="level-anim-crown" aria-hidden="true" focusable="false"><path d="M0 0h1v1h-1zM5 0h1v1h-1zM10 0h1v1h-1zM0 1h2v1h-2zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM7 3h1v1h-1zM10 3h1v1h-1zM0 4h1v1h-1zM10 4h1v1h-1zM0 5h1v1h-1zM10 5h1v1h-1zM0 6h11v1h-11z" class="px-outline"></path><path d="M5 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM9 2h1v1h-1zM1 3h2v1h-2zM4 3h3v1h-3zM8 3h2v1h-2zM1 4h9v1h-9zM1 5h1v1h-1zM3 5h2v1h-2zM6 5h2v1h-2zM9 5h1v1h-1z" class="px-mid"></path><path d="M2 5h1v1h-1zM5 5h1v1h-1zM8 5h1v1h-1z" class="px-dark"></path></svg></div>
-                <p class="level-card__stage" data-i18n="process.s4Date">step 04 · ship</p>
-                <h3 class="level-card__title" data-i18n="process.s4Title">Deploy &amp; Ownership</h3>
-                <p class="level-card__text" data-i18n="process.s4Text">Clean handover to your server, local hardware, or production host — full repo, docs, and zero vendor lock-in.</p>
-                <div class="level-card__tags">
-                  <span class="level-tag">Deploy</span>
-                  <span class="level-tag">Self-Hosted</span>
-                  <span class="level-tag">Hand-off</span>
-                </div>
-              </article>
-            </li>
-          </ol>
-
-          <div class="xp-bar-row">
-            <div class="xp-meter" aria-hidden="true">
-              <span class="font-heading" style="font-size:0.875rem">xp</span>
-              <div id="xp-blocks" class="xp-blocks">
-                <span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span><span class="xp-block"></span>
-              </div>
-              <span id="xp-counter" class="font-heading" style="font-size:0.875rem;font-variant-numeric:tabular-nums">0/4</span>
+        <div class="marquees process-marquees" aria-label="Workflow steps">
+          <div class="ribbon ribbon--accent">
+            <div class="marquee-track">
+              <ul class="marquee-list"><li class="marquee-item"><span class="marquee-word">01 · Idea &amp; Constraints</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--ink)"></path></svg></li><li class="marquee-item"><span class="marquee-word">02 · Vibe &amp; Prototype</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--ink)"></path></svg></li><li class="marquee-item"><span class="marquee-word">03 · Agents &amp; Code</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--ink)"></path></svg></li><li class="marquee-item"><span class="marquee-word">04 · Deploy &amp; Ownership</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--ink)"></path></svg></li></ul><ul class="marquee-list" aria-hidden="true"><li class="marquee-item"><span class="marquee-word">01 · Idea &amp; Constraints</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--ink)"></path></svg></li><li class="marquee-item"><span class="marquee-word">02 · Vibe &amp; Prototype</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--ink)"></path></svg></li><li class="marquee-item"><span class="marquee-word">03 · Agents &amp; Code</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--ink)"></path></svg></li><li class="marquee-item"><span class="marquee-word">04 · Deploy &amp; Ownership</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--ink)"></path></svg></li></ul>
             </div>
-
-            <a id="xp-cta" href="#contacts" class="xp-cta">
-              <span id="xp-cta-text">start at level 01</span>
-              <svg viewBox="0 0 8 7" shape-rendering="crispEdges" class="pixel-arrow" aria-hidden="true" focusable="false"><path d="M4 0h1v1h-1zM4 1h2v1h-2zM0 2h7v1h-7zM0 3h8v1h-8zM0 4h7v1h-7zM4 5h2v1h-2zM4 6h1v1h-1z" style="fill:currentColor"></path></svg>
-            </a>
+          </div>
+          <div class="ribbon ribbon--ink">
+            <div class="marquee-track marquee-track--reverse">
+              <ul class="marquee-list"><li class="marquee-item"><span class="marquee-word">brief &amp; architecture</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--accent)"></path></svg></li><li class="marquee-item"><span class="marquee-word">clickable prototype</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--accent)"></path></svg></li><li class="marquee-item"><span class="marquee-word">multi-agent code</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--accent)"></path></svg></li><li class="marquee-item"><span class="marquee-word">automated tests</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--accent)"></path></svg></li><li class="marquee-item"><span class="marquee-word">local or cloud deploy</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--accent)"></path></svg></li><li class="marquee-item"><span class="marquee-word">full code ownership</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--accent)"></path></svg></li></ul><ul class="marquee-list" aria-hidden="true"><li class="marquee-item"><span class="marquee-word">brief &amp; architecture</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--accent)"></path></svg></li><li class="marquee-item"><span class="marquee-word">clickable prototype</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--accent)"></path></svg></li><li class="marquee-item"><span class="marquee-word">multi-agent code</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--accent)"></path></svg></li><li class="marquee-item"><span class="marquee-word">automated tests</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--accent)"></path></svg></li><li class="marquee-item"><span class="marquee-word">local or cloud deploy</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--accent)"></path></svg></li><li class="marquee-item"><span class="marquee-word">full code ownership</span><svg viewBox="0 0 7 7" shape-rendering="crispEdges" class="marquee-sparkle" aria-hidden="true" focusable="false"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z" style="fill:var(--accent)"></path></svg></li></ul>
+            </div>
           </div>
         </div>
 
-        <svg viewBox="0 0 360 8" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" class="jagged-bottom" aria-hidden="true" focusable="false"><path d="M0 6h1v2h-1zM1 7h1v1h-1zM2 6h1v2h-1zM3 7h3v1h-3zM6 5h1v3h-1zM7 6h2v2h-2zM9 5h2v3h-2zM11 6h2v2h-2zM13 5h2v3h-2zM15 6h1v2h-1zM16 5h1v3h-1zM17 6h2v2h-2zM19 7h1v1h-1zM20 6h1v2h-1zM21 7h2v1h-2zM23 6h3v2h-3zM26 7h3v1h-3zM29 6h1v2h-1zM30 7h2v1h-2zM32 4h1v4h-1zM33 6h1v2h-1zM34 7h1v1h-1zM35 6h1v2h-1zM36 5h1v3h-1zM37 4h1v4h-1zM38 3h2v5h-2zM40 4h4v4h-4zM44 3h1v5h-1zM45 0h1v8h-1zM46 4h2v4h-2zM48 5h1v3h-1zM49 4h1v4h-1zM50 5h1v3h-1zM51 6h1v2h-1zM52 7h2v1h-2zM54 6h1v2h-1zM55 5h1v3h-1zM56 4h1v4h-1zM57 3h3v5h-3zM60 1h1v7h-1zM61 3h5v5h-5zM66 1h1v7h-1zM67 3h4v5h-4zM71 4h2v4h-2zM73 3h4v5h-4zM77 4h2v4h-2zM79 3h2v5h-2zM81 4h1v4h-1zM82 5h1v3h-1zM83 4h1v4h-1zM84 5h1v3h-1zM85 6h1v2h-1zM86 5h1v3h-1zM87 4h1v4h-1zM88 5h1v3h-1zM89 6h1v2h-1zM90 5h2v3h-2zM92 4h1v4h-1zM93 1h1v7h-1zM94 5h1v3h-1zM95 6h1v2h-1zM96 7h3v1h-3zM99 6h2v2h-2zM101 5h1v3h-1zM102 4h1v4h-1zM103 5h1v3h-1zM104 6h1v2h-1zM105 5h1v3h-1zM106 6h1v2h-1zM107 5h1v3h-1zM108 6h2v2h-2zM110 5h1v3h-1zM111 4h2v4h-2zM113 3h10v5h-10zM123 0h1v8h-1zM124 3h2v5h-2zM126 4h2v4h-2zM128 3h3v5h-3zM131 4h2v4h-2zM133 3h3v5h-3zM136 4h3v4h-3zM139 3h1v5h-1zM140 4h1v4h-1zM141 5h3v3h-3zM144 4h1v4h-1zM145 3h1v5h-1zM146 4h1v4h-1zM147 3h1v5h-1zM148 4h1v4h-1zM149 3h4v5h-4zM153 1h1v7h-1zM154 3h1v5h-1zM155 4h1v4h-1zM156 5h1v3h-1zM157 4h1v4h-1zM158 3h3v5h-3zM161 4h1v4h-1zM162 3h3v5h-3zM165 1h1v7h-1zM166 3h6v5h-6zM172 4h2v4h-2zM174 2h1v6h-1zM175 5h2v3h-2zM177 2h1v6h-1zM178 6h2v2h-2zM180 7h2v1h-2zM182 6h1v2h-1zM183 7h1v1h-1zM184 6h1v2h-1zM185 5h1v3h-1zM186 6h1v2h-1zM187 4h2v4h-2zM189 6h2v2h-2zM191 5h1v3h-1zM192 4h1v4h-1zM193 3h3v5h-3zM196 4h1v4h-1zM197 5h1v3h-1zM198 4h1v4h-1zM199 3h1v5h-1zM200 4h1v4h-1zM201 3h1v5h-1zM202 4h1v4h-1zM203 5h1v3h-1zM204 4h1v4h-1zM205 5h1v3h-1zM206 6h1v2h-1zM207 5h1v3h-1zM208 6h2v2h-2zM210 7h8v1h-8zM218 6h1v2h-1zM219 3h1v5h-1zM220 6h1v2h-1zM221 5h5v3h-5zM226 4h2v4h-2zM228 3h1v5h-1zM229 4h1v4h-1zM230 3h1v5h-1zM231 4h1v4h-1zM232 5h1v3h-1zM233 2h1v6h-1zM234 6h2v2h-2zM236 7h1v1h-1zM237 6h2v2h-2zM239 7h1v1h-1zM240 6h1v2h-1zM241 5h1v3h-1zM242 6h1v2h-1zM243 3h1v5h-1zM244 5h2v3h-2zM246 4h1v4h-1zM247 3h3v5h-3zM250 4h1v4h-1zM251 5h1v3h-1zM252 4h2v4h-2zM254 5h2v3h-2zM256 4h4v4h-4zM260 5h2v3h-2zM262 4h1v4h-1zM263 3h2v5h-2zM265 2h1v6h-1zM266 3h1v5h-1zM267 4h2v4h-2zM269 2h1v6h-1zM270 6h2v2h-2zM272 7h5v1h-5zM277 6h1v2h-1zM278 5h1v3h-1zM279 4h1v4h-1zM280 3h3v5h-3zM283 1h1v7h-1zM284 3h3v5h-3zM287 1h1v7h-1zM288 4h1v4h-1zM289 0h1v8h-1zM290 3h2v5h-2zM292 4h1v4h-1zM293 3h1v5h-1zM294 5h2v3h-2zM296 6h2v2h-2zM298 5h1v3h-1zM299 4h1v4h-1zM300 5h1v3h-1zM301 6h3v2h-3zM304 5h1v3h-1zM305 6h1v2h-1zM306 7h1v1h-1zM307 6h1v2h-1zM308 5h1v3h-1zM309 6h1v2h-1zM310 5h1v3h-1zM311 6h1v2h-1zM312 7h4v1h-4zM316 6h1v2h-1zM317 7h1v1h-1zM318 6h1v2h-1zM319 2h1v6h-1zM320 6h1v2h-1zM321 7h1v1h-1zM322 4h1v4h-1zM323 6h1v2h-1zM324 5h2v3h-2zM326 4h1v4h-1zM327 5h2v3h-2zM329 6h2v2h-2zM331 7h1v1h-1zM332 6h1v2h-1zM333 5h3v3h-3zM336 6h1v2h-1zM337 7h1v1h-1zM338 6h2v2h-2zM340 7h8v1h-8zM348 6h1v2h-1zM349 5h1v3h-1zM350 4h2v4h-2zM352 3h1v5h-1zM353 1h1v7h-1zM354 4h1v4h-1zM355 3h1v5h-1zM356 4h1v4h-1zM357 3h3v5h-3z" style="fill:var(--ink)"></path></svg>
-      </section>
-
-      <!-- ── 8. TEAM / AGENT NETWORK ──────────────────────────────────── -->
-      <section id="team" class="team-section" aria-labelledby="team-title">
-        <svg viewBox="0 0 26 10" shape-rendering="crispEdges" class="team-cloud-1 animate-drift" aria-hidden="true" focusable="false"><path d="M9 0h6v1h-6zM7 1h2v1h-2zM15 1h2v1h-2zM6 2h1v1h-1zM17 2h1v1h-1zM19 2h3v1h-3zM3 3h3v1h-3zM18 3h1v1h-1zM22 3h1v1h-1zM2 4h1v1h-1zM23 4h1v1h-1zM1 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM25 6h1v1h-1zM0 7h1v1h-1zM25 7h1v1h-1zM1 8h1v1h-1zM24 8h1v1h-1zM2 9h22v1h-22z" style="fill:var(--cloud-border)"></path><path d="M9 1h6v1h-6zM7 2h10v1h-10zM6 3h12v1h-12zM19 3h3v1h-3zM3 4h20v1h-20zM2 5h22v1h-22zM2 6h22v1h-22z" style="fill:var(--cloud)"></path><path d="M1 6h1v1h-1zM24 6h1v1h-1zM1 7h24v1h-24zM2 8h22v1h-22z" style="fill:var(--cloud-shade)"></path></svg>
-        <svg viewBox="0 0 18 8" shape-rendering="crispEdges" class="team-cloud-2 animate-drift" aria-hidden="true" focusable="false"><path d="M5 0h4v1h-4zM3 1h2v1h-2zM9 1h2v1h-2zM12 1h2v1h-2zM2 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM15 3h2v1h-2zM0 4h1v1h-1zM17 4h1v1h-1zM0 5h1v1h-1zM17 5h1v1h-1zM1 6h1v1h-1zM16 6h1v1h-1zM2 7h14v1h-14z" style="fill:var(--cloud-border)"></path><path d="M5 1h4v1h-4zM3 2h8v1h-8zM12 2h2v1h-2zM2 3h13v1h-13zM2 4h14v1h-14z" style="fill:var(--cloud)"></path><path d="M1 4h1v1h-1zM16 4h1v1h-1zM1 5h16v1h-16zM2 6h14v1h-14z" style="fill:var(--cloud-shade)"></path></svg>
-
-        <div class="container-shell">
-          <div class="team-header">
-            <p class="team-eyebrow" data-i18n="team.eyebrow">choose your agent</p>
-            <h2 id="team-title" class="team-title" data-i18n="team.title">crew</h2>
-            <p class="team-lead" data-i18n="team.lead">
-              One human orchestrator and his network of agents. Each player levels up the project in a different way.
-            </p>
-          </div>
-
-          <ul class="team-grid">
-            <li data-reveal="up" data-shown="false" style="--reveal-delay:0ms">
-  <article class="player-card">
-    <div class="player-card__bar">
-      <span data-i18n="team.p1Bar">player 1</span>
-      <span class="player-card__status" data-i18n="team.ready">ready</span>
-    </div>
-    <div class="player-card__portrait"><img src="./assets/sprites/crew-edi.svg" alt="Ritratto pixel-art di Edi, orchestratore umano con felpa e laptop" class="pixel-sprite" width="135" height="258" loading="lazy"></div>
-    <div class="player-card__body">
-      <h3 class="player-card__name">Edi</h3>
-      <p class="player-card__role" data-i18n="team.p1Role">human orchestrator</p>
-      <dl class="player-stats"><div class="player-stat-row">
-  <dt data-i18n="team.p1Stat1">vision</dt>
-  <dd><span class="sr-only">10 / 10</span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span></dd>
-</div><div class="player-stat-row">
-  <dt data-i18n="team.p1Stat2">direction</dt>
-  <dd><span class="sr-only">10 / 10</span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span></dd>
-</div></dl>
-      <p class="player-move"><span data-i18n="team.moveLabel">special move:</span> <span class="player-move__copy" style="font-family:var(--font-sans);color:var(--ink)" data-i18n="team.p1Move">turns a 2am napkin sketch into a working repo before the espresso cools</span></p>
-    </div>
-  </article>
-</li>
-<li data-reveal="up" data-shown="false" style="--reveal-delay:110ms">
-  <article class="player-card">
-    <div class="player-card__bar">
-      <span data-i18n="team.p2Bar">player 2</span>
-      <span class="player-card__status" data-i18n="team.ready">ready</span>
-    </div>
-    <div class="player-card__portrait"><img src="./assets/sprites/crew-code.svg" alt="Ritratto pixel-art di AGENT: CODE" class="pixel-sprite" width="141" height="258" loading="lazy"></div>
-    <div class="player-card__body">
-      <h3 class="player-card__name">AGENT: CODE</h3>
-      <p class="player-card__role" data-i18n="team.p2Role">architecture &amp; engineering</p>
-      <dl class="player-stats"><div class="player-stat-row">
-  <dt data-i18n="team.p2Stat1">code</dt>
-  <dd><span class="sr-only">10 / 10</span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span></dd>
-</div><div class="player-stat-row">
-  <dt data-i18n="team.p2Stat2">speed</dt>
-  <dd><span class="sr-only">9 / 10</span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip "></span></dd>
-</div></dl>
-      <p class="player-move"><span data-i18n="team.moveLabel">special move:</span> <span class="player-move__copy" style="font-family:var(--font-sans);color:var(--ink)" data-i18n="team.p2Move">spawns 5 subagents, nukes boilerplate, and gets green tests on the first clean diff</span></p>
-    </div>
-  </article>
-</li>
-<li data-reveal="up" data-shown="false" style="--reveal-delay:220ms">
-  <article class="player-card">
-    <div class="player-card__bar">
-      <span data-i18n="team.p3Bar">player 3</span>
-      <span class="player-card__status" data-i18n="team.ready">ready</span>
-    </div>
-    <div class="player-card__portrait"><img src="./assets/sprites/crew-design.svg" alt="Ritratto pixel-art di AGENT: DESIGN" class="pixel-sprite" width="129" height="264" loading="lazy"></div>
-    <div class="player-card__body">
-      <h3 class="player-card__name">AGENT: DESIGN</h3>
-      <p class="player-card__role" data-i18n="team.p3Role">visual systems &amp; UI</p>
-      <dl class="player-stats"><div class="player-stat-row">
-  <dt data-i18n="team.p3Stat1">craft</dt>
-  <dd><span class="sr-only">9 / 10</span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip "></span></dd>
-</div><div class="player-stat-row">
-  <dt data-i18n="team.p3Stat2">coherence</dt>
-  <dd><span class="sr-only">10 / 10</span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span></dd>
-</div></dl>
-      <p class="player-move"><span data-i18n="team.moveLabel">special move:</span> <span class="player-move__copy" style="font-family:var(--font-sans);color:var(--ink)" data-i18n="team.p3Move">terminates generic purple SaaS gradients on sight and locks contrast to WCAG AA+</span></p>
-    </div>
-  </article>
-</li>
-<li data-reveal="up" data-shown="false" style="--reveal-delay:330ms">
-  <article class="player-card">
-    <div class="player-card__bar">
-      <span data-i18n="team.p4Bar">player 4</span>
-      <span class="player-card__status" data-i18n="team.ready">ready</span>
-    </div>
-    <div class="player-card__portrait"><img src="./assets/sprites/crew-bitcode.svg" alt="Ritratto pixel-art di BITCODE con logo B pixel" class="pixel-sprite" width="141" height="258" loading="lazy"></div>
-    <div class="player-card__body">
-      <h3 class="player-card__name">BITCODE</h3>
-      <p class="player-card__role" data-i18n="team.p4Role">cli agent · bitcoin &amp; rgb</p>
-      <dl class="player-stats"><div class="player-stat-row">
-  <dt data-i18n="team.p4Stat1">sovereignty</dt>
-  <dd><span class="sr-only">10 / 10</span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span><span aria-hidden="true" class="stat-pip stat-pip--accent"></span></dd>
-</div><div class="player-stat-row">
-  <dt data-i18n="team.p4Stat2">security</dt>
-  <dd><span class="sr-only">10 / 10</span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span><span aria-hidden="true" class="stat-pip stat-pip--secondary"></span></dd>
-</div></dl>
-      <p class="player-move"><span data-i18n="team.moveLabel">special move:</span> <span class="player-move__copy" style="font-family:var(--font-sans);color:var(--ink)" data-i18n="team.p4Move">signs Lightning &amp; RGB txs with code-enforced sat caps — 0 private keys ever leave localhost</span></p>
-    </div>
-  </article>
-</li>
-          </ul>
+        <div class="container-shell process-footer">
+          <a href="#contacts" class="pixel-btn pixel-btn--md">
+            <span data-i18n="process.cta">start from step 01</span>
+            <svg viewBox="0 0 8 7" shape-rendering="crispEdges" class="pixel-arrow" aria-hidden="true" focusable="false"><path d="M4 0h1v1h-1zM4 1h2v1h-2zM0 2h7v1h-7zM0 3h8v1h-8zM0 4h7v1h-7zM4 5h2v1h-2zM4 6h1v1h-1z" style="fill:currentColor"></path></svg>
+          </a>
         </div>
       </section>
 
@@ -962,10 +928,13 @@
             </div>
 
             <div class="mascot-stage mascot-stage--contact" data-mascot-stage>
-              <button type="button" class="mascot-btn" data-mascot-kickflip data-i18n-aria="contacts.mascotAria" aria-label="Tap AGENT: CODE">
-                <span class="mascot-flip"><img src="./assets/sprites/crew-code.svg" alt="" class="pixel-sprite" width="47" height="86"></span>
+              <button type="button" class="mascot-btn" data-mascot-kickflip data-i18n-aria="contacts.mascotAria" aria-label="Tap Edi">
+                <span class="mascot-flip mascot-flip--edi">
+                  <img src="./assets/sprites/edi-stand.png" alt="Edi" class="pixel-sprite pixel-sprite--edi" width="45" height="86">
+                  <svg viewBox="0 0 12 9" shape-rendering="crispEdges" class="xmas-hat xmas-hat--edi-contact" aria-hidden="true" focusable="false"><path d="M4 1h3v1h-3zM3 2h5v1h-5zM2 3h7v1h-7zM2 4h7v1h-7zM9 2h2v2h-2z" fill="#26251e"/><path d="M4 2h3v1h-3zM3 3h6v2h-6z" fill="#e63317"/><path d="M5 2h2v1h-2zM4 3h2v1h-2z" fill="#ff5a36"/><path d="M1 5h9v2h-9z" fill="#26251e"/><path d="M2 5h7v2h-7z" fill="#ffffff"/><path d="M9 3h2v2h-2z" fill="#ffffff"/></svg>
+                </span>
               </button>
-              <span class="mascot-bubble" aria-hidden="true">
+              <span class="mascot-bubble mascot-bubble--xl" aria-hidden="true">
                 <span class="mascot-bubble__box">
                   <span data-mascot-bubble>Psst! fill the form</span>
                   <span class="mascot-bubble__tail-1"></span>
@@ -1066,7 +1035,7 @@
                 </form>
 
                 <div id="form-success" class="form-success" tabindex="-1" role="status" hidden>
-                  <div class="form-success__mascot" aria-hidden="true"><img src="./assets/sprites/crew-code.svg" alt="" class="pixel-sprite" width="47" height="86"></div>
+                  <div class="form-success__mascot" aria-hidden="true"><img src="./assets/sprites/edi-stand.png" alt="" class="pixel-sprite" width="45" height="86"></div>
                   <h3 class="form-success__title" data-i18n="contacts.successTitle">brief ready!</h3>
                   <p class="form-success__text" data-i18n="contacts.successText">
                     Your brief is validated and ready to send. Open your pre-filled email client or draft another message.
@@ -1089,10 +1058,38 @@
 
       <div class="container-shell footer-grid">
         <div>
-          <a href="#hero" class="brand-link" data-i18n-aria="brandAria" aria-label="edi.md, back to top">
-            <svg viewBox="0 0 120 120" shape-rendering="crispEdges" class="brand-mark" aria-hidden="true" focusable="false"><rect x="80" y="0" width="40" height="40" fill="#c73a00"/><rect x="0" y="80" width="40" height="40" fill="#c73a00"/><rect x="0" y="0" width="90" height="90" fill="#f54e00"/><rect x="30" y="30" width="90" height="90" fill="#fafaf7"/><rect x="20" y="20" width="80" height="80" fill="#26251e"/><rect x="40" y="40" width="40" height="10" fill="#f54e00"/><rect x="40" y="70" width="60" height="10" fill="#fafaf7"/></svg>
-            <span class="brand-name">edi.md</span>
-          </a>
+          <div class="footer-brand-row">
+            <a href="#hero" class="brand-link" data-i18n-aria="brandAria" aria-label="edi.md, back to top">
+              <span class="brand-mark-wrap">
+                <svg viewBox="0 0 120 120" shape-rendering="crispEdges" class="brand-mark" aria-hidden="true" focusable="false"><rect x="80" y="0" width="40" height="40" fill="#c73a00"/><rect x="0" y="80" width="40" height="40" fill="#c73a00"/><rect x="0" y="0" width="90" height="90" fill="#f54e00"/><rect x="30" y="30" width="90" height="90" fill="#fafaf7"/><rect x="20" y="20" width="80" height="80" fill="#26251e"/><rect x="40" y="40" width="40" height="10" fill="#f54e00"/><rect x="40" y="70" width="60" height="10" fill="#fafaf7"/></svg>
+                <svg viewBox="0 0 12 9" shape-rendering="crispEdges" class="xmas-hat xmas-hat--logo" aria-hidden="true" focusable="false"><path d="M4 1h3v1h-3zM3 2h5v1h-5zM2 3h7v1h-7zM2 4h7v1h-7zM9 2h2v2h-2z" fill="#26251e"/><path d="M4 2h3v1h-3zM3 3h6v2h-6z" fill="#e63317"/><path d="M5 2h2v1h-2zM4 3h2v1h-2z" fill="#ff5a36"/><path d="M1 5h9v2h-9z" fill="#26251e"/><path d="M2 5h7v2h-7z" fill="#ffffff"/><path d="M9 3h2v2h-2z" fill="#ffffff"/></svg>
+              </span>
+              <span class="brand-name">edi.md</span>
+            </a>
+            <button type="button" class="xmas-tree-btn" data-xmas-tree data-mode="twinkle" aria-label="Toggle pixel Christmas tree lights" title="Christmas tree">
+              <svg viewBox="0 0 15 19" shape-rendering="crispEdges" class="xmas-tree-svg" aria-hidden="true" focusable="false">
+                <!-- Gold star -->
+                <rect class="tree-star" x="7" y="0" width="1" height="3" fill="#ffd600"/>
+                <rect class="tree-star" x="6" y="1" width="3" height="1" fill="#ffd600"/>
+                <!-- Pixel evergreen tiers -->
+                <path d="M6 3h3v2h-3zM5 5h5v2h-5zM4 7h7v2h-7zM3 9h9v2h-9zM2 11h11v2h-11zM1 13h13v2h-13z" fill="#1e8a55"/>
+                <path d="M7 3h1v12h-1zM6 5h2v2h-2zM5 7h4v2h-4zM4 9h6v2h-6zM3 11h8v2h-8zM2 13h10v2h-10z" fill="#2cc97e"/>
+                <!-- Trunk -->
+                <rect x="6" y="15" width="3" height="3" fill="#8b5a2b"/>
+                <rect x="4" y="18" width="7" height="1" fill="#ffffff" opacity="0.85"/>
+                <!-- Ornaments / twinkling lights -->
+                <rect class="tree-bulb tree-bulb--a" x="7" y="5" width="1" height="1" fill="#f54e00"/>
+                <rect class="tree-bulb tree-bulb--b" x="5" y="8" width="1" height="1" fill="#ffd600"/>
+                <rect class="tree-bulb tree-bulb--c" x="9" y="8" width="1" height="1" fill="#28cdff"/>
+                <rect class="tree-bulb tree-bulb--d" x="4" y="11" width="1" height="1" fill="#f54e00"/>
+                <rect class="tree-bulb tree-bulb--a" x="8" y="11" width="1" height="1" fill="#ffd600"/>
+                <rect class="tree-bulb tree-bulb--b" x="10" y="12" width="1" height="1" fill="#f54e00"/>
+                <rect class="tree-bulb tree-bulb--c" x="3" y="14" width="1" height="1" fill="#28cdff"/>
+                <rect class="tree-bulb tree-bulb--d" x="7" y="14" width="1" height="1" fill="#ffd600"/>
+                <rect class="tree-bulb tree-bulb--a" x="11" y="14" width="1" height="1" fill="#28cdff"/>
+              </svg>
+            </button>
+          </div>
           <p class="footer-bio" data-i18n="footer.bio">
             Vibecoder, orchestrator, enthusiast. Digital products built with code, AI agents, and human direction.
           </p>
@@ -1105,7 +1102,6 @@
             <li><a href="#projects" class="footer-link" data-i18n="nav.projects">projects</a></li>
             <li><a href="#skills" class="footer-link" data-i18n="nav.skills">skills</a></li>
             <li><a href="#process" class="footer-link" data-i18n="nav.process">workflow</a></li>
-            <li><a href="#team" class="footer-link" data-i18n="nav.team">crew</a></li>
             <li><a href="#contacts" class="footer-link" data-i18n="nav.contacts">contact</a></li>
           </ul>
         </nav>
@@ -1164,6 +1160,8 @@
     </aside>
   </div>
 
-  <script src="./app.js" defer></script>
+  <script type="module" src="./hero-snow-three.js?v=xmas9"></script>
+  <script src="./hero-audio.js?v=xmas9" defer></script>
+  <script src="./app.js?v=xmas9" defer></script>
 </body>
 </html>
