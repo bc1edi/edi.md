@@ -1,0 +1,132 @@
+{
+  "updated": "2026-12-14",
+  "license": "Free Download · 0% Copyright · Local Open Synth Orchestra",
+  "comingSoon": {
+    "en": "+ new Xmas sheet-music covers dropping all December",
+    "it": "+ nuove cover natalizie da spartiti in arrivo tutto dicembre"
+  },
+  "tracks": [
+    {
+      "num": "01",
+      "id": "waltz-of-the-nodes",
+      "title": "Waltz of the Nodes",
+      "file": "waltz_of_the_nodes.mid",
+      "subtitle": "Waltz of the Flowers · Celesta & Harp",
+      "duration": "1:00",
+      "key": "D maj",
+      "url": "./assets/audio/tracks/01-waltz-of-the-nodes.mp3",
+      "filename": "edi-md-01-waltz-of-the-nodes.mp3"
+    },
+    {
+      "num": "02",
+      "id": "sugar-plum-daemon",
+      "title": "Sugar Plum Daemon",
+      "file": "sugar_plum_daemon.mid",
+      "subtitle": "Marimba & Celesta Nocturne",
+      "duration": "1:00",
+      "key": "E min",
+      "url": "./assets/audio/tracks/02-sugar-plum-daemon.mp3",
+      "filename": "edi-md-02-sugar-plum-daemon.mp3"
+    },
+    {
+      "num": "03",
+      "id": "carol-of-the-blocks",
+      "title": "Carol of the Blocks",
+      "file": "carol_of_the_blocks.mid",
+      "subtitle": "Vibraphone & Chimes Ostinato",
+      "duration": "1:00",
+      "key": "D min",
+      "url": "./assets/audio/tracks/03-carol-of-the-blocks.mp3",
+      "filename": "edi-md-03-carol-of-the-blocks.mp3",
+      "featured": true
+    },
+    {
+      "num": "04",
+      "id": "jingle-sats",
+      "title": "Jingle Sats",
+      "file": "jingle_sats.mid",
+      "subtitle": "Xylophone & Horn Polka",
+      "duration": "1:00",
+      "key": "F maj",
+      "url": "./assets/audio/tracks/04-jingle-sats.mp3",
+      "filename": "edi-md-04-jingle-sats.mp3"
+    },
+    {
+      "num": "05",
+      "id": "deck-the-stack",
+      "title": "Deck the Stack",
+      "file": "deck_the_stack.mid",
+      "subtitle": "Clarinet & Marimba Galop",
+      "duration": "1:00",
+      "key": "D maj",
+      "url": "./assets/audio/tracks/05-deck-the-stack.mp3",
+      "filename": "edi-md-05-deck-the-stack.mp3"
+    },
+    {
+      "num": "06",
+      "id": "merry-shipmas",
+      "title": "Merry Shipmas",
+      "file": "merry_shipmas.mid",
+      "subtitle": "Strings & Horn Winter Waltz",
+      "duration": "1:00",
+      "key": "G maj",
+      "url": "./assets/audio/tracks/06-merry-shipmas.mp3",
+      "filename": "edi-md-06-merry-shipmas.mp3"
+    },
+    {
+      "num": "07",
+      "id": "silent-node",
+      "title": "Silent Node",
+      "file": "silent_node.mid",
+      "subtitle": "Wine Glasses & Harp Lullaby",
+      "duration": "1:00",
+      "key": "C maj",
+      "url": "./assets/audio/tracks/07-silent-node.mp3",
+      "filename": "edi-md-07-silent-node.mp3"
+    },
+    {
+      "num": "08",
+      "id": "zero-cloud-stars",
+      "title": "Zero Cloud Stars",
+      "file": "zero_cloud_stars.mid",
+      "subtitle": "Oboe & Cello Alpine Pastoral",
+      "duration": "1:00",
+      "key": "Eb maj",
+      "url": "./assets/audio/tracks/08-zero-cloud-stars.mp3",
+      "filename": "edi-md-08-zero-cloud-stars.mp3"
+    },
+    {
+      "num": "09",
+      "id": "o-pixel-tree",
+      "title": "O Pixel Tree",
+      "file": "o_pixel_tree.mid",
+      "subtitle": "French Horn Evergreen Anthem",
+      "duration": "1:00",
+      "key": "G maj",
+      "url": "./assets/audio/tracks/09-o-pixel-tree.mp3",
+      "filename": "edi-md-09-o-pixel-tree.mp3"
+    },
+    {
+      "num": "10",
+      "id": "green-candles",
+      "title": "Green Candles",
+      "file": "green_candles.mid",
+      "subtitle": "Psaltery & Harp Folk Ballad",
+      "duration": "1:00",
+      "key": "E min",
+      "url": "./assets/audio/tracks/10-green-candles.mp3",
+      "filename": "edi-md-10-green-candles.mp3"
+    },
+    {
+      "num": "11",
+      "id": "joy-to-the-chain",
+      "title": "Joy to the Chain",
+      "file": "joy_to_the_chain.mid",
+      "subtitle": "Trumpet & Timpani Fanfare",
+      "duration": "1:00",
+      "key": "D maj",
+      "url": "./assets/audio/tracks/11-joy-to-the-chain.mp3",
+      "filename": "edi-md-11-joy-to-the-chain.mp3"
+    }
+  ]
+}

@@ -3590,6 +3590,221 @@ main {
   align-items: flex-start;
   gap: 0.14rem;
   width: 100%;
+}
+
+.xmas-track-toast__progress {
+  width: 100%;
+  padding: 0.3rem 0.65rem;
+  border-top: 2px solid var(--ink);
+  background-color: #f0efe9;
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.xmas-track-toast__progress[hidden],
+.xmas-track-toast__dl[hidden] {
+  display: none;
+}
+
+.xmas-track-toast__dl {
+  display: block;
+  width: 100%;
+  padding: 0.4rem 0.65rem;
+  border-top: 2px solid var(--ink);
+  background-color: var(--ink);
+  color: #B6F23C;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+}
+
+.xmas-track-toast__dl:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* ── Hero Tree Tap-×3 Indicator Badge ─────────────────────────────────── */
+.xmas-tree-hint {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: -2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  background: #ffffff;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: xmas-hint-bob 1.5s steps(2, end) infinite;
+}
+
+.xmas-tree-hint::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  right: 26px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--ink);
+}
+
+.xmas-tree-hint__gift {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+}
+
+.xmas-tree-hint__dots {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: 2px;
+}
+
+.xmas-tree-hint__dots i {
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  display: block;
+}
+
+.xmas-tree-hint__dots i.is-lit {
+  background: var(--accent);
+  border-color: var(--ink);
+}
+
+.xmas-tree-hint.is-unlocked {
+  background: var(--ink);
+  color: #B6F23C;
+  box-shadow: 3px 3px 0 var(--accent);
+}
+
+.xmas-tree-hint.is-unlocked .xmas-tree-hint__dots i.is-lit {
+  background: #B6F23C;
+  border-color: #B6F23C;
+}
+
+@keyframes xmas-hint-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (min-width: 48rem) {
+  .xmas-tree-hint {
+    right: 4px;
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+  .xmas-tree-hint::after {
+    right: 36px;
+  }
+}
+
+/* ── 3-Tap Secret Christmas Gift Modal (xmas_gift.exe) ────────────────── */
+.xmas-gift-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(14, 15, 13, 0.62);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.xmas-gift-backdrop[hidden] {
+  display: none;
+}
+
+.xmas-gift-modal {
+  width: min(26rem, 100%);
+  background: #f7f7f4;
+  border: 4px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+  animation: xmas-gift-pop 0.18s ease-out forwards;
+}
+
+.xmas-gift-modal__body {
+  padding: 1.35rem 1.25rem 1.4rem;
+  text-align: center;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+}
+
+.xmas-gift-modal__art {
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+}
+
+.xmas-gift-svg {
+  width: 74px;
+  height: 74px;
+}
+
+.xmas-gift-svg .gift-lid {
+  transform-origin: center;
+  animation: xmas-lid-pop 0.9s steps(2, end) infinite;
+}
+
+.xmas-gift-svg .gift-spark--a {
+  animation: xmas-twinkle 0.7s steps(2, end) infinite;
+}
+
+.xmas-gift-svg .gift-spark--b {
+  animation: xmas-twinkle 0.7s steps(2, end) 0.35s infinite;
+}
+
+.xmas-gift-modal__title {
+  margin: 0;
+  font-family: "Pixelify Sans", var(--font-display), monospace;
+  font-size: 1.75rem;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.xmas-gift-modal__desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: #4b4940;
+  max-width: 34ch;
+}
+
+.xmas-gift-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+@keyframes xmas-gift-pop {
+  0% { transform: scale(0.84) translateY(14px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes xmas-lid-pop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
   padding: 0.55rem 0.7rem 0.6rem;
   text-align: left;
   background: transparent;

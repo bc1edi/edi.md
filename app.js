@@ -884,6 +884,116 @@
   );
 
   const xmasTrees = Array.from(document.querySelectorAll("[data-xmas-tree]"));
+  const treeHintEl = document.getElementById("xmas-tree-hint");
+  const treeHintTextEl = document.getElementById("xmas-tree-hint-text");
+  const treeHintDotsEl = document.getElementById("xmas-tree-hint-dots");
+  const toastProgressEl = document.getElementById("xmas-toast-progress");
+  const toastGiftLinkEl = document.getElementById("xmas-toast-gift-link");
+  const giftBackdropEl = document.getElementById("xmas-gift-backdrop");
+  const giftBarEl = document.getElementById("xmas-gift-bar");
+  const giftTitleEl = document.getElementById("xmas-gift-title");
+  const giftDescEl = document.getElementById("xmas-gift-desc");
+  const giftCtaEl = document.getElementById("xmas-gift-cta");
+  const giftLaterEl = document.getElementById("xmas-gift-later");
+  const giftCloseEl = document.getElementById("xmas-gift-close");
+
+  const GIFT_TAPS_REQUIRED = 3;
+  let treeTapCount = 0;
+  let giftUnlocked = false;
+  try {
+    if (window.localStorage.getItem("edimd-xmas-gift-unlocked") === "1") {
+      giftUnlocked = true;
+      treeTapCount = GIFT_TAPS_REQUIRED;
+    }
+  } catch {}
+
+  const syncGiftUI = () => {
+    const isIt = currentLang === "it";
+    const clamped = Math.min(GIFT_TAPS_REQUIRED, treeTapCount);
+    const rem = Math.max(0, GIFT_TAPS_REQUIRED - clamped);
+
+    if (treeHintEl) {
+      treeHintEl.classList.toggle("is-unlocked", giftUnlocked);
+    }
+    if (treeHintTextEl) {
+      if (giftUnlocked) {
+        treeHintTextEl.textContent = isIt ? "regalo ↓" : "gift ↓";
+      } else if (clamped === 0) {
+        treeHintTextEl.textContent = isIt ? "tocca ×3" : "tap ×3";
+      } else if (rem === 2) {
+        treeHintTextEl.textContent = isIt ? "mancano 2!" : "2 left!";
+      } else {
+        treeHintTextEl.textContent = isIt ? "manca 1!" : "1 left!";
+      }
+    }
+    if (treeHintDotsEl) {
+      Array.from(treeHintDotsEl.children).forEach((dot, i) => {
+        dot.classList.toggle("is-lit", i < clamped);
+      });
+    }
+    if (toastProgressEl) {
+      toastProgressEl.hidden = giftUnlocked;
+      if (!giftUnlocked) {
+        toastProgressEl.textContent = isIt
+          ? `tocca l'albero ×3 per il regalo (${clamped}/3)`
+          : `tap tree ×3 for a gift (${clamped}/3)`;
+      }
+    }
+    if (toastGiftLinkEl) {
+      toastGiftLinkEl.hidden = !giftUnlocked;
+      toastGiftLinkEl.textContent = isIt
+        ? "apri il regalo MP3 gratis (11 brani) ↓"
+        : "open free MP3 gift (11 tracks) ↓";
+    }
+    if (giftBarEl) {
+      giftBarEl.textContent = isIt ? "xmas_gift.exe · SBLOCCATO!" : "xmas_gift.exe · UNLOCKED!";
+    }
+    if (giftTitleEl) {
+      giftTitleEl.textContent = isIt ? "Regalo di Natale sbloccato!" : "Xmas Gift Unlocked!";
+    }
+    if (giftDescEl) {
+      giftDescEl.textContent = isIt
+        ? "Hai trovato il regalo nascosto con 3 tap sull'albero: ascolta e scarica gratis tutte le 11 tracce natalizie 0% copyright fatte con gli agenti AI."
+        : "You found the secret 3-tap tree gift: listen and download all 11 free 0% copyright Christmas tracks composed locally by AI agents.";
+    }
+    if (giftCtaEl) {
+      giftCtaEl.textContent = isIt ? "apri gli MP3 gratis ↓" : "open free MP3 pack ↓";
+    }
+    if (giftLaterEl) {
+      giftLaterEl.textContent = isIt ? "continua sul sito" : "keep exploring";
+    }
+  };
+
+  const openGiftModal = () => {
+    if (!giftBackdropEl) return;
+    syncGiftUI();
+    giftBackdropEl.hidden = false;
+  };
+
+  const closeGiftModal = () => {
+    if (!giftBackdropEl) return;
+    giftBackdropEl.hidden = true;
+  };
+
+  if (giftCloseEl) giftCloseEl.addEventListener("click", closeGiftModal);
+  if (giftLaterEl) giftLaterEl.addEventListener("click", closeGiftModal);
+  if (giftBackdropEl) {
+    giftBackdropEl.addEventListener("click", (e) => {
+      if (e.target === giftBackdropEl) closeGiftModal();
+    });
+  }
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && giftBackdropEl && !giftBackdropEl.hidden) closeGiftModal();
+  });
+
+  // Keep gift copy synced whenever user switches EN/IT
+  const prevSyncAudioLabels = syncAudioLabels;
+  syncAudioLabels = () => {
+    if (typeof prevSyncAudioLabels === "function") prevSyncAudioLabels();
+    syncGiftUI();
+  };
+  syncGiftUI();
+
   let treeLightModeIdx = 0;
   const treeLightModes = ["twinkle", "party"];
   xmasTrees.forEach((treeBtn) => {
@@ -895,6 +1005,29 @@
       });
       spawnDomPixelBurst(treeBtn, ["#ffd600", "#ffffff", "#2cc97e", "#f54e00", "#28cdff"]);
       audioCueDismissed = true;
+
+      // 3-tap secret Christmas gift unlock!
+      const wasUnlocked = giftUnlocked;
+      treeTapCount += 1;
+      if (treeTapCount >= GIFT_TAPS_REQUIRED) {
+        giftUnlocked = true;
+        try {
+          window.localStorage.setItem("edimd-xmas-gift-unlocked", "1");
+        } catch {}
+      }
+      syncGiftUI();
+
+      if (!wasUnlocked && giftUnlocked) {
+        // Big double confetti burst + open pixel Christmas gift window!
+        window.setTimeout(() => {
+          spawnDomPixelBurst(treeBtn, ["#B6F23C", "#ffd600", "#f54e00", "#28cdff", "#ffffff"]);
+        }, 120);
+        window.setTimeout(openGiftModal, 260);
+      } else if (wasUnlocked && treeTapCount % 3 === 0) {
+        // Every 3 extra taps re-offers the gift modal cleanly
+        openGiftModal();
+      }
+
       const a = xmasAudio();
       if (a && typeof a.nextTrack === "function") {
         a.nextTrack().then(() => a.playTreeClick());
