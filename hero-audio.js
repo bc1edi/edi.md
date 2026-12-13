@@ -7,15 +7,15 @@
    */
 
   const ASSET_URLS = {
-    bgm: "./assets/audio/xmas-loop.mp3",
-    celesta: "./assets/audio/sfx/celesta-c5.mp3",
-    glock: "./assets/audio/sfx/glock-c6.mp3",
-    ice: "./assets/audio/sfx/crotale-ice.mp3",
-    pizz: "./assets/audio/sfx/pizz-c4.mp3",
-    harp: "./assets/audio/sfx/harp-c5.mp3",
-    corkPop: "./assets/audio/sfx/cork-pop.mp3",
-    snowStep: "./assets/audio/sfx/snow-step.mp3",
-    snowWind: "./assets/audio/sfx/snow-wind.mp3",
+    bgm: "./assets/audio/xmas-loop.mp3?v=xmas12",
+    celesta: "./assets/audio/sfx/celesta-c5.mp3?v=xmas12",
+    glock: "./assets/audio/sfx/glock-c6.mp3?v=xmas12",
+    ice: "./assets/audio/sfx/crotale-ice.mp3?v=xmas12",
+    pizz: "./assets/audio/sfx/pizz-c4.mp3?v=xmas12",
+    harp: "./assets/audio/sfx/harp-c5.mp3?v=xmas12",
+    corkPop: "./assets/audio/sfx/cork-pop.mp3?v=xmas12",
+    snowStep: "./assets/audio/sfx/snow-step.mp3?v=xmas12",
+    snowWind: "./assets/audio/sfx/snow-wind.mp3?v=xmas12",
   };
 
   let ctx = null;
@@ -227,12 +227,12 @@
       window.localStorage.setItem("edimd-xmas-audio", "on");
     } catch {}
     notify();
-    // Warm Concert Harp confirmation arpeggio (no double sleigh bells)
+    // Warm Concert Harp confirmation arpeggio in D major (in key with Waltz of the Flowers)
     if (buffers.harp) {
-      playHarpGliss([5, 9, 12], 0.055, 0.30);
+      playHarpGliss([2, 6, 9], 0.055, 0.30);
     } else {
       window.setTimeout(() => {
-        if (enabled) playHarpGliss([5, 9, 12], 0.055, 0.30);
+        if (enabled) playHarpGliss([2, 6, 9], 0.055, 0.30);
       }, 320);
     }
     return true;
@@ -373,12 +373,12 @@
     osc.stop(now + 0.085);
   };
 
-  // Pure coin farming shimmer (4 ascending Glockenspiel + Pizzicato notes on B)
+  // Pure coin farming shimmer (4 ascending Glockenspiel + Pizzicato notes in D major on B)
   const playCoin = (coinIdx = 1) => {
-    const semis = [4, 7, 11, 16]; // E6 -> G6/G#6 -> B6 -> E7
+    const semis = [2, 6, 9, 14]; // D -> F# -> A -> D
     const st = semis[(Math.max(1, coinIdx) - 1) % semis.length];
     playBuf("glock", { gain: 0.40, rate: semi(st), pan: (coinIdx % 2 === 0 ? 0.22 : -0.22) });
-    playBuf("pizz", { gain: 0.26, rate: semi(st + 5), delay: 0.02 });
+    playBuf("pizz", { gain: 0.26, rate: semi(st + 12), delay: 0.02 });
   };
 
   const playTypeTick = () => {
@@ -398,12 +398,12 @@
 
   const playShipRocket = () => {
     playBuf("corkPop", { gain: 0.46, rate: 1.06 });
-    // Nutcracker Concert Harp upward sweep + festive Pizzicato chord
-    playHarpGliss([5, 9, 12, 14, 17, 21], 0.055, 0.30, 0.18);
-    playBuf("pizz", { gain: 0.34, rate: semi(5), delay: 0.52, pan: -0.2 });
-    playBuf("pizz", { gain: 0.34, rate: semi(9), delay: 0.58, pan: 0.0 });
-    playBuf("pizz", { gain: 0.38, rate: semi(12), delay: 0.64, pan: 0.2 });
-    playBuf("pizz", { gain: 0.40, rate: semi(17), delay: 0.74, pan: 0.0 });
+    // Nutcracker Concert Harp upward sweep + festive Pizzicato D major chord
+    playHarpGliss([2, 6, 9, 11, 14, 18], 0.055, 0.30, 0.18);
+    playBuf("pizz", { gain: 0.34, rate: semi(2), delay: 0.52, pan: -0.2 });
+    playBuf("pizz", { gain: 0.34, rate: semi(6), delay: 0.58, pan: 0.0 });
+    playBuf("pizz", { gain: 0.38, rate: semi(9), delay: 0.64, pan: 0.2 });
+    playBuf("pizz", { gain: 0.40, rate: semi(14), delay: 0.74, pan: 0.0 });
   };
 
   const playFrozenDrop = () => {
@@ -411,7 +411,7 @@
     const nowMs = performance.now();
     if (nowMs - lastIcePingTs < 140) return;
     lastIcePingTs = nowMs;
-    const st = [-3, 0, 2, 5, 7, 9][Math.floor(Math.random() * 6)];
+    const st = [-3, 0, 2, 4, 7, 9][Math.floor(Math.random() * 6)];
     playBuf("ice", { gain: 0.16, rate: semi(st), pan: (Math.random() - 0.5) * 0.7 });
   };
 
@@ -425,30 +425,30 @@
   const playTakeoff = (big = false) => {
     playBuf("snowStep", { gain: big ? 0.32 : 0.22, rate: 1.25 });
     if (big) {
-      playBuf("pizz", { gain: 0.30, rate: semi(5) });
-      playBuf("pizz", { gain: 0.32, rate: semi(12), delay: 0.06 });
+      playBuf("pizz", { gain: 0.30, rate: semi(2) });
+      playBuf("pizz", { gain: 0.32, rate: semi(9), delay: 0.06 });
     }
   };
 
   const playSpin360 = () => {
-    // Fairytale Concert Harp swirl + crisp Pizzicato accent at peak
-    playHarpGliss([5, 7, 9, 12, 14, 17, 19, 21], 0.048, 0.32, 0.02);
-    playBuf("pizz", { gain: 0.32, rate: semi(17), delay: 0.36 });
+    // Fairytale Concert Harp D-major swirl + crisp Pizzicato accent at peak
+    playHarpGliss([2, 4, 6, 9, 11, 14, 16, 18], 0.048, 0.32, 0.02);
+    playBuf("pizz", { gain: 0.32, rate: semi(14), delay: 0.36 });
   };
 
   const playWipeout = () => {
     playBuf("snowStep", { gain: 0.50, rate: 0.78 });
-    // Playful cartoonish Pizzicato tumble
-    [12, 9, 7, 4].forEach((st, i) => {
+    // Playful cartoonish Pizzicato tumble in D major
+    [14, 11, 9, 6].forEach((st, i) => {
       playBuf("pizz", { gain: 0.28, rate: semi(st), delay: 0.14 + i * 0.10, pan: i % 2 === 0 ? -0.25 : 0.25 });
     });
   };
 
   const playDanceWin = () => {
-    // Warm Concert Harp & Pizzicato Fmaj9 victory finale
-    playHarpGliss([5, 9, 12, 16], 0.07, 0.30, 0.06);
-    playBuf("pizz", { gain: 0.34, rate: semi(5), delay: 0.02 });
-    playBuf("pizz", { gain: 0.36, rate: semi(17), delay: 0.36 });
+    // Warm Concert Harp & Pizzicato Dmaj9 victory finale
+    playHarpGliss([2, 6, 9, 13], 0.07, 0.30, 0.06);
+    playBuf("pizz", { gain: 0.34, rate: semi(2), delay: 0.02 });
+    playBuf("pizz", { gain: 0.36, rate: semi(14), delay: 0.36 });
   };
 
   const playTreeClick = (mode = "twinkle") => {
@@ -456,7 +456,7 @@
       playUiClick();
       return;
     }
-    const scale = [5, 7, 9, 12, 14, 17];
+    const scale = [2, 4, 6, 9, 11, 14];
     const st = scale[treeNoteIdx % scale.length];
     treeNoteIdx += 1;
     playBuf("pizz", { gain: 0.32, rate: semi(st) });
@@ -465,7 +465,7 @@
 
   const playEdiContact = (idx = 0) => {
     playJump(0.4);
-    const notes = [5, 9, 12, 14, 17];
+    const notes = [2, 6, 9, 11, 14];
     const st = notes[idx % notes.length];
     playBuf("pizz", { gain: 0.34, rate: semi(st), delay: 0.04 });
     playBuf("harp", { gain: 0.32, rate: semi(st + 7), delay: 0.07 });

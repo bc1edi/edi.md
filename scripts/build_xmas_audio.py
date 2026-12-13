@@ -18,6 +18,7 @@ Outputs:
 """
 
 import pathlib
+import struct
 import subprocess
 import tempfile
 import wave
@@ -141,8 +142,7 @@ class MultiSampler:
     def __init__(self, samples_by_note: dict[str, np.ndarray]):
         self.bank = sorted([(midi_of(k), v) for k, v in samples_by_note.items()], key=lambda x: x[0])
 
-    def render_note(self, note_name: str, dur_sec: float | None = None) -> np.ndarray:
-        target = midi_of(note_name)
+    def render_midi(self, target: int, dur_sec: float | None = None) -> np.ndarray:
         best_m, best_s = min(self.bank, key=lambda kv: abs(kv[0] - target))
         s = pitch_shift(best_s, target - best_m)
         if dur_sec is not None:
@@ -150,6 +150,9 @@ class MultiSampler:
             if len(s) > max_n:
                 s = apply_fades(s[:max_n], fade_in_ms=2.0, fade_out_ms=90.0)
         return s
+
+    def render_note(self, note_name: str, dur_sec: float | None = None) -> np.ndarray:
+        return self.render_midi(midi_of(note_name), dur_sec)
 
 
 def mix_wrap(buf: np.ndarray, clip: np.ndarray, start_sample: int, gain: float = 1.0, pan: float = 0.0) -> None:
@@ -189,37 +192,32 @@ def build_sfx_pack() -> None:
     cel_dir = AUDIO_ROOT / "libreria/sonatina-natale/Sonatina Symphonic Orchestra/Samples/Celeste"
     glock_dir = AUDIO_ROOT / "libreria/vcsl-natale/Idiophones/Struck Idiophones/Glockenspiel"
     crot_dir = AUDIO_ROOT / "libreria/sonatina-natale/Sonatina Symphonic Orchestra/Samples/Crotales"
-    sleigh_dir = AUDIO_ROOT / "libreria/vcsl-natale/Idiophones/Struck Idiophones/Sleigh Bells"
-    bell_dir = AUDIO_ROOT / "libreria/vcsl-natale/Idiophones/Struck Idiophones/Bell Tree - Legacy"
+    pizz_dir = AUDIO_ROOT / "libreria/vsco2-ce-natale/Strings/Violin Section/Pizz"
+    harp_dir = AUDIO_ROOT / "libreria/vsco2-ce-natale/Strings/Harp"
     bbc_dir = AUDIO_ROOT / "libreria/bbc-sfx-natale"
 
-    # 1. Celesta C5 (clean studio note for steps/trees/contacts/victory)
+    # 1. Celesta C5
     cel = apply_fades(normalize(trim_silence(load_stereo(cel_dir / "celeste-c5-soft.flac", 1.3)), -1.5), 2, 120)
     save_mp3(cel, SFX_DIR / "celesta-c5.mp3", "96k")
 
-    # 2. Glockenspiel C6 (bright golden coin chime for B farming & dizzy trill)
+    # 2. Glockenspiel C6
     glk = apply_fades(normalize(trim_silence(load_stereo(glock_dir / "glock_medium_C6_01.wav", 1.0)), -1.5), 2, 110)
     save_mp3(glk, SFX_DIR / "glock-c6.mp3", "96k")
 
-    # 3. Crotale ice ping (frozen subtitle letters & badge ice shatter)
+    # 3. Crotale ice ping
     crt = apply_fades(normalize(trim_silence(load_stereo(crot_dir / "crotale-d6-pp.flac", 0.9)), -2.0), 2, 120)
     save_mp3(crt, SFX_DIR / "crotale-ice.mp3", "96k")
 
-    # 4. Sleigh bell single hit
-    sl_hit = apply_fades(normalize(trim_silence(load_stereo(sleigh_dir / "Sleighbells_Hit_rr1_Mid.wav", 0.85)), -1.5), 2, 90)
-    save_mp3(sl_hit, SFX_DIR / "sleigh-hit.mp3", "96k")
+    # 4. Violin Section Pizzicato C4 (Nutcracker playful pluck)
+    pizz = apply_fades(normalize(trim_silence(load_stereo(pizz_dir / "VlnEns_Pizz_C4_v2_rr1.wav", 0.75)), -1.5), 2, 140)
+    save_mp3(pizz, SFX_DIR / "pizz-c4.mp3", "96k")
 
-    # 5. Sleigh bell festive shake
-    sl_shk = apply_fades(normalize(trim_silence(load_stereo(sleigh_dir / "sleighbell1_shake1.wav", 1.15)), -1.5), 4, 120)
-    save_mp3(sl_shk, SFX_DIR / "sleigh-shake.mp3", "96k")
+    # 5. Concert Harp C5 (shimmering arpeggios & glissandos)
+    harp = apply_fades(normalize(trim_silence(load_stereo(harp_dir / "KSHarp_C5_mf.wav", 1.75)), -1.5), 2, 220)
+    save_mp3(harp, SFX_DIR / "harp-c5.mp3", "96k")
 
-    # 6. Bell tree magical shimmer (360° & SHIPPED! rocket)
-    bt = apply_fades(normalize(trim_silence(load_stereo(bell_dir / "bell_tree_scrape1.wav", 1.35)), -1.5), 8, 160)
-    save_mp3(bt, SFX_DIR / "bell-tree.mp3", "96k")
-
-    # 7. Cork pop (rocket launch pop)
+    # 6. Cork pop (rocket launch pop)
     pop_raw = load_stereo(bbc_dir / "festa_e_brindisi/07042181 - Cork twist & pop. (Comedy Spot Effect.).wav", 5.0)
-    # Find sharpest peak (the actual POP!)
     env = np.max(np.abs(pop_raw), axis=1)
     pk_idx = int(np.argmax(env))
     s_pop = max(0, pk_idx - int(SR * 0.04))
@@ -227,9 +225,8 @@ def build_sfx_pack() -> None:
     pop = apply_fades(normalize(pop_raw[s_pop:e_pop], -1.5), 2, 60)
     save_mp3(pop, SFX_DIR / "cork-pop.mp3", "96k")
 
-    # 8. Crunchy snow step / landing thump (single crisp step from BBC Footsteps in snow)
+    # 7. Crunchy snow step / landing thump
     snow_raw = load_stereo(bbc_dir / "neve_e_inverno/07043090 - Footsteps in snow.wav", 6.0, start_sec=1.0)
-    # Find a strong single crunch window (~0.32s)
     win = int(SR * 0.30)
     step_env = np.convolve(np.max(np.abs(snow_raw), axis=1), np.ones(400) / 400, mode="same")
     best_i = int(np.argmax(step_env[int(SR * 0.3):int(SR * 3.5)])) + int(SR * 0.3)
@@ -238,7 +235,7 @@ def build_sfx_pack() -> None:
     snow_step = apply_fades(normalize(snow_raw[s_st:e_st], -1.8), 6, 75)
     save_mp3(snow_step, SFX_DIR / "snow-step.mp3", "96k")
 
-    # 9. Seamless 4.0s gentle alpine wind / snow-glide bed (crossfaded loop!)
+    # 8. Seamless 4.0s gentle alpine wind / snow-glide bed
     wind_raw = load_stereo(bbc_dir / "neve_e_inverno/07061032 - Post snow storm - soft, gentle wind after snow has settled.wav", 5.4, start_sec=3.0)
     loop_n = int(SR * 4.0)
     xf = int(SR * 0.8)
@@ -250,13 +247,74 @@ def build_sfx_pack() -> None:
     save_mp3(body, SFX_DIR / "snow-wind.mp3", "96k")
 
 
+def parse_midi_tracks(mid_path: pathlib.Path) -> list[list[tuple[float, float, int, int]]]:
+    data = mid_path.read_bytes()
+
+    def read_vlq(pos: int) -> tuple[int, int]:
+        val = 0
+        while True:
+            b = data[pos]
+            pos += 1
+            val = (val << 7) | (b & 0x7F)
+            if not (b & 0x80):
+                return val, pos
+
+    _fmt, ntrks, tpq = struct.unpack(">HHH", data[8:14])
+    pos = 14
+    tracks = []
+    for _ in range(ntrks):
+        length = struct.unpack(">I", data[pos + 4:pos + 8])[0]
+        pos += 8
+        end = pos + length
+        tick = 0
+        running = 0
+        active: dict[int, tuple[int, int]] = {}
+        notes: list[tuple[float, float, int, int]] = []
+        while pos < end:
+            dt, pos = read_vlq(pos)
+            tick += dt
+            b = data[pos]
+            if b < 0x80:
+                status = running
+            else:
+                status = b
+                pos += 1
+                if status < 0xF0:
+                    running = status
+            if status == 0xFF:
+                pos += 1
+                mlen, pos = read_vlq(pos)
+                pos += mlen
+            elif status in (0xF0, 0xF7):
+                mlen, pos = read_vlq(pos)
+                pos += mlen
+            else:
+                cmd = status & 0xF0
+                if cmd in (0xC0, 0xD0):
+                    pos += 1
+                else:
+                    d1 = data[pos]
+                    d2 = data[pos + 1]
+                    pos += 2
+                    if cmd == 0x90 and d2 > 0:
+                        active[d1] = (tick, d2)
+                    elif cmd == 0x80 or (cmd == 0x90 and d2 == 0):
+                        if d1 in active:
+                            st, vel = active.pop(d1)
+                            notes.append((st / tpq, (tick - st) / tpq, d1, vel))
+        tracks.append(notes)
+    return tracks
+
+
 def build_bgm_loop() -> None:
-    print("Composing 8-bar seamless Christmas music-box / winter lo-fi loop...")
+    print("Rendering Waltz of the Flowers (64-bar seamless orchestral Christmas loop)...")
+    midi_path = AUDIO_ROOT / "spartiti/natale/Waltz_of_the_Flowers.mid"
     cel_dir = AUDIO_ROOT / "libreria/sonatina-natale/Sonatina Symphonic Orchestra/Samples/Celeste"
     glock_dir = AUDIO_ROOT / "libreria/vcsl-natale/Idiophones/Struck Idiophones/Glockenspiel"
     harp_dir = AUDIO_ROOT / "libreria/vsco2-ce-natale/Strings/Harp"
+    vln_pizz_dir = AUDIO_ROOT / "libreria/vsco2-ce-natale/Strings/Violin Section/Pizz"
+    cel_pizz_dir = AUDIO_ROOT / "libreria/vsco2-ce-natale/Strings/Cello Section/pizzT"
     sleigh_dir = AUDIO_ROOT / "libreria/vcsl-natale/Idiophones/Struck Idiophones/Sleigh Bells"
-    cr_dir = AUDIO_ROOT / "kit_per_genere/lo-fi_vintage/batterie/Roland CR-78/Reverb Roland CR-78 Sample Pack_Audio Files"
 
     celesta = MultiSampler({
         "C4": trim_silence(load_stereo(cel_dir / "celeste-c4-soft.flac", 2.0)),
@@ -268,141 +326,128 @@ def build_bgm_loop() -> None:
         "C6": trim_silence(load_stereo(cel_dir / "celeste-c6-soft.flac", 1.8)),
     })
     glock = MultiSampler({
-        "G5": trim_silence(load_stereo(glock_dir / "glock_soft_G5_01.wav", 1.4)),
-        "C6": trim_silence(load_stereo(glock_dir / "glock_soft_C6_01.wav", 1.4)),
+        "G5": trim_silence(load_stereo(glock_dir / "glock_soft_G5_01.wav", 1.2)),
+        "C6": trim_silence(load_stereo(glock_dir / "glock_soft_C6_01.wav", 1.2)),
     })
     harp = MultiSampler({
-        "G1": trim_silence(load_stereo(harp_dir / "KSHarp_G1_mp.wav", 2.5)),
-        "D2": trim_silence(load_stereo(harp_dir / "KSHarp_D2_mf.wav", 2.5)),
-        "F2": trim_silence(load_stereo(harp_dir / "KSHarp_F2_mf.wav", 2.5)),
-        "C3": trim_silence(load_stereo(harp_dir / "KSHarp_C3_mf.wav", 2.4)),
-        "E3": trim_silence(load_stereo(harp_dir / "KSHarp_E3_mf.wav", 2.4)),
-        "G3": trim_silence(load_stereo(harp_dir / "KSHarp_G3_mf.wav", 2.4)),
-        "D4": trim_silence(load_stereo(harp_dir / "KSHarp_D4_mf.wav", 2.2)),
-        "F4": trim_silence(load_stereo(harp_dir / "KSHarp_F4_mf.wav", 2.2)),
-        "A4": trim_silence(load_stereo(harp_dir / "KSHarp_A4_mf.wav", 2.2)),
+        "G1": trim_silence(load_stereo(harp_dir / "KSHarp_G1_mp.wav", 2.2)),
+        "B1": trim_silence(load_stereo(harp_dir / "KSHarp_B1_mf.wav", 2.2)),
+        "D2": trim_silence(load_stereo(harp_dir / "KSHarp_D2_mf.wav", 2.2)),
+        "F2": trim_silence(load_stereo(harp_dir / "KSHarp_F2_mf.wav", 2.2)),
+        "A2": trim_silence(load_stereo(harp_dir / "KSHarp_A2_mf.wav", 2.2)),
+        "C3": trim_silence(load_stereo(harp_dir / "KSHarp_C3_mf.wav", 2.1)),
+        "E3": trim_silence(load_stereo(harp_dir / "KSHarp_E3_mf.wav", 2.1)),
+        "G3": trim_silence(load_stereo(harp_dir / "KSHarp_G3_mf.wav", 2.1)),
+        "B3": trim_silence(load_stereo(harp_dir / "KSHarp_B3_mf.wav", 2.0)),
+        "D4": trim_silence(load_stereo(harp_dir / "KSHarp_D4_mf.wav", 2.0)),
+        "F4": trim_silence(load_stereo(harp_dir / "KSHarp_F4_mf.wav", 2.0)),
+        "A4": trim_silence(load_stereo(harp_dir / "KSHarp_A4_mf.wav", 1.9)),
+        "C5": trim_silence(load_stereo(harp_dir / "KSHarp_C5_mf.wav", 1.9)),
+        "E5": trim_silence(load_stereo(harp_dir / "KSHarp_E5_mf.wav", 1.8)),
+        "G5": trim_silence(load_stereo(harp_dir / "KSHarp_G5_mf.wav", 1.8)),
+        "B5": trim_silence(load_stereo(harp_dir / "KSHarp_B5_mf.wav", 1.7)),
+        "D6": trim_silence(load_stereo(harp_dir / "KSHarp_D6_mf.wav", 1.6)),
+    })
+    vln_pizz = MultiSampler({
+        "G2": trim_silence(load_stereo(vln_pizz_dir / "VlnEns_Pizz_G2_v1_rr1.wav", 0.9)),
+        "A2": trim_silence(load_stereo(vln_pizz_dir / "VlnEns_Pizz_A2_v1_rr1.wav", 0.9)),
+        "B2": trim_silence(load_stereo(vln_pizz_dir / "VlnEns_Pizz_B2_v1_rr1.wav", 0.9)),
+        "D3": trim_silence(load_stereo(vln_pizz_dir / "VlnEns_Pizz_D3_v1_rr1.wav", 0.9)),
+        "F#3": trim_silence(load_stereo(vln_pizz_dir / "VlnEns_Pizz_F#3_v1_rr1.wav", 0.9)),
+        "A3": trim_silence(load_stereo(vln_pizz_dir / "VlnEns_Pizz_A3_v1_rr1.wav", 0.85)),
+        "C4": trim_silence(load_stereo(vln_pizz_dir / "VlnEns_Pizz_C4_v1_rr1.wav", 0.85)),
+        "E4": trim_silence(load_stereo(vln_pizz_dir / "VlnEns_Pizz_E4_v1_rr1.wav", 0.85)),
+        "G4": trim_silence(load_stereo(vln_pizz_dir / "VlnEns_Pizz_G4_v1_rr1.wav", 0.85)),
+        "B4": trim_silence(load_stereo(vln_pizz_dir / "VlnEns_Pizz_B4_v1_rr1.wav", 0.8)),
+        "D5": trim_silence(load_stereo(vln_pizz_dir / "VlnEns_Pizz_D5_v1_rr1.wav", 0.8)),
+    })
+    cel_pizz = MultiSampler({
+        "B1": trim_silence(load_stereo(cel_pizz_dir / "pizzT_B1_v1_RR1.wav", 1.2)),
+        "D2": trim_silence(load_stereo(cel_pizz_dir / "pizzT_D2_v1_RR1.wav", 1.2)),
+        "A2": trim_silence(load_stereo(cel_pizz_dir / "pizzT_A2_v1_RR1.wav", 1.1)),
+        "C3": trim_silence(load_stereo(cel_pizz_dir / "pizzT_C3_v1_RR1.wav", 1.1)),
+        "B3": trim_silence(load_stereo(cel_pizz_dir / "pizzT_B3_v1_RR1.wav", 1.0)),
     })
     sleigh1 = normalize(trim_silence(load_stereo(sleigh_dir / "Sleighbells_Hit_rr1_Mid.wav", 0.55)), -3.0)
     sleigh2 = normalize(trim_silence(load_stereo(sleigh_dir / "Sleighbells_Hit_rr2_Mid.wav", 0.55)), -3.0)
-    kick = normalize(trim_silence(load_stereo(cr_dir / "Reverb Roland CR-78 Sample Pack_Kick/Reverb Roland CR-78 Sample Pack_Kick1.wav", 0.4)), -2.0)
-    rim = normalize(trim_silence(load_stereo(cr_dir / "Reverb Roland CR-78 Sample Pack_Rim Shot/Reverb Roland CR-78 Sample Pack_Rim Shot.wav", 0.3)), -3.0)
-    hat = normalize(trim_silence(load_stereo(cr_dir / "Reverb Roland CR-78 Sample Pack_Hat/Reverb Roland CR-78 Sample Pack_Hat_Closed.wav", 0.2)), -4.0)
 
-    bpm = 100.0
+    tracks = parse_midi_tracks(midi_path)
+    rh_notes = tracks[1]
+    lh_notes = tracks[2]
+
+    # Bars 4..67 (64 bars = 192 beats in 3/4): Theme A1 + A2 + soaring Theme B,
+    # whose bar 67 dominant turnaround resolves seamlessly straight back into Bar 4!
+    start_beat = 12.0   # Bar 4
+    total_beats = 192.0  # 64 bars of 3/4
+    end_beat = start_beat + total_beats
+    bpm = 174.0  # Warm, graceful orchestral waltz tempo (~66.2s full loop)
     beat_sec = 60.0 / bpm
-    total_beats = 32  # 8 bars in 4/4 = 19.200s
     buf = np.zeros((int(round(total_beats * beat_sec * SR)), 2), dtype=np.float32)
 
-    def bpos(beat: float) -> int:
-        return int(round(beat * beat_sec * SR))
+    def bpos(beat_rel: float) -> int:
+        return int(round(beat_rel * beat_sec * SR))
 
-    # Warm winter progression in F major (8 bars):
-    # Bar 0: Fmaj7 | Bar 1: Dm7 | Bar 2: Bbmaj7 | Bar 3: C9sus4 -> C7
-    # Bar 4: Fmaj7 | Bar 5: Am7 | Bar 6: Gm7    | Bar 7: C7 (resolves smoothly into Bar 0!)
-    chords = [
-        ("F2", ["C3", "E3", "A3", "C4", "F4"]),
-        ("D2", ["A2", "C3", "F3", "A3", "D4"]),
-        ("Bb1", ["F2", "A2", "D3", "F3", "A3"]),
-        ("C2", ["G2", "Bb2", "D3", "E3", "G3"]),
-        ("F2", ["C3", "E3", "A3", "C4", "F4"]),
-        ("A2", ["E3", "G3", "C4", "E4", "G4"]),
-        ("G2", ["D3", "F3", "Bb3", "D4", "F4"]),
-        ("C2", ["G2", "Bb2", "E3", "G3", "Bb3"]),
-    ]
+    # Cache rendered MIDI pitches per instrument so rendering 700+ notes is instant
+    cache: dict[tuple[str, int, int], np.ndarray] = {}
 
-    # 1. Concert Harp warm bass + gentle broken arpeggios
-    for bar, (bass, notes) in enumerate(chords):
-        t0 = bar * 4.0
-        mix_wrap(buf, harp.render_note(bass, 2.4), bpos(t0), gain=0.42, pan=-0.05)
-        mix_wrap(buf, harp.render_note(bass, 1.8), bpos(t0 + 2.5), gain=0.22, pan=-0.05)
-        arp_beats = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5]
-        for k, ab in enumerate(arp_beats):
-            n_name = notes[k % len(notes)]
-            pan = -0.35 + (k % 4) * 0.22
-            g = 0.22 if k % 2 == 0 else 0.14
-            mix_wrap(buf, harp.render_note(n_name, 1.5), bpos(t0 + ab), gain=g, pan=pan)
+    def get_clip(inst_name: str, sampler: MultiSampler, pitch: int, dur_sec: float) -> np.ndarray:
+        dur_q = int(round(min(2.2, max(0.25, dur_sec)) * 10))
+        key = (inst_name, pitch, dur_q)
+        if key not in cache:
+            cache[key] = sampler.render_midi(pitch, dur_q / 10.0)
+        return cache[key]
 
-    # 2. Original catchy winter music-box Celesta melody (+ subtle Glockenspiel sparkle)
-    # Tuples of (beat_offset, note, duration_beats, velocity, add_glock)
-    melody = [
-        # Bar 0 (Fmaj7)
-        (0.0, "A5", 1.0, 0.34, True),
-        (1.0, "G5", 0.5, 0.28, False),
-        (1.5, "F5", 1.0, 0.32, False),
-        (2.5, "C5", 0.5, 0.26, False),
-        (3.0, "E5", 1.0, 0.30, False),
-        # Bar 1 (Dm7)
-        (4.0, "F5", 1.0, 0.34, True),
-        (5.0, "A5", 0.5, 0.30, False),
-        (5.5, "G5", 1.0, 0.28, False),
-        (6.5, "E5", 0.5, 0.25, False),
-        (7.0, "D5", 1.0, 0.30, False),
-        # Bar 2 (Bbmaj7)
-        (8.0, "D5", 0.5, 0.28, False),
-        (8.5, "F5", 0.5, 0.30, False),
-        (9.0, "A5", 1.0, 0.35, True),
-        (10.0, "Bb5", 0.5, 0.31, False),
-        (10.5, "A5", 0.5, 0.29, False),
-        (11.0, "G5", 1.0, 0.30, False),
-        # Bar 3 (C9sus4 -> C7)
-        (12.0, "G5", 1.5, 0.33, True),
-        (13.5, "F5", 0.5, 0.27, False),
-        (14.0, "E5", 1.0, 0.30, False),
-        (15.0, "C5", 1.0, 0.28, False),
-        # Bar 4 (Fmaj7 - lifted variation)
-        (16.0, "C6", 1.0, 0.36, True),
-        (17.0, "A5", 0.5, 0.30, False),
-        (17.5, "G5", 1.0, 0.30, False),
-        (18.5, "F5", 0.5, 0.27, False),
-        (19.0, "A5", 1.0, 0.33, False),
-        # Bar 5 (Am7)
-        (20.0, "G5", 1.0, 0.33, True),
-        (21.0, "E5", 0.5, 0.28, False),
-        (21.5, "C5", 1.0, 0.27, False),
-        (22.5, "E5", 0.5, 0.26, False),
-        (23.0, "G5", 1.0, 0.31, False),
-        # Bar 6 (Gm7)
-        (24.0, "F5", 0.5, 0.30, False),
-        (24.5, "G5", 0.5, 0.31, False),
-        (25.0, "A5", 1.0, 0.34, True),
-        (26.0, "G5", 0.5, 0.28, False),
-        (26.5, "F5", 0.5, 0.27, False),
-        (27.0, "D5", 1.0, 0.29, False),
-        # Bar 7 (C7 turnaround back to F)
-        (28.0, "E5", 1.0, 0.32, False),
-        (29.0, "G5", 0.5, 0.30, True),
-        (29.5, "Bb5", 0.5, 0.28, False),
-        (30.0, "A5", 1.0, 0.31, False),
-        (31.0, "G5", 1.0, 0.29, False),
-    ]
-    for bt, note, dur_b, vel, with_glk in melody:
-        mix_wrap(buf, celesta.render_note(note, dur_b * beat_sec + 0.45), bpos(bt), gain=vel, pan=0.14)
-        if with_glk:
-            mix_wrap(buf, glock.render_note(note, 0.9), bpos(bt), gain=vel * 0.36, pan=-0.22)
+    # 1. Right Hand Melody -> Sonatina Celesta (+ Concert Harp warmth + Glockenspiel high sparkle)
+    for st, dur, pitch, vel in rh_notes:
+        if st < start_beat - 0.01 or st >= end_beat - 0.01:
+            continue
+        rel = max(0.0, st - start_beat)
+        bar_idx = int(rel // 3.0)
+        v = 0.55 + 0.45 * (vel / 127.0)
+        dur_s = max(0.32, min(1.85, dur * beat_sec + 0.35))
+        # Celesta lead (slightly lifted +12 if below C4 so it always stays in sweet music-box register)
+        cel_pitch = pitch + 12 if pitch < 60 else pitch
+        pan_mel = 0.12 if bar_idx < 32 else -0.10
+        mix_wrap(buf, get_clip("cel", celesta, cel_pitch, dur_s), bpos(rel), gain=0.33 * v, pan=pan_mel)
 
-    # 3. Soft lo-fi vintage CR-78 groove + real VCSL Sleigh Bells on the upbeat!
-    for bar in range(8):
-        t0 = bar * 4.0
-        # Gentle kick on 1 and 2.5
-        mix_wrap(buf, kick, bpos(t0 + 0.0), gain=0.26, pan=0.0)
-        mix_wrap(buf, kick, bpos(t0 + 2.5), gain=0.18, pan=0.0)
-        # Soft rimshot on 2 and 4
-        mix_wrap(buf, rim, bpos(t0 + 1.0), gain=0.14, pan=-0.12)
-        mix_wrap(buf, rim, bpos(t0 + 3.0), gain=0.15, pan=-0.12)
-        # Subtle vintage hat on 8ths
-        for s in range(8):
-            mix_wrap(buf, hat, bpos(t0 + s * 0.5), gain=0.055 if s % 2 == 0 else 0.038, pan=0.22)
-        # Real Sleigh Bells on beats 2 & 4 (alternating round-robin samples!)
-        mix_wrap(buf, sleigh1, bpos(t0 + 1.0), gain=0.15, pan=0.35)
-        mix_wrap(buf, sleigh2, bpos(t0 + 3.0), gain=0.17, pan=-0.32)
-        if bar in (3, 7):
-            mix_wrap(buf, sleigh1, bpos(t0 + 3.5), gain=0.13, pan=0.18)
+        # Concert Harp graceful melodic bloom (gentle in A, fuller in sweeping B section)
+        harp_g = (0.20 if bar_idx >= 32 else 0.13) * v
+        mix_wrap(buf, get_clip("harp", harp, pitch, min(1.8, dur_s + 0.2)), bpos(rel), gain=harp_g, pan=-0.16)
+
+        # Delicate Glockenspiel winter sparkle on high soaring notes (D5+)
+        if pitch >= 74 and (dur >= 0.45 or bar_idx >= 32):
+            mix_wrap(buf, get_clip("glk", glock, pitch, 0.85), bpos(rel), gain=0.095 * v, pan=0.26)
+
+    # 2. Left Hand Waltz Accompaniment -> Concert Harp + Cello/Violin Pizzicato (oom-pah-pah)
+    for st, dur, pitch, vel in lh_notes:
+        if st < start_beat - 0.01 or st >= end_beat - 0.01:
+            continue
+        rel = max(0.0, st - start_beat)
+        beat_in_bar = rel % 3.0
+        v = 0.55 + 0.45 * (vel / 127.0)
+        is_downbeat = beat_in_bar < 0.25 or beat_in_bar > 2.85
+
+        if pitch < 52 or is_downbeat:
+            # Beat 1 warm "oom": deep Concert Harp + Cello Pizzicato
+            mix_wrap(buf, get_clip("harp", harp, pitch, 1.45), bpos(rel), gain=0.27 * v, pan=-0.10)
+            mix_wrap(buf, get_clip("cpizz", cel_pizz, pitch, 0.95), bpos(rel), gain=0.21 * v, pan=-0.22)
+        else:
+            # Beats 2 & 3 crisp "pah-pah": Violin Pizzicato + soft Harp chord
+            mix_wrap(buf, get_clip("vpizz", vln_pizz, pitch, 0.60), bpos(rel), gain=0.145 * v, pan=0.24)
+            mix_wrap(buf, get_clip("harp", harp, pitch, 0.95), bpos(rel), gain=0.115 * v, pan=-0.18)
+
+    # 3. Soft Background Sleigh Bells (delicate 3/4 waltz pulse on beats 2 & 3)
+    for bar in range(int(total_beats // 3)):
+        t0 = bar * 3.0
+        # Gentle waltz shimmer on beat 2 & beat 3 (soft background bed)
+        mix_wrap(buf, sleigh1, bpos(t0 + 1.0), gain=0.085, pan=0.34)
+        mix_wrap(buf, sleigh2, bpos(t0 + 2.0), gain=0.068, pan=-0.30)
 
     # Warm winter hall shimmer + gentle soft-clip master
-    buf = add_simple_reverb(buf, wet=0.22)
-    buf = np.tanh(buf * 1.15)
+    buf = add_simple_reverb(buf, wet=0.24)
+    buf = np.tanh(buf * 1.12)
     buf = normalize(buf, -1.8)
-    save_mp3(buf, OUT_DIR / "xmas-loop.mp3", "112k")
+    save_mp3(buf, OUT_DIR / "xmas-loop.mp3", "96k")
 
 
 if __name__ == "__main__":
