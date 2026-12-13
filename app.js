@@ -887,15 +887,10 @@
   const treeHintEl = document.getElementById("xmas-tree-hint");
   const treeHintTextEl = document.getElementById("xmas-tree-hint-text");
   const treeHintDotsEl = document.getElementById("xmas-tree-hint-dots");
+  const heroGiftEl = document.getElementById("xmas-hero-gift");
+  const heroGiftTagEl = document.getElementById("xmas-hero-gift-tag");
   const toastProgressEl = document.getElementById("xmas-toast-progress");
   const toastGiftLinkEl = document.getElementById("xmas-toast-gift-link");
-  const giftBackdropEl = document.getElementById("xmas-gift-backdrop");
-  const giftBarEl = document.getElementById("xmas-gift-bar");
-  const giftTitleEl = document.getElementById("xmas-gift-title");
-  const giftDescEl = document.getElementById("xmas-gift-desc");
-  const giftCtaEl = document.getElementById("xmas-gift-cta");
-  const giftLaterEl = document.getElementById("xmas-gift-later");
-  const giftCloseEl = document.getElementById("xmas-gift-close");
 
   const GIFT_TAPS_REQUIRED = 3;
   let treeTapCount = 0;
@@ -910,20 +905,18 @@
   const syncGiftUI = () => {
     const isIt = currentLang === "it";
     const clamped = Math.min(GIFT_TAPS_REQUIRED, treeTapCount);
-    const rem = Math.max(0, GIFT_TAPS_REQUIRED - clamped);
 
     if (treeHintEl) {
       treeHintEl.classList.toggle("is-unlocked", giftUnlocked);
+      treeHintEl.hidden = giftUnlocked;
     }
     if (treeHintTextEl) {
-      if (giftUnlocked) {
-        treeHintTextEl.textContent = isIt ? "regalo ↓" : "gift ↓";
-      } else if (clamped === 0) {
-        treeHintTextEl.textContent = isIt ? "tocca ×3" : "tap ×3";
-      } else if (rem === 2) {
-        treeHintTextEl.textContent = isIt ? "mancano 2!" : "2 left!";
+      if (clamped === 0) {
+        treeHintTextEl.textContent = isIt ? "1/3 tocca per musica" : "1/3 tap for music";
+      } else if (clamped === 1) {
+        treeHintTextEl.textContent = isIt ? "2/3 cambia brano" : "2/3 tap to skip song";
       } else {
-        treeHintTextEl.textContent = isIt ? "manca 1!" : "1 left!";
+        treeHintTextEl.textContent = isIt ? "3/3 regalo gratis" : "3/3 tap for free gift";
       }
     }
     if (treeHintDotsEl) {
@@ -931,12 +924,24 @@
         dot.classList.toggle("is-lit", i < clamped);
       });
     }
+    if (heroGiftEl) {
+      heroGiftEl.hidden = !giftUnlocked;
+      heroGiftEl.setAttribute(
+        "aria-label",
+        isIt ? "Apri i download gratis degli MP3 di Natale" : "Open free Christmas MP3 downloads"
+      );
+    }
+    if (heroGiftTagEl) {
+      heroGiftTagEl.textContent = isIt ? "apri regalo ↓" : "open gift ↓";
+    }
     if (toastProgressEl) {
       toastProgressEl.hidden = giftUnlocked;
       if (!giftUnlocked) {
-        toastProgressEl.textContent = isIt
-          ? `tocca l'albero ×3 per il regalo (${clamped}/3)`
-          : `tap tree ×3 for a gift (${clamped}/3)`;
+        if (clamped <= 1) {
+          toastProgressEl.textContent = isIt ? "2/3 tocca l'albero per cambiare" : "2/3 tap tree to skip song";
+        } else {
+          toastProgressEl.textContent = isIt ? "3/3 tocca l'albero per il regalo" : "3/3 tap tree for free gift";
+        }
       }
     }
     if (toastGiftLinkEl) {
@@ -945,46 +950,7 @@
         ? "apri il regalo MP3 gratis (11 brani) ↓"
         : "open free MP3 gift (11 tracks) ↓";
     }
-    if (giftBarEl) {
-      giftBarEl.textContent = isIt ? "xmas_gift.exe · SBLOCCATO!" : "xmas_gift.exe · UNLOCKED!";
-    }
-    if (giftTitleEl) {
-      giftTitleEl.textContent = isIt ? "Regalo di Natale sbloccato!" : "Xmas Gift Unlocked!";
-    }
-    if (giftDescEl) {
-      giftDescEl.textContent = isIt
-        ? "Hai trovato il regalo nascosto con 3 tap sull'albero: ascolta e scarica gratis tutte le 11 tracce natalizie 0% copyright fatte con gli agenti AI."
-        : "You found the secret 3-tap tree gift: listen and download all 11 free 0% copyright Christmas tracks composed locally by AI agents.";
-    }
-    if (giftCtaEl) {
-      giftCtaEl.textContent = isIt ? "apri gli MP3 gratis ↓" : "open free MP3 pack ↓";
-    }
-    if (giftLaterEl) {
-      giftLaterEl.textContent = isIt ? "continua sul sito" : "keep exploring";
-    }
   };
-
-  const openGiftModal = () => {
-    if (!giftBackdropEl) return;
-    syncGiftUI();
-    giftBackdropEl.hidden = false;
-  };
-
-  const closeGiftModal = () => {
-    if (!giftBackdropEl) return;
-    giftBackdropEl.hidden = true;
-  };
-
-  if (giftCloseEl) giftCloseEl.addEventListener("click", closeGiftModal);
-  if (giftLaterEl) giftLaterEl.addEventListener("click", closeGiftModal);
-  if (giftBackdropEl) {
-    giftBackdropEl.addEventListener("click", (e) => {
-      if (e.target === giftBackdropEl) closeGiftModal();
-    });
-  }
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && giftBackdropEl && !giftBackdropEl.hidden) closeGiftModal();
-  });
 
   // Keep gift copy synced whenever user switches EN/IT
   const prevSyncAudioLabels = syncAudioLabels;
@@ -1006,7 +972,6 @@
       spawnDomPixelBurst(treeBtn, ["#ffd600", "#ffffff", "#2cc97e", "#f54e00", "#28cdff"]);
       audioCueDismissed = true;
 
-      // 3-tap secret Christmas gift unlock!
       const wasUnlocked = giftUnlocked;
       treeTapCount += 1;
       if (treeTapCount >= GIFT_TAPS_REQUIRED) {
@@ -1017,22 +982,25 @@
       }
       syncGiftUI();
 
-      if (!wasUnlocked && giftUnlocked) {
-        // Big double confetti burst + open pixel Christmas gift window!
+      if (!wasUnlocked && giftUnlocked && heroGiftEl) {
         window.setTimeout(() => {
-          spawnDomPixelBurst(treeBtn, ["#B6F23C", "#ffd600", "#f54e00", "#28cdff", "#ffffff"]);
+          spawnDomPixelBurst(heroGiftEl, ["#B6F23C", "#ffd600", "#f54e00", "#28cdff", "#ffffff"]);
         }, 120);
-        window.setTimeout(openGiftModal, 260);
-      } else if (wasUnlocked && treeTapCount % 3 === 0) {
-        // Every 3 extra taps re-offers the gift modal cleanly
-        openGiftModal();
       }
 
+      // 1/3 tap = start music, 2/3+ tap = skip song
       const a = xmasAudio();
-      if (a && typeof a.nextTrack === "function") {
-        a.nextTrack().then(() => a.playTreeClick());
-      } else {
-        a?.playTreeClick();
+      if (a) {
+        if (!a.isEnabled() && treeTapCount === 1) {
+          Promise.resolve(a.enable()).then(() => {
+            a.playTreeClick?.();
+            if (typeof a.getCurrentTrack === "function") showTrackToast(a.getCurrentTrack());
+          });
+        } else if (typeof a.nextTrack === "function") {
+          Promise.resolve(a.nextTrack()).then(() => a.playTreeClick?.());
+        } else {
+          a.playTreeClick?.();
+        }
       }
     });
   });

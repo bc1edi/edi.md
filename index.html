@@ -41,7 +41,7 @@
       } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=xmas17">
+  <link rel="stylesheet" href="./styles.css?v=xmas18">
 </head>
 <body class="pattern-grid">
   <div class="page-frame">
@@ -208,10 +208,35 @@
 
         <div class="hero-floor-track" data-platform="floor" aria-hidden="true">
           <div class="hero-floor-track__line"></div>
-          <button type="button" class="xmas-tree-btn xmas-tree-btn--hero" data-xmas-tree data-mode="twinkle" data-i18n-aria="cta.treeNextAria" aria-label="Tap tree 3 times to unlock free Christmas gift" title="Tap tree 3 times for a free Christmas gift">
+          <a href="./xmas.html" id="xmas-hero-gift" class="xmas-hero-gift" hidden aria-label="Open free Christmas MP3 downloads">
+            <span class="xmas-hero-gift__tag" id="xmas-hero-gift-tag">free gift ↓</span>
+            <svg viewBox="0 0 19 19" shape-rendering="crispEdges" class="xmas-hero-gift__svg" aria-hidden="true" focusable="false">
+              <!-- Sparkles -->
+              <rect class="gift-spark gift-spark--a" x="2" y="1" width="2" height="2" fill="#ffd600"/>
+              <rect class="gift-spark gift-spark--b" x="15" y="1" width="2" height="2" fill="#28cdff"/>
+              <rect class="gift-spark gift-spark--a" x="9" y="0" width="1" height="2" fill="#B6F23C"/>
+              <!-- Bouncing gift lid + bow -->
+              <g class="gift-lid">
+                <rect x="6" y="2" width="2" height="2" fill="#ffd600"/>
+                <rect x="11" y="2" width="2" height="2" fill="#ffd600"/>
+                <rect x="8" y="3" width="3" height="1" fill="#ffd600"/>
+                <rect x="2" y="4" width="15" height="4" fill="#26251e"/>
+                <rect x="3" y="5" width="13" height="2" fill="#ff5a22"/>
+                <rect x="8" y="4" width="3" height="4" fill="#ffd600"/>
+              </g>
+              <!-- Gift box base -->
+              <rect x="3" y="8" width="13" height="9" fill="#26251e"/>
+              <rect x="4" y="9" width="11" height="7" fill="#f54e00"/>
+              <rect x="4" y="9" width="11" height="1" fill="#ff7a40"/>
+              <rect x="8" y="9" width="3" height="7" fill="#ffd600"/>
+              <rect x="4" y="12" width="11" height="2" fill="#ffd600"/>
+              <!-- Snow shadow -->
+              <rect x="2" y="17" width="15" height="2" fill="#ffffff"/>
+            </svg>
+          </a>
+          <button type="button" class="xmas-tree-btn xmas-tree-btn--hero" data-xmas-tree data-mode="twinkle" data-i18n-aria="cta.treeNextAria" aria-label="1/3 tap for music, 2/3 tap to skip song, 3/3 tap for free gift" title="1/3 tap for music · 2/3 skip · 3/3 free gift">
             <span class="xmas-tree-hint" id="xmas-tree-hint" aria-hidden="true">
-              <svg viewBox="0 0 11 11" shape-rendering="crispEdges" class="xmas-tree-hint__gift"><rect x="1" y="3" width="9" height="7" fill="#26251e"/><rect x="2" y="4" width="7" height="5" fill="#f54e00"/><rect x="5" y="3" width="1" height="7" fill="#ffd600"/><rect x="2" y="5" width="7" height="1" fill="#ffd600"/><rect x="3" y="1" width="2" height="2" fill="#ffd600"/><rect x="6" y="1" width="2" height="2" fill="#ffd600"/></svg>
-              <span class="xmas-tree-hint__text" id="xmas-tree-hint-text">tap ×3</span>
+              <span class="xmas-tree-hint__text" id="xmas-tree-hint-text">1/3 tap for music</span>
               <span class="xmas-tree-hint__dots" id="xmas-tree-hint-dots"><i></i><i></i><i></i></span>
             </span>
             <svg viewBox="0 0 21 27" shape-rendering="crispEdges" class="xmas-tree-svg xmas-tree-svg--hero" aria-hidden="true" focusable="false">
@@ -1157,57 +1182,9 @@
         <span class="xmas-track-toast__title" data-track-title>waltz_of_the_nodes.mid</span>
         <span class="xmas-track-toast__sub" data-track-sub>Waltz of the Flowers · 1:00</span>
       </button>
-      <div id="xmas-toast-progress" class="xmas-track-toast__progress">tap tree ×3 for a gift (0/3)</div>
+      <div id="xmas-toast-progress" class="xmas-track-toast__progress">2/3 tap tree to skip song</div>
       <a id="xmas-toast-gift-link" href="./xmas.html" class="xmas-track-toast__dl" hidden>open free MP3 gift (11 tracks) ↓</a>
     </aside>
-
-    <!-- 3-Tap Tree Easter Egg: Pixel Christmas Gift Window -->
-    <div id="xmas-gift-backdrop" class="xmas-gift-backdrop" hidden>
-      <aside id="xmas-gift-modal" class="xmas-gift-modal" role="dialog" aria-modal="true" aria-labelledby="xmas-gift-title">
-        <div class="retro-window__bar retro-window__bar--ink">
-          <span class="retro-window__title">
-            <span class="retro-window__square" style="background:#B6F23C" aria-hidden="true"></span>
-            <span id="xmas-gift-bar">xmas_gift.exe · UNLOCKED</span>
-          </span>
-          <button type="button" id="xmas-gift-close" class="retro-window__ctrl" aria-label="Close Christmas gift">×</button>
-        </div>
-        <div class="xmas-gift-modal__body">
-          <div class="xmas-gift-modal__art" aria-hidden="true">
-            <svg viewBox="0 0 23 23" shape-rendering="crispEdges" class="xmas-gift-svg">
-              <!-- Popping musical notes & sparkles -->
-              <rect class="gift-spark gift-spark--a" x="4" y="1" width="2" height="2" fill="#ffd600"/>
-              <rect class="gift-spark gift-spark--b" x="17" y="2" width="2" height="2" fill="#28cdff"/>
-              <rect class="gift-spark gift-spark--a" x="11" y="0" width="1" height="3" fill="#B6F23C"/>
-              <rect class="gift-spark gift-spark--b" x="10" y="1" width="3" height="1" fill="#B6F23C"/>
-              <!-- Open lifted lid -->
-              <g class="gift-lid">
-                <rect x="3" y="5" width="17" height="4" fill="#26251e"/>
-                <rect x="4" y="6" width="15" height="2" fill="#ff5a22"/>
-                <rect x="10" y="5" width="3" height="4" fill="#ffd600"/>
-                <rect x="7" y="3" width="3" height="2" fill="#ffd600"/>
-                <rect x="13" y="3" width="3" height="2" fill="#ffd600"/>
-              </g>
-              <!-- Gift box base -->
-              <rect x="4" y="10" width="15" height="11" fill="#26251e"/>
-              <rect x="5" y="11" width="13" height="9" fill="#f54e00"/>
-              <rect x="5" y="11" width="13" height="2" fill="#ff7438"/>
-              <rect x="10" y="11" width="3" height="9" fill="#ffd600"/>
-              <rect x="5" y="15" width="13" height="2" fill="#ffd600"/>
-              <!-- Pixel shadow -->
-              <rect x="3" y="21" width="17" height="1" fill="#26251e" opacity="0.22"/>
-            </svg>
-          </div>
-          <h2 id="xmas-gift-title" class="xmas-gift-modal__title">Xmas Gift Unlocked!</h2>
-          <p id="xmas-gift-desc" class="xmas-gift-modal__desc">
-            You found the secret 3-tap tree gift: listen and download all 11 free 0% copyright Christmas tracks composed locally by AI agents.
-          </p>
-          <div class="xmas-gift-modal__actions">
-            <a href="./xmas.html" id="xmas-gift-cta" class="pixel-btn pixel-btn--md">open free MP3 pack ↓</a>
-            <button type="button" id="xmas-gift-later" class="pixel-btn pixel-btn--paper pixel-btn--sm">keep exploring</button>
-          </div>
-        </div>
-      </aside>
-    </div>
 
     <aside id="lang-popup" class="lang-popup" role="dialog" aria-labelledby="lang-popup-title" aria-describedby="lang-popup-desc" hidden>
       <div class="retro-window__bar retro-window__bar--ink">
@@ -1229,8 +1206,8 @@
     </aside>
   </div>
 
-  <script type="module" src="./hero-snow-three.js?v=xmas17"></script>
-  <script src="./hero-audio.js?v=xmas17" defer></script>
-  <script src="./app.js?v=xmas17" defer></script>
+  <script type="module" src="./hero-snow-three.js?v=xmas18"></script>
+  <script src="./hero-audio.js?v=xmas18" defer></script>
+  <script src="./app.js?v=xmas18" defer></script>
 </body>
 </html>
