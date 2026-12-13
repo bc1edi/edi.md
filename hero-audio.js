@@ -1,21 +1,35 @@
 (() => {
   /**
-   * edi.md Christmas Edition — Web Audio Hybrid Sample + Synth Engine
-   * Uses real studio Christmas samples (Sonatina Celesta/Crotales, VCSL Glockenspiel/
-   * Sleigh Bells/Bell Tree, VSCO2 Harp, Roland CR-78, BBC Winter SFX) decoded into
-   * AudioBuffers for 0ms latency, with master limiting and background-tab auto-pause.
+   * edi.md Christmas Edition — Web Audio Hybrid Studio Orchestra + SFX Engine
+   * 11 seamless studio Christmas loops rendered from /spartiti/natale MIDIs
+   * (switched by pushing any Christmas tree) + dynamic key-matched SFX.
    */
 
-  const ASSET_URLS = {
-    bgm: "./assets/audio/xmas-loop.mp3?v=xmas12",
-    celesta: "./assets/audio/sfx/celesta-c5.mp3?v=xmas12",
-    glock: "./assets/audio/sfx/glock-c6.mp3?v=xmas12",
-    ice: "./assets/audio/sfx/crotale-ice.mp3?v=xmas12",
-    pizz: "./assets/audio/sfx/pizz-c4.mp3?v=xmas12",
-    harp: "./assets/audio/sfx/harp-c5.mp3?v=xmas12",
-    corkPop: "./assets/audio/sfx/cork-pop.mp3?v=xmas12",
-    snowStep: "./assets/audio/sfx/snow-step.mp3?v=xmas12",
-    snowWind: "./assets/audio/sfx/snow-wind.mp3?v=xmas12",
+  const VER = "xmas13";
+
+  const PLAYLIST = [
+    { id: "waltz", num: "01", title: "waltz_of_the_nodes.mid", sub: "Waltz of the Flowers", url: `./assets/audio/tracks/01-waltz-of-the-nodes.mp3?v=${VER}`, root: 2, minor: false },
+    { id: "sugarplum", num: "02", title: "sugar_plum_daemon.mid", sub: "Sugar Plum Fairy", url: `./assets/audio/tracks/02-sugar-plum-daemon.mp3?v=${VER}`, root: 4, minor: true },
+    { id: "carol", num: "03", title: "carol_of_the_blocks.mid", sub: "Carol of the Bells", url: `./assets/audio/tracks/03-carol-of-the-blocks.mp3?v=${VER}`, root: 2, minor: true },
+    { id: "jingle", num: "04", title: "jingle_sats.mid", sub: "Jingle Bells", url: `./assets/audio/tracks/04-jingle-sats.mp3?v=${VER}`, root: 4, minor: false },
+    { id: "deck", num: "05", title: "deck_the_stack.mid", sub: "Deck the Halls", url: `./assets/audio/tracks/05-deck-the-stack.mp3?v=${VER}`, root: 2, minor: false },
+    { id: "shipmas", num: "06", title: "merry_shipmas.mid", sub: "We Wish You a Merry Christmas", url: `./assets/audio/tracks/06-merry-shipmas.mp3?v=${VER}`, root: 7, minor: false },
+    { id: "silent", num: "07", title: "silent_node.mid", sub: "Stille Nacht", url: `./assets/audio/tracks/07-silent-node.mp3?v=${VER}`, root: 2, minor: false },
+    { id: "stars", num: "08", title: "zero_cloud_stars.mid", sub: "Tu scendi dalle stelle", url: `./assets/audio/tracks/08-zero-cloud-stars.mp3?v=${VER}`, root: 3, minor: false },
+    { id: "tree", num: "09", title: "o_pixel_tree.mid", sub: "O Tannenbaum", url: `./assets/audio/tracks/09-o-pixel-tree.mp3?v=${VER}`, root: 7, minor: false },
+    { id: "candles", num: "10", title: "green_candles.mid", sub: "Greensleeves", url: `./assets/audio/tracks/10-green-candles.mp3?v=${VER}`, root: 4, minor: true },
+    { id: "joy", num: "11", title: "joy_to_the_chain.mid", sub: "Joy to the World", url: `./assets/audio/tracks/11-joy-to-the-chain.mp3?v=${VER}`, root: 2, minor: false },
+  ];
+
+  const SFX_URLS = {
+    celesta: `./assets/audio/sfx/celesta-c5.mp3?v=${VER}`,
+    glock: `./assets/audio/sfx/glock-c6.mp3?v=${VER}`,
+    ice: `./assets/audio/sfx/crotale-ice.mp3?v=${VER}`,
+    pizz: `./assets/audio/sfx/pizz-c4.mp3?v=${VER}`,
+    harp: `./assets/audio/sfx/harp-c5.mp3?v=${VER}`,
+    corkPop: `./assets/audio/sfx/cork-pop.mp3?v=${VER}`,
+    snowStep: `./assets/audio/sfx/snow-step.mp3?v=${VER}`,
+    snowWind: `./assets/audio/sfx/snow-wind.mp3?v=${VER}`,
   };
 
   let ctx = null;
@@ -28,24 +42,54 @@
   let glideFilter = null;
   let grindGain = null;
 
-  const buffers = {};
-  let loadStarted = false;
-  let bgmSource = null;
+  const sfxBuffers = {};
+  const trackBuffers = {};
+  const trackPromises = {};
+  let sfxLoadStarted = false;
+
+  let activeBgm = null; // { src, gain }
   let windSource = null;
   let glideSource = null;
   let grindNoiseSource = null;
 
   let enabled = false;
-  let alpineMood = 0; // 0 = Act 1 warm, 1 = Act 2 snow/alpine
+  let alpineMood = 0;
   let lastIcePingTs = 0;
   let lastStepTs = 0;
   let treeNoteIdx = 0;
+  let switchSeq = 0;
+
+  let trackIdx = 0;
+  try {
+    const savedIdx = parseInt(window.localStorage.getItem("edimd-xmas-track") || "0", 10);
+    if (!Number.isNaN(savedIdx) && savedIdx >= 0 && savedIdx < PLAYLIST.length) {
+      trackIdx = savedIdx;
+    }
+  } catch {}
 
   const listeners = new Set();
+  const trackListeners = new Set();
+
   const notify = () => {
     listeners.forEach((fn) => {
       try {
         fn(enabled);
+      } catch {}
+    });
+  };
+
+  const getTrackInfo = () => ({
+    track: PLAYLIST[trackIdx],
+    index: trackIdx,
+    total: PLAYLIST.length,
+    enabled,
+  });
+
+  const notifyTrack = () => {
+    const info = getTrackInfo();
+    trackListeners.forEach((fn) => {
+      try {
+        fn(info);
       } catch {}
     });
   };
@@ -68,11 +112,11 @@
 
     bgmFilter = ctx.createBiquadFilter();
     bgmFilter.type = "lowpass";
-    bgmFilter.frequency.value = 6200;
+    bgmFilter.frequency.value = 6400;
     bgmFilter.Q.value = 0.6;
 
     bgmGain = ctx.createGain();
-    bgmGain.gain.value = 0.34;
+    bgmGain.gain.value = 0.36;
 
     sfxGain = ctx.createGain();
     sfxGain.gain.value = 0.72;
@@ -102,100 +146,148 @@
     comp.connect(masterGain);
     masterGain.connect(ctx.destination);
 
-    // Pre-build a 1.5s metallic-bright noise buffer for crisp rail grind texture
-    const noiseLen = Math.floor(ctx.sampleRate * 1.5);
-    const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
-    const nd = noiseBuf.getChannelData(0);
-    for (let i = 0; i < noiseLen; i += 1) {
-      nd[i] = (Math.random() * 2 - 1) * 0.5;
-    }
-    buffers._railNoise = noiseBuf;
-
-    startLoadingAssets();
+    loadSfxAssets();
     return ctx;
   };
 
-  const startLoadingAssets = () => {
-    if (loadStarted || !ctx) return;
-    loadStarted = true;
-    Object.entries(ASSET_URLS).forEach(([key, url]) => {
-      fetch(url)
-        .then((res) => (res.ok ? res.arrayBuffer() : null))
-        .then((ab) => (ab && ctx ? ctx.decodeAudioData(ab) : null))
-        .then((buf) => {
-          if (!buf) return;
-          buffers[key] = buf;
-          if (enabled) {
-            if (key === "bgm") startBgmLoop();
-            if (key === "snowWind") startWindLoops();
-          }
-        })
-        .catch(() => {});
+  const fetchDecode = async (url) => {
+    if (!ctx) return null;
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const arr = await res.arrayBuffer();
+    return ctx.decodeAudioData(arr);
+  };
+
+  const loadSfxAssets = () => {
+    if (sfxLoadStarted || !ctx) return;
+    sfxLoadStarted = true;
+    Object.entries(SFX_URLS).forEach(async ([key, url]) => {
+      try {
+        const decoded = await fetchDecode(url);
+        if (!decoded) return;
+        sfxBuffers[key] = decoded;
+        if (key === "snowWind" && enabled) startWindLoops();
+      } catch {}
     });
   };
 
-  const startBgmLoop = () => {
-    if (!ctx || !buffers.bgm || bgmSource) return;
+  const loadTrackBuffer = (idx) => {
+    const tr = PLAYLIST[idx];
+    if (!tr || !ctx) return Promise.resolve(null);
+    if (trackBuffers[tr.id]) return Promise.resolve(trackBuffers[tr.id]);
+    if (trackPromises[tr.id]) return trackPromises[tr.id];
+    trackPromises[tr.id] = fetchDecode(tr.url)
+      .then((buf) => {
+        if (buf) trackBuffers[tr.id] = buf;
+        return buf;
+      })
+      .catch(() => null);
+    return trackPromises[tr.id];
+  };
+
+  const stopActiveBgm = (fadeSec = 0.28) => {
+    if (!activeBgm || !ctx) return;
+    const prev = activeBgm;
+    activeBgm = null;
+    const now = ctx.currentTime;
+    try {
+      prev.gain.gain.cancelScheduledValues(now);
+      prev.gain.gain.setValueAtTime(Math.max(0.0001, prev.gain.gain.value), now);
+      prev.gain.gain.linearRampToValueAtTime(0.0001, now + fadeSec);
+      prev.src.stop(now + fadeSec + 0.05);
+    } catch {}
+  };
+
+  const playTrackAt = async (idx, fadeSec = 0.30) => {
+    if (!ctx) return;
+    const mySeq = ++switchSeq;
+    const buf = await loadTrackBuffer(idx);
+    if (!buf || !enabled || mySeq !== switchSeq) return;
+
+    stopActiveBgm(fadeSec);
+
     const src = ctx.createBufferSource();
-    src.buffer = buffers.bgm;
+    src.buffer = buf;
     src.loop = true;
-    src.connect(bgmGain);
-    src.start(0);
-    bgmSource = src;
+
+    const g = ctx.createGain();
+    const now = ctx.currentTime;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(1.0, now + fadeSec);
+
+    src.connect(g);
+    g.connect(bgmGain);
+    src.start(now);
+    activeBgm = { src, gain: g, id: PLAYLIST[idx].id };
+  };
+
+  const createMetallicGrindLoop = () => {
+    if (!ctx || grindNoiseSource) return;
+    const len = Math.floor(ctx.sampleRate * 1.5);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i += 1) {
+      data[i] = (Math.random() * 2 - 1) * 0.45;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+
+    const bp1 = ctx.createBiquadFilter();
+    bp1.type = "bandpass";
+    bp1.frequency.value = 3400;
+    bp1.Q.value = 6.5;
+
+    const bp2 = ctx.createBiquadFilter();
+    bp2.type = "highpass";
+    bp2.frequency.value = 1800;
+
+    src.connect(bp1);
+    bp1.connect(bp2);
+    bp2.connect(grindGain);
+    src.start(ctx.currentTime);
+    grindNoiseSource = src;
   };
 
   const startWindLoops = () => {
-    if (!ctx || !buffers.snowWind) return;
+    if (!ctx || !sfxBuffers.snowWind) return;
     if (!windSource) {
-      const w = ctx.createBufferSource();
-      w.buffer = buffers.snowWind;
-      w.loop = true;
-      w.connect(windGain);
-      w.start(0);
-      windSource = w;
+      windSource = ctx.createBufferSource();
+      windSource.buffer = sfxBuffers.snowWind;
+      windSource.loop = true;
+      windSource.connect(windGain);
+      windSource.start(ctx.currentTime);
     }
     if (!glideSource) {
-      const g = ctx.createBufferSource();
-      g.buffer = buffers.snowWind;
-      g.loop = true;
-      g.playbackRate.value = 1.65;
-      g.connect(glideFilter);
-      g.start(0);
-      glideSource = g;
+      glideSource = ctx.createBufferSource();
+      glideSource.buffer = sfxBuffers.snowWind;
+      glideSource.loop = true;
+      glideSource.playbackRate.value = 1.65;
+      glideSource.connect(glideFilter);
+      glideSource.start(ctx.currentTime);
     }
-    if (!grindNoiseSource && buffers._railNoise) {
-      const bp = ctx.createBiquadFilter();
-      bp.type = "bandpass";
-      bp.frequency.value = 3400;
-      bp.Q.value = 4.2;
-      const gn = ctx.createBufferSource();
-      gn.buffer = buffers._railNoise;
-      gn.loop = true;
-      gn.connect(bp);
-      bp.connect(grindGain);
-      gn.start(0);
-      grindNoiseSource = gn;
-    }
+    createMetallicGrindLoop();
   };
 
-  const playBuf = (key, { gain = 0.5, rate = 1.0, pan = 0, delay = 0 } = {}) => {
+  const playBuf = (key, opts = {}) => {
     if (!enabled || !ctx || ctx.state !== "running") return;
-    const buf = buffers[key];
+    const buf = sfxBuffers[key];
     if (!buf) return;
-    const t0 = ctx.currentTime + delay;
     const src = ctx.createBufferSource();
     src.buffer = buf;
-    src.playbackRate.value = Math.max(0.25, Math.min(4.0, rate));
+    if (opts.rate) src.playbackRate.value = opts.rate;
+
     const g = ctx.createGain();
-    g.gain.value = gain;
-    if (typeof ctx.createStereoPanner === "function" && Math.abs(pan) > 0.02) {
-      const p = ctx.createStereoPanner();
-      p.pan.value = Math.max(-1, Math.min(1, pan));
-      src.connect(g);
-      g.connect(p);
-      p.connect(sfxGain);
+    const t0 = ctx.currentTime + (opts.delay || 0);
+    g.gain.setValueAtTime(opts.gain ?? 0.5, t0);
+
+    src.connect(g);
+    if (typeof ctx.createStereoPanner === "function" && opts.pan) {
+      const panner = ctx.createStereoPanner();
+      panner.pan.value = Math.max(-1, Math.min(1, opts.pan));
+      g.connect(panner);
+      panner.connect(sfxGain);
     } else {
-      src.connect(g);
       g.connect(sfxGain);
     }
     src.start(t0);
@@ -203,21 +295,29 @@
 
   const semi = (n) => Math.pow(2, n / 12);
 
-  const playHarpGliss = (semitones, stepDelay = 0.045, gain = 0.28, startDelay = 0) => {
-    semitones.forEach((st, i) => {
-      const pan = semitones.length > 1 ? -0.28 + (0.56 * i) / (semitones.length - 1) : 0;
-      playBuf("harp", { gain, rate: semi(st), delay: startDelay + i * stepDelay, pan });
+  // Harmonic scale helper matched dynamically to the active Christmas track's key!
+  const keyNote = (deg) => {
+    const tr = PLAYLIST[trackIdx];
+    const scale = tr.minor ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11];
+    const oct = Math.floor(deg / 7);
+    const idx = ((deg % 7) + 7) % 7;
+    return tr.root + oct * 12 + scale[idx];
+  };
+
+  const playHarpGliss = (degrees, stepDelay = 0.045, gain = 0.28, startDelay = 0) => {
+    degrees.forEach((deg, i) => {
+      const pan = degrees.length > 1 ? -0.28 + (0.56 * i) / (degrees.length - 1) : 0;
+      playBuf("harp", { gain, rate: semi(keyNote(deg)), delay: startDelay + i * stepDelay, pan });
     });
   };
 
-  const enable = async () => {
+  const enable = async (withChime = true) => {
     const c = ensureContext();
     if (!c) return false;
     try {
       if (c.state === "suspended") await c.resume();
     } catch {}
     enabled = true;
-    startBgmLoop();
     startWindLoops();
     const now = c.currentTime;
     masterGain.gain.cancelScheduledValues(now);
@@ -226,20 +326,24 @@
     try {
       window.localStorage.setItem("edimd-xmas-audio", "on");
     } catch {}
+    playTrackAt(trackIdx, 0.28);
     notify();
-    // Warm Concert Harp confirmation arpeggio in D major (in key with Waltz of the Flowers)
-    if (buffers.harp) {
-      playHarpGliss([2, 6, 9], 0.055, 0.30);
-    } else {
-      window.setTimeout(() => {
-        if (enabled) playHarpGliss([2, 6, 9], 0.055, 0.30);
-      }, 320);
+    notifyTrack();
+    if (withChime) {
+      if (sfxBuffers.harp) {
+        playHarpGliss([0, 2, 4], 0.055, 0.30);
+      } else {
+        window.setTimeout(() => {
+          if (enabled) playHarpGliss([0, 2, 4], 0.055, 0.30);
+        }, 320);
+      }
     }
     return true;
   };
 
   const disable = () => {
     enabled = false;
+    switchSeq += 1;
     if (ctx && masterGain) {
       const now = ctx.currentTime;
       masterGain.gain.cancelScheduledValues(now);
@@ -247,15 +351,32 @@
       glideGain.gain.setTargetAtTime(0.0001, now, 0.04);
       grindGain.gain.setTargetAtTime(0.0001, now, 0.04);
     }
+    stopActiveBgm(0.12);
     try {
       window.localStorage.setItem("edimd-xmas-audio", "off");
     } catch {}
     notify();
+    notifyTrack();
   };
 
-  const toggle = () => (enabled ? (disable(), Promise.resolve(false)) : enable());
+  const toggle = () => (enabled ? (disable(), Promise.resolve(false)) : enable(true));
 
-  // Auto-pause cleanly when tab goes to background or phone locks
+  const selectTrack = async (nextIdx) => {
+    trackIdx = ((nextIdx % PLAYLIST.length) + PLAYLIST.length) % PLAYLIST.length;
+    try {
+      window.localStorage.setItem("edimd-xmas-track", String(trackIdx));
+    } catch {}
+    if (!enabled) {
+      await enable(false);
+    } else {
+      playTrackAt(trackIdx, 0.32);
+      notifyTrack();
+    }
+    return getTrackInfo();
+  };
+
+  const nextTrack = () => selectTrack(trackIdx + 1);
+
   document.addEventListener("visibilitychange", () => {
     if (!ctx || !masterGain) return;
     const now = ctx.currentTime;
@@ -267,16 +388,14 @@
     }
   });
 
-  // Dynamic Act 1 <-> Act 2 mood & snow-wind bed
   const setAlpineMood = (level = 0) => {
     alpineMood = Math.max(0, Math.min(1, level));
     if (!enabled || !ctx || !bgmFilter || !windGain) return;
     const now = ctx.currentTime;
-    bgmFilter.frequency.setTargetAtTime(5800 + alpineMood * 10500, now, 0.25);
+    bgmFilter.frequency.setTargetAtTime(6000 + alpineMood * 10500, now, 0.25);
     windGain.gain.setTargetAtTime(0.0001 + alpineMood * 0.14, now, 0.35);
   };
 
-  // Continuous velocity-modulated snow carving & rail grind texture
   const setGlide = (speedNorm = 0, isGrinding = false) => {
     if (!enabled || !ctx || !glideGain || !grindGain) return;
     const now = ctx.currentTime;
@@ -294,7 +413,7 @@
     }
   };
 
-  // ── Semantic Hero & Page SFX Triggers ───────────────────────────────────
+  // ── Semantic Hero & Page SFX Triggers (dynamically in key!) ──────────────
   const playHolo = (dir = "in") => {
     if (!enabled || !ctx || ctx.state !== "running") return;
     const now = ctx.currentTime;
@@ -319,7 +438,6 @@
     const nowMs = performance.now();
     if (nowMs - lastStepTs < 110) return;
     lastStepTs = nowMs;
-    // Soft muted wooden footstep rising gently with Edi's altitude (matches 1/z perspective!)
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
@@ -373,10 +491,9 @@
     osc.stop(now + 0.085);
   };
 
-  // Pure coin farming shimmer (4 ascending Glockenspiel + Pizzicato notes in D major on B)
   const playCoin = (coinIdx = 1) => {
-    const semis = [2, 6, 9, 14]; // D -> F# -> A -> D
-    const st = semis[(Math.max(1, coinIdx) - 1) % semis.length];
+    const degs = [0, 2, 4, 7];
+    const st = keyNote(degs[(Math.max(1, coinIdx) - 1) % degs.length]);
     playBuf("glock", { gain: 0.40, rate: semi(st), pan: (coinIdx % 2 === 0 ? 0.22 : -0.22) });
     playBuf("pizz", { gain: 0.26, rate: semi(st + 12), delay: 0.02 });
   };
@@ -398,12 +515,11 @@
 
   const playShipRocket = () => {
     playBuf("corkPop", { gain: 0.46, rate: 1.06 });
-    // Nutcracker Concert Harp upward sweep + festive Pizzicato D major chord
-    playHarpGliss([2, 6, 9, 11, 14, 18], 0.055, 0.30, 0.18);
-    playBuf("pizz", { gain: 0.34, rate: semi(2), delay: 0.52, pan: -0.2 });
-    playBuf("pizz", { gain: 0.34, rate: semi(6), delay: 0.58, pan: 0.0 });
-    playBuf("pizz", { gain: 0.38, rate: semi(9), delay: 0.64, pan: 0.2 });
-    playBuf("pizz", { gain: 0.40, rate: semi(14), delay: 0.74, pan: 0.0 });
+    playHarpGliss([0, 2, 4, 5, 7, 9], 0.055, 0.30, 0.18);
+    playBuf("pizz", { gain: 0.34, rate: semi(keyNote(0)), delay: 0.52, pan: -0.2 });
+    playBuf("pizz", { gain: 0.34, rate: semi(keyNote(2)), delay: 0.58, pan: 0.0 });
+    playBuf("pizz", { gain: 0.38, rate: semi(keyNote(4)), delay: 0.64, pan: 0.2 });
+    playBuf("pizz", { gain: 0.40, rate: semi(keyNote(7)), delay: 0.74, pan: 0.0 });
   };
 
   const playFrozenDrop = () => {
@@ -411,64 +527,57 @@
     const nowMs = performance.now();
     if (nowMs - lastIcePingTs < 140) return;
     lastIcePingTs = nowMs;
-    const st = [-3, 0, 2, 4, 7, 9][Math.floor(Math.random() * 6)];
-    playBuf("ice", { gain: 0.16, rate: semi(st), pan: (Math.random() - 0.5) * 0.7 });
+    const deg = [0, 1, 2, 4, 5, 7][Math.floor(Math.random() * 6)];
+    playBuf("ice", { gain: 0.16, rate: semi(keyNote(deg) - 2), pan: (Math.random() - 0.5) * 0.7 });
   };
 
   const playBadgeShatter = () => {
     playBuf("snowStep", { gain: 0.44, rate: 1.35 });
-    playBuf("ice", { gain: 0.34, rate: semi(0), pan: -0.35 });
-    playBuf("ice", { gain: 0.30, rate: semi(4), pan: 0.35, delay: 0.04 });
-    playBuf("ice", { gain: 0.26, rate: semi(7), pan: 0.0, delay: 0.09 });
+    playBuf("ice", { gain: 0.34, rate: semi(keyNote(0) - 2), pan: -0.35 });
+    playBuf("ice", { gain: 0.30, rate: semi(keyNote(2) - 2), pan: 0.35, delay: 0.04 });
+    playBuf("ice", { gain: 0.26, rate: semi(keyNote(4) - 2), pan: 0.0, delay: 0.09 });
   };
 
   const playTakeoff = (big = false) => {
     playBuf("snowStep", { gain: big ? 0.32 : 0.22, rate: 1.25 });
     if (big) {
-      playBuf("pizz", { gain: 0.30, rate: semi(2) });
-      playBuf("pizz", { gain: 0.32, rate: semi(9), delay: 0.06 });
+      playBuf("pizz", { gain: 0.30, rate: semi(keyNote(0)) });
+      playBuf("pizz", { gain: 0.32, rate: semi(keyNote(4)), delay: 0.06 });
     }
   };
 
   const playSpin360 = () => {
-    // Fairytale Concert Harp D-major swirl + crisp Pizzicato accent at peak
-    playHarpGliss([2, 4, 6, 9, 11, 14, 16, 18], 0.048, 0.32, 0.02);
-    playBuf("pizz", { gain: 0.32, rate: semi(14), delay: 0.36 });
+    playHarpGliss([0, 1, 2, 4, 5, 7, 8, 9], 0.048, 0.32, 0.02);
+    playBuf("pizz", { gain: 0.32, rate: semi(keyNote(7)), delay: 0.36 });
   };
 
   const playWipeout = () => {
     playBuf("snowStep", { gain: 0.50, rate: 0.78 });
-    // Playful cartoonish Pizzicato tumble in D major
-    [14, 11, 9, 6].forEach((st, i) => {
-      playBuf("pizz", { gain: 0.28, rate: semi(st), delay: 0.14 + i * 0.10, pan: i % 2 === 0 ? -0.25 : 0.25 });
+    [7, 5, 4, 2].forEach((deg, i) => {
+      playBuf("pizz", { gain: 0.28, rate: semi(keyNote(deg)), delay: 0.14 + i * 0.10, pan: i % 2 === 0 ? -0.25 : 0.25 });
     });
   };
 
   const playDanceWin = () => {
-    // Warm Concert Harp & Pizzicato Dmaj9 victory finale
-    playHarpGliss([2, 6, 9, 13], 0.07, 0.30, 0.06);
-    playBuf("pizz", { gain: 0.34, rate: semi(2), delay: 0.02 });
-    playBuf("pizz", { gain: 0.36, rate: semi(14), delay: 0.36 });
+    playHarpGliss([0, 2, 4, 6], 0.07, 0.30, 0.06);
+    playBuf("pizz", { gain: 0.34, rate: semi(keyNote(0)), delay: 0.02 });
+    playBuf("pizz", { gain: 0.36, rate: semi(keyNote(7)), delay: 0.36 });
   };
 
-  const playTreeClick = (mode = "twinkle") => {
-    if (mode === "off") {
-      playUiClick();
-      return;
-    }
-    const scale = [2, 4, 6, 9, 11, 14];
-    const st = scale[treeNoteIdx % scale.length];
+  const playTreeClick = () => {
+    const degs = [0, 1, 2, 4, 5, 7];
+    const deg = degs[treeNoteIdx % degs.length];
     treeNoteIdx += 1;
-    playBuf("pizz", { gain: 0.32, rate: semi(st) });
-    playBuf("harp", { gain: 0.30, rate: semi(st + 12), delay: 0.04 });
+    playBuf("pizz", { gain: 0.32, rate: semi(keyNote(deg)) });
+    playBuf("harp", { gain: 0.30, rate: semi(keyNote(deg + 7)), delay: 0.04 });
   };
 
   const playEdiContact = (idx = 0) => {
     playJump(0.4);
-    const notes = [2, 6, 9, 11, 14];
-    const st = notes[idx % notes.length];
-    playBuf("pizz", { gain: 0.34, rate: semi(st), delay: 0.04 });
-    playBuf("harp", { gain: 0.32, rate: semi(st + 7), delay: 0.07 });
+    const degs = [0, 2, 4, 5, 7];
+    const deg = degs[idx % degs.length];
+    playBuf("pizz", { gain: 0.34, rate: semi(keyNote(deg)), delay: 0.04 });
+    playBuf("harp", { gain: 0.32, rate: semi(keyNote(deg + 4)), delay: 0.07 });
   };
 
   const playUiClick = () => {
@@ -491,8 +600,13 @@
     enable,
     disable,
     toggle,
+    nextTrack,
+    selectTrack,
+    getCurrentTrack: getTrackInfo,
+    getPlaylist: () => PLAYLIST.slice(),
     isEnabled: () => enabled,
     onChange: (fn) => listeners.add(fn),
+    onTrackChange: (fn) => trackListeners.add(fn),
     setAlpineMood,
     setGlide,
     playHolo,

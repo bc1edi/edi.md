@@ -22,6 +22,7 @@
         langGroupAria: "Language",
         audioOnAria: "Enable audio",
         audioOffAria: "Mute audio",
+        treeNextAria: "Next Christmas track",
       },
       hero: {
         srTitle: "Vibe first, code follows",
@@ -215,6 +216,7 @@
         langGroupAria: "Lingua",
         audioOnAria: "Attiva audio",
         audioOffAria: "Disattiva audio",
+        treeNextAria: "Cambia brano natalizio",
       },
       hero: {
         srTitle: "Vibe first, code follows",
@@ -557,19 +559,67 @@
     });
   });
 
-  /* ── 0b. Christmas Edition Audio Toggle & First-Tap Unlock ───────────── */
+  /* ── 0b. Christmas Edition Audio Toggle, Track Toast & First-Tap Unlock */
   const audioToggleBtns = Array.from(document.querySelectorAll("[data-audio-toggle]"));
   const audioCueBtn = document.querySelector("[data-audio-cue]");
+  const trackToastEl = document.getElementById("xmas-track-toast");
+  const trackCounterEl = trackToastEl ? trackToastEl.querySelector("[data-track-counter]") : null;
+  const trackTitleEl = trackToastEl ? trackToastEl.querySelector("[data-track-title]") : null;
+  const trackSubEl = trackToastEl ? trackToastEl.querySelector("[data-track-sub]") : null;
+  const trackNextBtns = Array.from(document.querySelectorAll("[data-track-next]"));
   let audioCueDismissed = false;
+  let trackToastTimer = 0;
+  let trackToastPinned = false;
+
+  const showTrackToast = (info) => {
+    if (!trackToastEl || !info || !info.track) return;
+    if (!info.enabled) {
+      trackToastEl.hidden = true;
+      return;
+    }
+    if (trackCounterEl) trackCounterEl.textContent = `xmas_player.exe · ${info.track.num}/${info.total}`;
+    if (trackTitleEl) trackTitleEl.textContent = info.track.title;
+    if (trackSubEl) trackSubEl.textContent = info.track.sub;
+    trackToastEl.hidden = false;
+    window.clearTimeout(trackToastTimer);
+    if (!trackToastPinned) {
+      trackToastTimer = window.setTimeout(() => {
+        if (!trackToastPinned) trackToastEl.hidden = true;
+      }, 4600);
+    }
+  };
+
+  if (trackToastEl) {
+    trackToastEl.addEventListener("mouseenter", () => {
+      trackToastPinned = true;
+      window.clearTimeout(trackToastTimer);
+    });
+    trackToastEl.addEventListener("mouseleave", () => {
+      trackToastPinned = false;
+      trackToastTimer = window.setTimeout(() => {
+        if (!trackToastPinned) trackToastEl.hidden = true;
+      }, 2200);
+    });
+  }
 
   const syncAudioUI = (isOn) => {
     const dict = I18N[currentLang].cta;
+    const a = xmasAudio();
+    const info = a && typeof a.getCurrentTrack === "function" ? a.getCurrentTrack() : null;
     audioToggleBtns.forEach((btn) => {
       btn.setAttribute("aria-pressed", isOn ? "true" : "false");
       btn.setAttribute("aria-label", isOn ? dict.audioOffAria : dict.audioOnAria);
+      if (isOn && info && info.track) {
+        btn.setAttribute("title", `${info.track.num}/${info.total} · ${info.track.title}`);
+      } else {
+        btn.setAttribute("title", dict.audioOnAria);
+      }
     });
     if (audioCueBtn) {
       audioCueBtn.hidden = isOn || audioCueDismissed;
+    }
+    if (!isOn && trackToastEl) {
+      trackToastEl.hidden = true;
     }
   };
 
@@ -588,6 +638,13 @@
       syncAudioUI(isOn);
     });
 
+    if (typeof a.onTrackChange === "function") {
+      a.onTrackChange((info) => {
+        syncAudioUI(Boolean(info.enabled));
+        showTrackToast(info);
+      });
+    }
+
     audioToggleBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         audioCueDismissed = true;
@@ -602,6 +659,13 @@
       });
     }
 
+    trackNextBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        audioCueDismissed = true;
+        a.nextTrack();
+      });
+    });
+
     // Returning visitors who previously enabled audio unlock cleanly on first gesture
     let savedAudioPref = null;
     try {
@@ -609,7 +673,14 @@
     } catch {}
     if (savedAudioPref === "on") {
       const unlockOnce = (e) => {
-        if (e.target && e.target.closest && (e.target.closest("[data-audio-toggle]") || e.target.closest("[data-audio-cue]"))) {
+        if (
+          e.target &&
+          e.target.closest &&
+          (e.target.closest("[data-audio-toggle]") ||
+            e.target.closest("[data-audio-cue]") ||
+            e.target.closest("[data-xmas-tree]") ||
+            e.target.closest("[data-track-next]"))
+        ) {
           return;
         }
         window.removeEventListener("pointerdown", unlockOnce, true);
@@ -812,16 +883,23 @@
     { passive: true }
   );
 
-  document.querySelectorAll("[data-xmas-tree]").forEach((treeBtn) => {
-    const modes = ["twinkle", "party", "off"];
-    let modeIdx = 0;
+  const xmasTrees = Array.from(document.querySelectorAll("[data-xmas-tree]"));
+  let treeLightModeIdx = 0;
+  const treeLightModes = ["twinkle", "party"];
+  xmasTrees.forEach((treeBtn) => {
     treeBtn.addEventListener("click", () => {
-      modeIdx = (modeIdx + 1) % modes.length;
-      const nextMode = modes[modeIdx];
-      treeBtn.dataset.mode = nextMode;
-      xmasAudio()?.playTreeClick(nextMode);
-      if (nextMode !== "off") {
-        spawnDomPixelBurst(treeBtn, ["#ffd600", "#ffffff", "#2cc97e", "#f54e00", "#28cdff"]);
+      treeLightModeIdx = (treeLightModeIdx + 1) % treeLightModes.length;
+      const nextMode = treeLightModes[treeLightModeIdx];
+      xmasTrees.forEach((t) => {
+        t.dataset.mode = nextMode;
+      });
+      spawnDomPixelBurst(treeBtn, ["#ffd600", "#ffffff", "#2cc97e", "#f54e00", "#28cdff"]);
+      audioCueDismissed = true;
+      const a = xmasAudio();
+      if (a && typeof a.nextTrack === "function") {
+        a.nextTrack().then(() => a.playTreeClick());
+      } else {
+        a?.playTreeClick();
       }
     });
   });

@@ -3546,6 +3546,113 @@ main {
   color: var(--ink);
 }
 
+/* ── Retro Christmas Track Player Toast (pushed via Christmas Trees) ──── */
+.xmas-track-toast {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 65;
+  width: min(17.5rem, calc(100vw - 2rem));
+  background-color: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-pixel);
+  transition: transform 0.2s steps(3, end), opacity 0.2s ease;
+}
+
+.xmas-track-toast[hidden] {
+  display: none;
+}
+
+.xmas-track-toast__bar {
+  padding: 0.34rem 0.5rem;
+  font-size: 0.72rem;
+}
+
+.xmas-track-toast__next {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.xmas-track-toast__next:hover {
+  background-color: var(--accent);
+  color: var(--ink);
+}
+
+.xmas-track-toast__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.14rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem 0.6rem;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.xmas-track-toast__body:hover {
+  background-color: var(--cloud);
+}
+
+.xmas-track-toast__title {
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.xmas-track-toast__sub {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+.xmas-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+  margin-right: 0.2rem;
+}
+
+.xmas-eq i {
+  display: block;
+  width: 3px;
+  height: 4px;
+  background-color: var(--accent);
+  animation: xmas-eq-bar 0.75s steps(3, end) infinite;
+}
+
+.xmas-eq i:nth-child(2) {
+  background-color: #2cc97e;
+  animation-delay: -0.25s;
+}
+
+.xmas-eq i:nth-child(3) {
+  background-color: #ffd600;
+  animation-delay: -0.5s;
+}
+
+@keyframes xmas-eq-bar {
+  0%, 100% { height: 3px; }
+  50% { height: 10px; }
+}
+
+@media (max-width: 639px) {
+  .xmas-track-toast {
+    left: 50%;
+    right: auto;
+    bottom: 0.85rem;
+    transform: translateX(-50%);
+    width: min(19rem, calc(100vw - 1.5rem));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
