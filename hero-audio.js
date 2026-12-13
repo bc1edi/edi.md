@@ -5,20 +5,20 @@
    * (switched by pushing any Christmas tree) + dynamic key-matched SFX.
    */
 
-  const VER = "xmas13";
+  const VER = "xmas14";
 
   const PLAYLIST = [
-    { id: "waltz", num: "01", title: "waltz_of_the_nodes.mid", sub: "Waltz of the Flowers", url: `./assets/audio/tracks/01-waltz-of-the-nodes.mp3?v=${VER}`, root: 2, minor: false },
-    { id: "sugarplum", num: "02", title: "sugar_plum_daemon.mid", sub: "Sugar Plum Fairy", url: `./assets/audio/tracks/02-sugar-plum-daemon.mp3?v=${VER}`, root: 4, minor: true },
-    { id: "carol", num: "03", title: "carol_of_the_blocks.mid", sub: "Carol of the Bells", url: `./assets/audio/tracks/03-carol-of-the-blocks.mp3?v=${VER}`, root: 2, minor: true },
-    { id: "jingle", num: "04", title: "jingle_sats.mid", sub: "Jingle Bells", url: `./assets/audio/tracks/04-jingle-sats.mp3?v=${VER}`, root: 4, minor: false },
-    { id: "deck", num: "05", title: "deck_the_stack.mid", sub: "Deck the Halls", url: `./assets/audio/tracks/05-deck-the-stack.mp3?v=${VER}`, root: 2, minor: false },
-    { id: "shipmas", num: "06", title: "merry_shipmas.mid", sub: "We Wish You a Merry Christmas", url: `./assets/audio/tracks/06-merry-shipmas.mp3?v=${VER}`, root: 7, minor: false },
-    { id: "silent", num: "07", title: "silent_node.mid", sub: "Stille Nacht", url: `./assets/audio/tracks/07-silent-node.mp3?v=${VER}`, root: 2, minor: false },
-    { id: "stars", num: "08", title: "zero_cloud_stars.mid", sub: "Tu scendi dalle stelle", url: `./assets/audio/tracks/08-zero-cloud-stars.mp3?v=${VER}`, root: 3, minor: false },
-    { id: "tree", num: "09", title: "o_pixel_tree.mid", sub: "O Tannenbaum", url: `./assets/audio/tracks/09-o-pixel-tree.mp3?v=${VER}`, root: 7, minor: false },
-    { id: "candles", num: "10", title: "green_candles.mid", sub: "Greensleeves", url: `./assets/audio/tracks/10-green-candles.mp3?v=${VER}`, root: 4, minor: true },
-    { id: "joy", num: "11", title: "joy_to_the_chain.mid", sub: "Joy to the World", url: `./assets/audio/tracks/11-joy-to-the-chain.mp3?v=${VER}`, root: 2, minor: false },
+    { id: "waltz", num: "01", title: "waltz_of_the_nodes.mid", sub: "Waltz of the Flowers · 1:00", url: `./assets/audio/tracks/01-waltz-of-the-nodes.mp3?v=${VER}`, root: 2, minor: false },
+    { id: "sugarplum", num: "02", title: "sugar_plum_daemon.mid", sub: "Marimba & Celesta Nocturne · 1:00", url: `./assets/audio/tracks/02-sugar-plum-daemon.mp3?v=${VER}`, root: 4, minor: true },
+    { id: "carol", num: "03", title: "carol_of_the_blocks.mid", sub: "Vibraphone & Chimes Ostinato · 1:00", url: `./assets/audio/tracks/03-carol-of-the-blocks.mp3?v=${VER}`, root: 2, minor: true },
+    { id: "jingle", num: "04", title: "jingle_sats.mid", sub: "Xylophone & Horn Polka · 1:00", url: `./assets/audio/tracks/04-jingle-sats.mp3?v=${VER}`, root: 5, minor: false },
+    { id: "deck", num: "05", title: "deck_the_stack.mid", sub: "Clarinet & Marimba Galop · 1:00", url: `./assets/audio/tracks/05-deck-the-stack.mp3?v=${VER}`, root: 2, minor: false },
+    { id: "shipmas", num: "06", title: "merry_shipmas.mid", sub: "Strings & Horn Winter Waltz · 1:00", url: `./assets/audio/tracks/06-merry-shipmas.mp3?v=${VER}`, root: 7, minor: false },
+    { id: "silent", num: "07", title: "silent_node.mid", sub: "Wine Glasses & Harp Lullaby · 1:00", url: `./assets/audio/tracks/07-silent-node.mp3?v=${VER}`, root: 0, minor: false },
+    { id: "stars", num: "08", title: "zero_cloud_stars.mid", sub: "Oboe & Cello Alpine Pastoral · 1:00", url: `./assets/audio/tracks/08-zero-cloud-stars.mp3?v=${VER}`, root: 3, minor: false },
+    { id: "tree", num: "09", title: "o_pixel_tree.mid", sub: "French Horn Evergreen Anthem · 1:00", url: `./assets/audio/tracks/09-o-pixel-tree.mp3?v=${VER}`, root: 7, minor: false },
+    { id: "candles", num: "10", title: "green_candles.mid", sub: "Psaltery & Harp Folk Ballad · 1:00", url: `./assets/audio/tracks/10-green-candles.mp3?v=${VER}`, root: 4, minor: true },
+    { id: "joy", num: "11", title: "joy_to_the_chain.mid", sub: "Trumpet & Timpani Fanfare · 1:00", url: `./assets/audio/tracks/11-joy-to-the-chain.mp3?v=${VER}`, root: 2, minor: false },
   ];
 
   const SFX_URLS = {
@@ -189,6 +189,7 @@
     if (!activeBgm || !ctx) return;
     const prev = activeBgm;
     activeBgm = null;
+    prev.src.onended = null;
     const now = ctx.currentTime;
     try {
       prev.gain.gain.cancelScheduledValues(now);
@@ -198,7 +199,7 @@
     } catch {}
   };
 
-  const playTrackAt = async (idx, fadeSec = 0.30) => {
+  const playTrackAt = async (idx, fadeSec = 0.24) => {
     if (!ctx) return;
     const mySeq = ++switchSeq;
     const buf = await loadTrackBuffer(idx);
@@ -208,7 +209,7 @@
 
     const src = ctx.createBufferSource();
     src.buffer = buf;
-    src.loop = true;
+    src.loop = false;
 
     const g = ctx.createGain();
     const now = ctx.currentTime;
@@ -217,6 +218,15 @@
 
     src.connect(g);
     g.connect(bgmGain);
+    src.onended = () => {
+      if (!enabled || mySeq !== switchSeq || !activeBgm || activeBgm.src !== src) return;
+      activeBgm = null;
+      window.setTimeout(() => {
+        if (enabled && mySeq === switchSeq) {
+          selectTrack(trackIdx + 1);
+        }
+      }, 450);
+    };
     src.start(now);
     activeBgm = { src, gain: g, id: PLAYLIST[idx].id };
   };
