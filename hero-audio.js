@@ -13,7 +13,6 @@
     ice: "./assets/audio/sfx/crotale-ice.mp3",
     pizz: "./assets/audio/sfx/pizz-c4.mp3",
     harp: "./assets/audio/sfx/harp-c5.mp3",
-    hoHoHodl: "./assets/audio/sfx/ho-ho-hodl.mp3",
     corkPop: "./assets/audio/sfx/cork-pop.mp3",
     snowStep: "./assets/audio/sfx/snow-step.mp3",
     snowWind: "./assets/audio/sfx/snow-wind.mp3",
@@ -374,15 +373,12 @@
     osc.stop(now + 0.085);
   };
 
-  // Pure coin farming shimmer (4 ascending Glockenspiel notes on B + "Ho, ho, hodl!" payoff on 4th stomp)
+  // Pure coin farming shimmer (4 ascending Glockenspiel + Pizzicato notes on B)
   const playCoin = (coinIdx = 1) => {
     const semis = [4, 7, 11, 16]; // E6 -> G6/G#6 -> B6 -> E7
     const st = semis[(Math.max(1, coinIdx) - 1) % semis.length];
     playBuf("glock", { gain: 0.40, rate: semi(st), pan: (coinIdx % 2 === 0 ? 0.22 : -0.22) });
-    playBuf("pizz", { gain: 0.24, rate: semi(st + 5), delay: 0.02 });
-    if (coinIdx === 4) {
-      playBuf("hoHoHodl", { gain: 0.72, rate: 1.0, delay: 0.12 });
-    }
+    playBuf("pizz", { gain: 0.26, rate: semi(st + 5), delay: 0.02 });
   };
 
   const playTypeTick = () => {
@@ -449,11 +445,10 @@
   };
 
   const playDanceWin = () => {
-    // Signature "Ho, ho, hodl!" cheer + warm Concert Harp & Pizzicato Fmaj9 victory finale
-    playBuf("hoHoHodl", { gain: 0.74, rate: 1.0, delay: 0.04 });
-    playHarpGliss([5, 9, 12, 16], 0.07, 0.28, 0.12);
-    playBuf("pizz", { gain: 0.32, rate: semi(5), delay: 0.02 });
-    playBuf("pizz", { gain: 0.34, rate: semi(17), delay: 0.42 });
+    // Warm Concert Harp & Pizzicato Fmaj9 victory finale
+    playHarpGliss([5, 9, 12, 16], 0.07, 0.30, 0.06);
+    playBuf("pizz", { gain: 0.34, rate: semi(5), delay: 0.02 });
+    playBuf("pizz", { gain: 0.36, rate: semi(17), delay: 0.36 });
   };
 
   const playTreeClick = (mode = "twinkle") => {
@@ -473,11 +468,7 @@
     const notes = [5, 9, 12, 14, 17];
     const st = notes[idx % notes.length];
     playBuf("pizz", { gain: 0.34, rate: semi(st), delay: 0.04 });
-    if (idx % 5 === 0) {
-      playBuf("hoHoHodl", { gain: 0.76, rate: 1.0, delay: 0.06 });
-    } else {
-      playBuf("harp", { gain: 0.32, rate: semi(st + 7), delay: 0.07 });
-    }
+    playBuf("harp", { gain: 0.32, rate: semi(st + 7), delay: 0.07 });
   };
 
   const playUiClick = () => {
