@@ -11,9 +11,9 @@
     celesta: "./assets/audio/sfx/celesta-c5.mp3",
     glock: "./assets/audio/sfx/glock-c6.mp3",
     ice: "./assets/audio/sfx/crotale-ice.mp3",
-    sleighHit: "./assets/audio/sfx/sleigh-hit.mp3",
-    sleighShake: "./assets/audio/sfx/sleigh-shake.mp3",
-    bellTree: "./assets/audio/sfx/bell-tree.mp3",
+    pizz: "./assets/audio/sfx/pizz-c4.mp3",
+    harp: "./assets/audio/sfx/harp-c5.mp3",
+    hoHoHodl: "./assets/audio/sfx/ho-ho-hodl.mp3",
     corkPop: "./assets/audio/sfx/cork-pop.mp3",
     snowStep: "./assets/audio/sfx/snow-step.mp3",
     snowWind: "./assets/audio/sfx/snow-wind.mp3",
@@ -204,6 +204,13 @@
 
   const semi = (n) => Math.pow(2, n / 12);
 
+  const playHarpGliss = (semitones, stepDelay = 0.045, gain = 0.28, startDelay = 0) => {
+    semitones.forEach((st, i) => {
+      const pan = semitones.length > 1 ? -0.28 + (0.56 * i) / (semitones.length - 1) : 0;
+      playBuf("harp", { gain, rate: semi(st), delay: startDelay + i * stepDelay, pan });
+    });
+  };
+
   const enable = async () => {
     const c = ensureContext();
     if (!c) return false;
@@ -221,17 +228,13 @@
       window.localStorage.setItem("edimd-xmas-audio", "on");
     } catch {}
     notify();
-    // Friendly festive confirmation chime (plays immediately if cached, or once decoded)
-    if (buffers.celesta && buffers.sleighHit) {
-      playBuf("sleighHit", { gain: 0.28, rate: 1.05 });
-      playBuf("celesta", { gain: 0.34, rate: semi(7) });
+    // Warm Concert Harp confirmation arpeggio (no double sleigh bells)
+    if (buffers.harp) {
+      playHarpGliss([5, 9, 12], 0.055, 0.30);
     } else {
       window.setTimeout(() => {
-        if (enabled) {
-          playBuf("sleighHit", { gain: 0.28, rate: 1.05 });
-          playBuf("celesta", { gain: 0.34, rate: semi(7) });
-        }
-      }, 280);
+        if (enabled) playHarpGliss([5, 9, 12], 0.055, 0.30);
+      }, 320);
     }
     return true;
   };
@@ -371,12 +374,15 @@
     osc.stop(now + 0.085);
   };
 
-  // Pure coin farming shimmer (4 ascending Glockenspiel notes on B — zero +BTC units!)
+  // Pure coin farming shimmer (4 ascending Glockenspiel notes on B + "Ho, ho, hodl!" payoff on 4th stomp)
   const playCoin = (coinIdx = 1) => {
     const semis = [4, 7, 11, 16]; // E6 -> G6/G#6 -> B6 -> E7
     const st = semis[(Math.max(1, coinIdx) - 1) % semis.length];
-    playBuf("glock", { gain: 0.42, rate: semi(st), pan: (coinIdx % 2 === 0 ? 0.22 : -0.22) });
-    playBuf("celesta", { gain: 0.22, rate: semi(st + 12), delay: 0.03 });
+    playBuf("glock", { gain: 0.40, rate: semi(st), pan: (coinIdx % 2 === 0 ? 0.22 : -0.22) });
+    playBuf("pizz", { gain: 0.24, rate: semi(st + 5), delay: 0.02 });
+    if (coinIdx === 4) {
+      playBuf("hoHoHodl", { gain: 0.72, rate: 1.0, delay: 0.12 });
+    }
   };
 
   const playTypeTick = () => {
@@ -396,10 +402,12 @@
 
   const playShipRocket = () => {
     playBuf("corkPop", { gain: 0.46, rate: 1.06 });
-    playBuf("bellTree", { gain: 0.40, rate: 1.0, delay: 0.22 });
-    playBuf("sleighShake", { gain: 0.34, rate: 1.04, delay: 0.55 });
-    playBuf("celesta", { gain: 0.36, rate: semi(5), delay: 0.72 });
-    playBuf("celesta", { gain: 0.36, rate: semi(12), delay: 0.80 });
+    // Nutcracker Concert Harp upward sweep + festive Pizzicato chord
+    playHarpGliss([5, 9, 12, 14, 17, 21], 0.055, 0.30, 0.18);
+    playBuf("pizz", { gain: 0.34, rate: semi(5), delay: 0.52, pan: -0.2 });
+    playBuf("pizz", { gain: 0.34, rate: semi(9), delay: 0.58, pan: 0.0 });
+    playBuf("pizz", { gain: 0.38, rate: semi(12), delay: 0.64, pan: 0.2 });
+    playBuf("pizz", { gain: 0.40, rate: semi(17), delay: 0.74, pan: 0.0 });
   };
 
   const playFrozenDrop = () => {
@@ -420,28 +428,32 @@
 
   const playTakeoff = (big = false) => {
     playBuf("snowStep", { gain: big ? 0.32 : 0.22, rate: 1.25 });
-    if (big) playBuf("sleighHit", { gain: 0.26, rate: 1.08 });
+    if (big) {
+      playBuf("pizz", { gain: 0.30, rate: semi(5) });
+      playBuf("pizz", { gain: 0.32, rate: semi(12), delay: 0.06 });
+    }
   };
 
   const playSpin360 = () => {
-    playBuf("bellTree", { gain: 0.42, rate: 1.12 });
-    playBuf("sleighHit", { gain: 0.26, rate: 1.15, delay: 0.25 });
+    // Fairytale Concert Harp swirl + crisp Pizzicato accent at peak
+    playHarpGliss([5, 7, 9, 12, 14, 17, 19, 21], 0.048, 0.32, 0.02);
+    playBuf("pizz", { gain: 0.32, rate: semi(17), delay: 0.36 });
   };
 
   const playWipeout = () => {
     playBuf("snowStep", { gain: 0.50, rate: 0.78 });
-    // Gentle dizzy glockenspiel trill
-    [7, 4, 9, 5].forEach((st, i) => {
-      playBuf("glock", { gain: 0.20, rate: semi(st), delay: 0.16 + i * 0.11, pan: i % 2 === 0 ? -0.25 : 0.25 });
+    // Playful cartoonish Pizzicato tumble
+    [12, 9, 7, 4].forEach((st, i) => {
+      playBuf("pizz", { gain: 0.28, rate: semi(st), delay: 0.14 + i * 0.10, pan: i % 2 === 0 ? -0.25 : 0.25 });
     });
   };
 
   const playDanceWin = () => {
-    playBuf("sleighShake", { gain: 0.38, rate: 1.0 });
-    // Warm festive Fmaj9 celesta chord
-    [5, 9, 12, 16].forEach((st, i) => {
-      playBuf("celesta", { gain: 0.28, rate: semi(st), delay: i * 0.065 });
-    });
+    // Signature "Ho, ho, hodl!" cheer + warm Concert Harp & Pizzicato Fmaj9 victory finale
+    playBuf("hoHoHodl", { gain: 0.74, rate: 1.0, delay: 0.04 });
+    playHarpGliss([5, 9, 12, 16], 0.07, 0.28, 0.12);
+    playBuf("pizz", { gain: 0.32, rate: semi(5), delay: 0.02 });
+    playBuf("pizz", { gain: 0.34, rate: semi(17), delay: 0.42 });
   };
 
   const playTreeClick = (mode = "twinkle") => {
@@ -449,18 +461,23 @@
       playUiClick();
       return;
     }
-    const scale = [0, 2, 5, 7, 9, 12];
+    const scale = [5, 7, 9, 12, 14, 17];
     const st = scale[treeNoteIdx % scale.length];
     treeNoteIdx += 1;
-    playBuf("sleighHit", { gain: 0.30, rate: 1.0 + (treeNoteIdx % 3) * 0.06 });
-    playBuf("celesta", { gain: 0.34, rate: semi(st + 5) });
+    playBuf("pizz", { gain: 0.32, rate: semi(st) });
+    playBuf("harp", { gain: 0.30, rate: semi(st + 12), delay: 0.04 });
   };
 
   const playEdiContact = (idx = 0) => {
     playJump(0.4);
     const notes = [5, 9, 12, 14, 17];
-    playBuf("celesta", { gain: 0.34, rate: semi(notes[idx % notes.length]), delay: 0.05 });
-    playBuf("sleighHit", { gain: 0.22, rate: 1.06, delay: 0.08 });
+    const st = notes[idx % notes.length];
+    playBuf("pizz", { gain: 0.34, rate: semi(st), delay: 0.04 });
+    if (idx % 5 === 0) {
+      playBuf("hoHoHodl", { gain: 0.76, rate: 1.0, delay: 0.06 });
+    } else {
+      playBuf("harp", { gain: 0.32, rate: semi(st + 7), delay: 0.07 });
+    }
   };
 
   const playUiClick = () => {
