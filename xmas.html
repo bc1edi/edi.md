@@ -248,11 +248,16 @@
       color: #5b594e;
       white-space: nowrap;
     }
+    .xmas-row__actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
     .xmas-dl-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
+      gap: 5px;
+      padding: 8px 11px;
       background: var(--ink);
       color: #ffffff;
       border: 2px solid var(--ink);
@@ -264,6 +269,33 @@
       white-space: nowrap;
     }
     .xmas-dl-btn:hover { background: var(--orange); box-shadow: 3px 3px 0 var(--ink); }
+    .xmas-dl-btn--mxl {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 3px 3px 0 #28cdff;
+    }
+    .xmas-dl-btn--mxl:hover {
+      background: #28cdff;
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .xmas-agent-caption {
+      background: #141512;
+      color: #eeeff0;
+      border-bottom: 3px solid var(--ink);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .xmas-agent-caption__hl {
+      color: #28cdff;
+    }
     .xmas-holo {
       margin: 0 12px 12px;
       padding: 12px 14px;
@@ -308,10 +340,11 @@
     .xmas-crumb b { color: #B6F23C; }
     @media (max-width: 639px) {
       .xmas-page { padding-top: 96px; }
-      .xmas-row { grid-template-columns: 38px 1fr auto; }
+      .xmas-row { grid-template-columns: 38px 1fr; }
       .xmas-row__meta { display: none; }
+      .xmas-row__actions { grid-column: 1 / -1; justify-content: flex-end; }
       .xmas-nowbar { grid-template-columns: auto 1fr; }
-      .xmas-nowbar__dl { grid-column: 1 / -1; justify-content: center; }
+      .xmas-nowbar__actions { grid-column: 1 / -1; justify-content: flex-end; }
     }
   </style>
 </head>
@@ -345,11 +378,11 @@
           <div>
             <div class="xmas-kicker">
               <span class="xmas-kicker__dot" aria-hidden="true"></span>
-              <span data-t="kicker">xmas edition · free mp3 pack · 0% copyright</span>
+              <span data-t="kicker">xmas edition · free mp3 + .mxl scores · 0% copyright</span>
             </div>
             <h1 class="xmas-title" data-t-html="title">FREE <span>XMAS</span> COVERS</h1>
             <p class="xmas-lead" data-t="lead">
-              Christmas scores re-arranged and synthesized locally with AI agents and open studio instruments. Preview any track or download the MP3 for free — no login.
+              Christmas scores re-arranged and synthesized locally with AI agents and open studio instruments. Download the MP3s or grab the MusicXML (.mxl) scores to make your own AI agents play them.
             </p>
           </div>
           <a href="./index.html" class="pixel-btn pixel-btn--sm" data-t="openTree">play on site →</a>
@@ -376,7 +409,14 @@
                 <div class="xmas-seek__fill" id="seek-fill"></div>
               </div>
             </div>
-            <a id="now-dl-btn" class="xmas-dl-btn xmas-nowbar__dl" href="./assets/audio/tracks/03-carol-of-the-blocks.mp3" download="edi-md-03-carol-of-the-blocks.mp3">↓ MP3</a>
+            <div class="xmas-row__actions xmas-nowbar__actions">
+              <a id="now-mxl-btn" class="xmas-dl-btn xmas-dl-btn--mxl" href="./assets/audio/scores/03-carol-of-the-bells.mxl" download="03-carol-of-the-bells.mxl">↓ MXL</a>
+              <a id="now-dl-btn" class="xmas-dl-btn" href="./assets/audio/tracks/03-carol-of-the-blocks.mp3?v=xmas18" download="edi-md-03-carol-of-the-blocks.mp3">↓ MP3</a>
+            </div>
+          </div>
+
+          <div class="xmas-agent-caption">
+            <span data-t-html="agentTip"><span class="xmas-agent-caption__hl">[ .MXL SCORES ]</span> Drop the MusicXML (.mxl) files into your AI agents to let them read and play the score.</span>
           </div>
 
           <ul class="xmas-list" id="xmas-list"></ul>
@@ -402,22 +442,26 @@
       const I18N = {
         en: {
           back: "← site",
-          kicker: "xmas edition · free mp3 pack · 0% copyright",
+          kicker: "xmas edition · free mp3 + .mxl scores · 0% copyright",
           title: 'FREE <span>XMAS</span> COVERS',
-          lead: "Christmas scores re-arranged and synthesized locally with AI agents and open studio instruments. Preview any track or download the MP3 for free — no login.",
+          lead: "Christmas scores re-arranged and synthesized locally with AI agents and open studio instruments. Download the MP3s or grab the MusicXML (.mxl) scores to make your own AI agents play them.",
           openTree: "play on site →",
-          crumbRight: "FREE DOWNLOAD · NO LOGIN · UPDATED ALL DECEMBER",
+          agentTip: '<span class="xmas-agent-caption__hl">[ .MXL SCORES ]</span> Drop the MusicXML (.mxl) files into your AI agents to let them read and play the score.',
+          crumbRight: "FREE MP3 + .MXL · NO LOGIN · UPDATED ALL DECEMBER",
           dlBtn: "↓ MP3",
+          mxlBtn: "↓ MXL",
           featured: "REEL TRACK"
         },
         it: {
           back: "← sito",
-          kicker: "xmas edition · pacchetto mp3 gratis · 0% copyright",
+          kicker: "xmas edition · mp3 + spartiti .mxl gratis · 0% copyright",
           title: 'COVER <span>NATALIZIE</span> FREE',
-          lead: "Spartiti natalizi rifatti e sintetizzati in locale con agenti AI e strumenti open da studio. Ascolta in anteprima o scarica gli MP3 gratis, senza registrazione.",
+          lead: "Spartiti natalizi rifatti e sintetizzati in locale con agenti AI e strumenti open da studio. Scarica gli MP3 o gli spartiti MusicXML (.mxl) per farli suonare ai tuoi agenti AI.",
           openTree: "vai al sito →",
-          crumbRight: "DOWNLOAD GRATIS · ZERO LOGIN · AGGIORNATO TUTTO DICEMBRE",
+          agentTip: '<span class="xmas-agent-caption__hl">[ SPARTITI .MXL ]</span> Scarica il file MusicXML (.mxl) e dallo ai tuoi agenti AI per farlo leggere e suonare.',
+          crumbRight: "MP3 + .MXL GRATIS · ZERO LOGIN · AGGIORNATO TUTTO DICEMBRE",
           dlBtn: "↓ MP3",
+          mxlBtn: "↓ MXL",
           featured: "BRANO REEL"
         }
       };
@@ -429,6 +473,7 @@
       const nowSub = document.getElementById("now-sub");
       const nowTime = document.getElementById("now-time");
       const nowDlBtn = document.getElementById("now-dl-btn");
+      const nowMxlBtn = document.getElementById("now-mxl-btn");
       const seekBar = document.getElementById("seek-bar");
       const seekFill = document.getElementById("seek-fill");
       const countBadge = document.getElementById("track-count-badge");
@@ -473,6 +518,15 @@
         nowSub.textContent = `${tr.file} · ${tr.subtitle}`;
         nowDlBtn.href = tr.url;
         nowDlBtn.setAttribute("download", tr.filename);
+        if (nowMxlBtn) {
+          if (tr.mxlUrl) {
+            nowMxlBtn.hidden = false;
+            nowMxlBtn.href = tr.mxlUrl;
+            nowMxlBtn.setAttribute("download", tr.mxlFilename || `${tr.id}.mxl`);
+          } else {
+            nowMxlBtn.hidden = true;
+          }
+        }
         mainPlayBtn.textContent = audio.paused ? "▶" : "❚❚";
         listEl.querySelectorAll(".xmas-row").forEach((row, i) => {
           const active = i === activeIdx;
@@ -518,7 +572,10 @@
               <div class="xmas-row__sub">${tr.file} &middot; ${tr.subtitle}</div>
             </div>
             <div class="xmas-row__meta">${tr.key} &middot; ${tr.duration}</div>
-            <a class="xmas-dl-btn" href="${tr.url}" download="${tr.filename}">${t.dlBtn}</a>
+            <div class="xmas-row__actions">
+              ${tr.mxlUrl ? `<a class="xmas-dl-btn xmas-dl-btn--mxl" href="${tr.mxlUrl}" download="${tr.mxlFilename || `${tr.id}.mxl`}" title="Download MusicXML (.mxl) score for AI agents">${t.mxlBtn}</a>` : ""}
+              <a class="xmas-dl-btn" href="${tr.url}" download="${tr.filename}">${t.dlBtn}</a>
+            </div>
           `;
           li.addEventListener("click", (ev) => {
             if (ev.target.closest(".xmas-dl-btn")) return;
@@ -565,14 +622,14 @@
         });
       });
 
-      fetch("./assets/audio/xmas-catalog.json?v=xmas16")
+      fetch("./assets/audio/xmas-catalog.json?v=xmas18")
         .then((r) => r.json())
         .then((data) => {
           catalog = data;
           tracks = data.tracks || [];
           const featIdx = tracks.findIndex((x) => x.featured);
           activeIdx = featIdx >= 0 ? featIdx : 0;
-          countBadge.textContent = `${tracks.length} FREE MP3`;
+          countBadge.textContent = `${tracks.length} MP3 + .MXL`;
           applyLang();
           selectTrack(activeIdx, false);
         })

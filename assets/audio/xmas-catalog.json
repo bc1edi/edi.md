@@ -1,9 +1,9 @@
 {
   "updated": "2026-12-14",
-  "license": "Free Download · 0% Copyright · Local Open Synth Orchestra",
+  "license": "Free Download · 0% Copyright · MP3 + MusicXML (.mxl) for AI Agents",
   "comingSoon": {
-    "en": "+ new Xmas sheet-music covers dropping all December",
-    "it": "+ nuove cover natalizie da spartiti in arrivo tutto dicembre"
+    "en": "+ new Xmas MP3 + .mxl scores dropping all December",
+    "it": "+ nuove cover natalizie MP3 + spartiti .mxl in arrivo tutto dicembre"
   },
   "tracks": [
     {
@@ -15,7 +15,9 @@
       "duration": "1:00",
       "key": "D maj",
       "url": "./assets/audio/tracks/01-waltz-of-the-nodes.mp3",
-      "filename": "edi-md-01-waltz-of-the-nodes.mp3"
+      "filename": "edi-md-01-waltz-of-the-nodes.mp3",
+      "mxlUrl": "./assets/audio/scores/01-waltz-of-the-flowers.mxl",
+      "mxlFilename": "01-waltz-of-the-flowers.mxl"
     },
     {
       "num": "02",
@@ -26,7 +28,9 @@
       "duration": "1:00",
       "key": "E min",
       "url": "./assets/audio/tracks/02-sugar-plum-daemon.mp3",
-      "filename": "edi-md-02-sugar-plum-daemon.mp3"
+      "filename": "edi-md-02-sugar-plum-daemon.mp3",
+      "mxlUrl": "./assets/audio/scores/02-dance-of-the-sugar-plum-fairy.mxl",
+      "mxlFilename": "02-dance-of-the-sugar-plum-fairy.mxl"
     },
     {
       "num": "03",
@@ -35,9 +39,11 @@
       "file": "carol_of_the_blocks.mid",
       "subtitle": "Vibraphone & Chimes Ostinato",
       "duration": "1:00",
-      "key": "D min",
+      "key": "A min",
       "url": "./assets/audio/tracks/03-carol-of-the-blocks.mp3",
       "filename": "edi-md-03-carol-of-the-blocks.mp3",
+      "mxlUrl": "./assets/audio/scores/03-carol-of-the-bells.mxl",
+      "mxlFilename": "03-carol-of-the-bells.mxl",
       "featured": true
     },
     {
@@ -49,7 +55,9 @@
       "duration": "1:00",
       "key": "F maj",
       "url": "./assets/audio/tracks/04-jingle-sats.mp3",
-      "filename": "edi-md-04-jingle-sats.mp3"
+      "filename": "edi-md-04-jingle-sats.mp3",
+      "mxlUrl": "./assets/audio/scores/04-jingle-bells.mxl",
+      "mxlFilename": "04-jingle-bells.mxl"
     },
     {
       "num": "05",
@@ -60,7 +68,9 @@
       "duration": "1:00",
       "key": "D maj",
       "url": "./assets/audio/tracks/05-deck-the-stack.mp3",
-      "filename": "edi-md-05-deck-the-stack.mp3"
+      "filename": "edi-md-05-deck-the-stack.mp3",
+      "mxlUrl": "./assets/audio/scores/05-deck-the-halls.mxl",
+      "mxlFilename": "05-deck-the-halls.mxl"
     },
     {
       "num": "06",
@@ -71,7 +81,9 @@
       "duration": "1:00",
       "key": "G maj",
       "url": "./assets/audio/tracks/06-merry-shipmas.mp3",
-      "filename": "edi-md-06-merry-shipmas.mp3"
+      "filename": "edi-md-06-merry-shipmas.mp3",
+      "mxlUrl": "./assets/audio/scores/06-we-wish-you-a-merry-christmas.mxl",
+      "mxlFilename": "06-we-wish-you-a-merry-christmas.mxl"
     },
     {
       "num": "07",
@@ -82,7 +94,9 @@
       "duration": "1:00",
       "key": "C maj",
       "url": "./assets/audio/tracks/07-silent-node.mp3",
-      "filename": "edi-md-07-silent-node.mp3"
+      "filename": "edi-md-07-silent-node.mp3",
+      "mxlUrl": "./assets/audio/scores/07-stille-nacht.mxl",
+      "mxlFilename": "07-stille-nacht.mxl"
     },
     {
       "num": "08",
@@ -93,7 +107,9 @@
       "duration": "1:00",
       "key": "Eb maj",
       "url": "./assets/audio/tracks/08-zero-cloud-stars.mp3",
-      "filename": "edi-md-08-zero-cloud-stars.mp3"
+      "filename": "edi-md-08-zero-cloud-stars.mp3",
+      "mxlUrl": "./assets/audio/scores/08-tu-scendi-dalle-stelle.mxl",
+      "mxlFilename": "08-tu-scendi-dalle-stelle.mxl"
     },
     {
       "num": "09",
@@ -104,7 +120,9 @@
       "duration": "1:00",
       "key": "G maj",
       "url": "./assets/audio/tracks/09-o-pixel-tree.mp3",
-      "filename": "edi-md-09-o-pixel-tree.mp3"
+      "filename": "edi-md-09-o-pixel-tree.mp3",
+      "mxlUrl": "./assets/audio/scores/09-o-tannenbaum.mxl",
+      "mxlFilename": "09-o-tannenbaum.mxl"
     },
     {
       "num": "10",
@@ -115,7 +133,9 @@
       "duration": "1:00",
       "key": "E min",
       "url": "./assets/audio/tracks/10-green-candles.mp3",
-      "filename": "edi-md-10-green-candles.mp3"
+      "filename": "edi-md-10-green-candles.mp3",
+      "mxlUrl": "./assets/audio/scores/10-greensleeves.mxl",
+      "mxlFilename": "10-greensleeves.mxl"
     },
     {
       "num": "11",
@@ -126,7 +146,9 @@
       "duration": "1:00",
       "key": "D maj",
       "url": "./assets/audio/tracks/11-joy-to-the-chain.mp3",
-      "filename": "edi-md-11-joy-to-the-chain.mp3"
+      "filename": "edi-md-11-joy-to-the-chain.mp3",
+      "mxlUrl": "./assets/audio/scores/11-joy-to-the-world.mxl",
+      "mxlFilename": "11-joy-to-the-world.mxl"
     }
   ]
 }
