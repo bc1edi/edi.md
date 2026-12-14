@@ -3693,10 +3693,21 @@ main {
   border-color: var(--ink);
 }
 
+.xmas-tree-hint__dots[hidden] {
+  display: none;
+}
+
 .xmas-tree-hint.is-unlocked {
-  background: var(--ink);
-  color: #B6F23C;
-  box-shadow: 3px 3px 0 var(--accent);
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  min-width: 0;
+  width: max-content;
+  right: 6px;
+}
+
+.xmas-tree-hint.is-unlocked::after {
+  right: 22px;
 }
 
 .xmas-tree-hint.is-unlocked .xmas-tree-hint__dots i.is-lit {
@@ -3709,21 +3720,41 @@ main {
   50% { transform: translateY(-4px); }
 }
 
+@media (max-width: 47.99rem) {
+  .xmas-tree-hint {
+    bottom: calc(100% + 7px);
+    right: -2px;
+    width: max-content;
+    font-size: 10.5px;
+    padding: 4px 7px;
+  }
+  .xmas-tree-hint.is-unlocked {
+    right: 6px;
+  }
+}
+
 @media (min-width: 48rem) {
   .xmas-tree-hint {
     right: 4px;
+    width: max-content;
     font-size: 12px;
     padding: 5px 9px;
   }
   .xmas-tree-hint::after {
     right: 36px;
   }
+  .xmas-tree-hint.is-unlocked {
+    right: 16px;
+  }
+  .xmas-tree-hint.is-unlocked::after {
+    right: 24px;
+  }
 }
 
 /* ── 3-Tap Secret Clickable Pixel Gift Beside Hero Tree ───────────────── */
 .xmas-hero-gift {
   position: absolute;
-  right: 5.55rem;
+  right: 5.9rem;
   bottom: 0;
   width: 52px;
   height: 52px;
@@ -3799,7 +3830,7 @@ main {
 
 @media (min-width: 48rem) {
   .xmas-hero-gift {
-    right: 8.65rem;
+    right: 9.1rem;
     width: 68px;
     height: 68px;
   }

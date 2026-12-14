@@ -666,32 +666,47 @@
       });
     });
 
-    // Returning visitors who previously enabled audio unlock cleanly on first gesture
+    // Auto-start music immediately on page open (unless user explicitly muted);
+    // if browser autoplay policy suspends AudioContext on cold load, unlock on first gesture!
     let savedAudioPref = null;
     try {
       savedAudioPref = window.localStorage.getItem("edimd-xmas-audio");
     } catch {}
-    if (savedAudioPref === "on") {
-      const unlockOnce = (e) => {
-        if (
-          e.target &&
-          e.target.closest &&
-          (e.target.closest("[data-audio-toggle]") ||
-            e.target.closest("[data-audio-cue]") ||
-            e.target.closest("[data-xmas-tree]") ||
-            e.target.closest("[data-track-next]"))
-        ) {
-          return;
-        }
-        window.removeEventListener("pointerdown", unlockOnce, true);
-        window.removeEventListener("keydown", unlockOnce, true);
-        if (!a.isEnabled()) {
-          audioCueDismissed = true;
-          a.enable();
-        }
+    if (savedAudioPref !== "off") {
+      const attachFirstGestureUnlock = () => {
+        const unlockOnce = (e) => {
+          if (
+            e.target &&
+            e.target.closest &&
+            (e.target.closest("[data-audio-toggle]") ||
+              e.target.closest("[data-audio-cue]") ||
+              e.target.closest("[data-xmas-tree]") ||
+              e.target.closest("[data-track-next]"))
+          ) {
+            return;
+          }
+          window.removeEventListener("pointerdown", unlockOnce, true);
+          window.removeEventListener("keydown", unlockOnce, true);
+          if (!a.isEnabled()) {
+            audioCueDismissed = true;
+            a.enable(false);
+          }
+        };
+        window.addEventListener("pointerdown", unlockOnce, { capture: true, passive: true });
+        window.addEventListener("keydown", unlockOnce, { capture: true, passive: true });
       };
-      window.addEventListener("pointerdown", unlockOnce, { capture: true, passive: true });
-      window.addEventListener("keydown", unlockOnce, { capture: true, passive: true });
+      if (typeof a.tryAutoplay === "function") {
+        a.tryAutoplay().then((started) => {
+          if (started) {
+            audioCueDismissed = true;
+            syncAudioUI(true);
+          } else {
+            attachFirstGestureUnlock();
+          }
+        });
+      } else {
+        attachFirstGestureUnlock();
+      }
     }
   };
 
@@ -908,18 +923,21 @@
 
     if (treeHintEl) {
       treeHintEl.classList.toggle("is-unlocked", giftUnlocked);
-      treeHintEl.hidden = giftUnlocked;
+      treeHintEl.hidden = false;
     }
     if (treeHintTextEl) {
-      if (clamped === 0) {
-        treeHintTextEl.textContent = isIt ? "1/3 tocca per musica" : "1/3 tap for music";
+      if (giftUnlocked) {
+        treeHintTextEl.textContent = "TAP ↓";
+      } else if (clamped === 0) {
+        treeHintTextEl.textContent = isIt ? "TAP · 1/3 musica" : "TAP · 1/3 music";
       } else if (clamped === 1) {
-        treeHintTextEl.textContent = isIt ? "2/3 cambia brano" : "2/3 tap to skip song";
+        treeHintTextEl.textContent = isIt ? "TAP · 2/3 cambia" : "TAP · 2/3 skip";
       } else {
-        treeHintTextEl.textContent = isIt ? "3/3 regalo gratis" : "3/3 tap for free gift";
+        treeHintTextEl.textContent = isIt ? "TAP · 3/3 regalo" : "TAP · 3/3 gift";
       }
     }
     if (treeHintDotsEl) {
+      treeHintDotsEl.hidden = giftUnlocked;
       Array.from(treeHintDotsEl.children).forEach((dot, i) => {
         dot.classList.toggle("is-lit", i < clamped);
       });

@@ -536,6 +536,27 @@
         });
       };
 
+      let userPaused = false;
+      const tryPlayAudio = () => {
+        if (userPaused) return;
+        const p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            // Browser blocked cold autoplay: resume immediately on first tap/key anywhere
+            const unlock = (ev) => {
+              if (ev.target && ev.target.closest && ev.target.closest("#main-play-btn")) return;
+              window.removeEventListener("pointerdown", unlock, true);
+              window.removeEventListener("keydown", unlock, true);
+              if (!userPaused && audio.paused) {
+                audio.play().catch(() => {});
+              }
+            };
+            window.addEventListener("pointerdown", unlock, { capture: true, passive: true });
+            window.addEventListener("keydown", unlock, { capture: true, passive: true });
+          });
+        }
+      };
+
       const selectTrack = (idx, autoplay = true) => {
         if (!tracks[idx]) return;
         const same = idx === activeIdx && audio.src && audio.src.includes(tracks[idx].url.replace("./", ""));
@@ -547,9 +568,11 @@
         }
         if (autoplay) {
           if (same && !audio.paused) {
+            userPaused = true;
             audio.pause();
           } else {
-            audio.play().catch(() => {});
+            userPaused = false;
+            tryPlayAudio();
           }
         }
         syncNowBar();
@@ -590,8 +613,10 @@
         if (!audio.src && tracks[activeIdx]) {
           selectTrack(activeIdx, true);
         } else if (audio.paused) {
+          userPaused = false;
           audio.play().catch(() => {});
         } else {
+          userPaused = true;
           audio.pause();
         }
       });
@@ -622,7 +647,7 @@
         });
       });
 
-      fetch("./assets/audio/xmas-catalog.json?v=xmas19")
+      fetch("./assets/audio/xmas-catalog.json?v=xmas20")
         .then((r) => r.json())
         .then((data) => {
           catalog = data;
@@ -631,7 +656,7 @@
           activeIdx = featIdx >= 0 ? featIdx : 0;
           countBadge.textContent = `${tracks.length} MP3 + .MXL`;
           applyLang();
-          selectTrack(activeIdx, false);
+          selectTrack(activeIdx, true);
         })
         .catch(() => {
           listEl.innerHTML = '<li class="xmas-row"><span>Unable to load catalog.</span></li>';
