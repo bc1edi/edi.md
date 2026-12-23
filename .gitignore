@@ -5,3 +5,7 @@
 .swarm/
 .claude/settings.local.json
 .claude/skills/
+reel/
+__pycache__/
+*.pyc
+
