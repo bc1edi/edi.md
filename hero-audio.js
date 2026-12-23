@@ -606,29 +606,8 @@
     osc.stop(now + 0.04);
   };
 
-  const tryAutoplay = async () => {
-    try {
-      if (window.localStorage.getItem("edimd-xmas-audio") === "off") return false;
-    } catch {}
-    const c = ensureContext();
-    if (!c) return false;
-    try {
-      if (c.state === "suspended") {
-        await Promise.race([
-          c.resume(),
-          new Promise((r) => window.setTimeout(r, 180)),
-        ]);
-      }
-    } catch {}
-    if (c.state === "running") {
-      return enable(false);
-    }
-    return false;
-  };
-
   window.EdiXmasAudio = {
     enable,
-    tryAutoplay,
     disable,
     toggle,
     nextTrack,

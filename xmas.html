@@ -538,44 +538,26 @@
         });
       };
 
-      let userPaused = false;
-      const tryPlayAudio = () => {
-        if (userPaused) return;
-        const p = audio.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(() => {
-            // Browser blocked cold autoplay: resume immediately on first tap/key anywhere
-            const unlock = (ev) => {
-              if (ev.target && ev.target.closest && ev.target.closest("#main-play-btn")) return;
-              window.removeEventListener("pointerdown", unlock, true);
-              window.removeEventListener("keydown", unlock, true);
-              if (!userPaused && audio.paused) {
-                audio.play().catch(() => {});
-              }
-            };
-            window.addEventListener("pointerdown", unlock, { capture: true, passive: true });
-            window.addEventListener("keydown", unlock, { capture: true, passive: true });
-          });
-        }
-      };
+      const isTrackLoaded = (idx) =>
+        Boolean(audio.src) && audio.src.includes(tracks[idx].url.replace("./", ""));
 
-      const selectTrack = (idx, autoplay = true) => {
+      const selectTrack = (idx, shouldPlay) => {
         if (!tracks[idx]) return;
-        const same = idx === activeIdx && audio.src && audio.src.includes(tracks[idx].url.replace("./", ""));
+        const isSameLoadedTrack = idx === activeIdx && isTrackLoaded(idx);
         activeIdx = idx;
-        if (!same) {
-          audio.src = tracks[idx].url;
-          seekFill.style.width = "0%";
-          nowTime.textContent = `0:00 / ${tracks[idx].duration}`;
+        if (!shouldPlay) {
+          syncNowBar();
+          return;
         }
-        if (autoplay) {
-          if (same && !audio.paused) {
-            userPaused = true;
-            audio.pause();
-          } else {
-            userPaused = false;
-            tryPlayAudio();
+        if (isSameLoadedTrack && !audio.paused) {
+          audio.pause();
+        } else {
+          if (!isSameLoadedTrack) {
+            audio.src = tracks[idx].url;
+            seekFill.style.width = "0%";
+            nowTime.textContent = `0:00 / ${tracks[idx].duration}`;
           }
+          audio.play().catch(() => {});
         }
         syncNowBar();
       };
@@ -611,17 +593,7 @@
         syncNowBar();
       };
 
-      mainPlayBtn.addEventListener("click", () => {
-        if (!audio.src && tracks[activeIdx]) {
-          selectTrack(activeIdx, true);
-        } else if (audio.paused) {
-          userPaused = false;
-          audio.play().catch(() => {});
-        } else {
-          userPaused = true;
-          audio.pause();
-        }
-      });
+      mainPlayBtn.addEventListener("click", () => selectTrack(activeIdx, true));
 
       seekBar.addEventListener("click", (ev) => {
         if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
@@ -658,7 +630,7 @@
           activeIdx = featIdx >= 0 ? featIdx : 0;
           countBadge.textContent = `${tracks.length} MP3 + .MXL`;
           applyLang();
-          selectTrack(activeIdx, true);
+          selectTrack(activeIdx, false);
         })
         .catch(() => {
           listEl.innerHTML = '<li class="xmas-row"><span>Unable to load catalog.</span></li>';

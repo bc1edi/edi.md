@@ -559,7 +559,7 @@
     });
   });
 
-  /* ── 0b. Christmas Edition Audio Toggle, Track Toast & First-Tap Unlock */
+  /* ── 0b. Christmas Edition Audio Toggle & Track Toast */
   const audioToggleBtns = Array.from(document.querySelectorAll("[data-audio-toggle]"));
   const audioCueBtn = document.querySelector("[data-audio-cue]");
   const trackToastEl = document.getElementById("xmas-track-toast");
@@ -666,48 +666,6 @@
       });
     });
 
-    // Auto-start music immediately on page open (unless user explicitly muted);
-    // if browser autoplay policy suspends AudioContext on cold load, unlock on first gesture!
-    let savedAudioPref = null;
-    try {
-      savedAudioPref = window.localStorage.getItem("edimd-xmas-audio");
-    } catch {}
-    if (savedAudioPref !== "off") {
-      const attachFirstGestureUnlock = () => {
-        const unlockOnce = (e) => {
-          if (
-            e.target &&
-            e.target.closest &&
-            (e.target.closest("[data-audio-toggle]") ||
-              e.target.closest("[data-audio-cue]") ||
-              e.target.closest("[data-xmas-tree]") ||
-              e.target.closest("[data-track-next]"))
-          ) {
-            return;
-          }
-          window.removeEventListener("pointerdown", unlockOnce, true);
-          window.removeEventListener("keydown", unlockOnce, true);
-          if (!a.isEnabled()) {
-            audioCueDismissed = true;
-            a.enable(false);
-          }
-        };
-        window.addEventListener("pointerdown", unlockOnce, { capture: true, passive: true });
-        window.addEventListener("keydown", unlockOnce, { capture: true, passive: true });
-      };
-      if (typeof a.tryAutoplay === "function") {
-        a.tryAutoplay().then((started) => {
-          if (started) {
-            audioCueDismissed = true;
-            syncAudioUI(true);
-          } else {
-            attachFirstGestureUnlock();
-          }
-        });
-      } else {
-        attachFirstGestureUnlock();
-      }
-    }
   };
 
   initAudioControls();
