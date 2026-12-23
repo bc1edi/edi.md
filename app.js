@@ -13,6 +13,7 @@
         skills: "skills",
         process: "workflow",
         contacts: "contact",
+        xmas: "free xmas MP3 ↓",
       },
       cta: {
         talk: "let's talk!",
@@ -185,7 +186,6 @@
         sayHi: "say hi",
         top: "back to top ↑",
         copy: "© 2026 edi.md — personal lab orchestrated with AI agents",
-        tech: "Pixelify Sans · Montserrat · edi.md palette (#f7f7f4 / #26251e / #f54e00)",
       },
       mascotReplies: [
         "ho ho hodl!",
@@ -207,6 +207,7 @@
         skills: "competenze",
         process: "metodo",
         contacts: "contatti",
+        xmas: "MP3 di Natale gratis ↓",
       },
       cta: {
         talk: "parliamone!",
@@ -379,7 +380,6 @@
         sayHi: "saluta",
         top: "torna su ↑",
         copy: "© 2026 edi.md — laboratorio personale orchestrato con agenti AI",
-        tech: "Pixelify Sans · Montserrat · palette edi.md (#f7f7f4 / #26251e / #f54e00)",
       },
       mascotReplies: [
         "ho ho hodl!",

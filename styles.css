@@ -539,6 +539,11 @@ main {
   color: var(--accent-deep);
 }
 
+.mobile-menu__link--xmas {
+  font-size: 1.25rem;
+  color: var(--accent-deep);
+}
+
 .mobile-menu__bottom {
   margin-top: 2rem;
   display: flex;
