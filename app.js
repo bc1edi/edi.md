@@ -1025,6 +1025,24 @@
     };
     window.addEventListener("hero-snow-ready", initSnowEngine);
 
+    const importSnowEngine = () => {
+      import("./hero-snow-three.js?v=xmas21").catch(() => {});
+    };
+    const scheduleSnowEngineImport = () => {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(importSnowEngine, { timeout: 2000 });
+      } else {
+        window.setTimeout(importSnowEngine, 600);
+      }
+    };
+    if (!prefersReducedMotion && heroSnowCanvas) {
+      if (document.readyState === "complete") {
+        scheduleSnowEngineImport();
+      } else {
+        window.addEventListener("load", scheduleSnowEngineImport, { once: true });
+      }
+    }
+
     const SPRITE_SPEC = {
       stand: { src: "./assets/sprites/edi-stand.png", frames: 1, w: 45, h: 86 },
       walk: { src: "./assets/sprites/edi-walk.png", frames: 8, w: 55, h: 87 },
@@ -4758,14 +4776,7 @@
 
     const applyMotionPreference = (reduced) => {
       clips.forEach((clip) => {
-        if (reduced) {
-          clip.wantsToPlay = false;
-          clip.video.removeAttribute("autoplay");
-          clip.video.pause();
-        } else {
-          clip.wantsToPlay = true;
-          clip.video.setAttribute("autoplay", "");
-        }
+        clip.wantsToPlay = !reduced;
         updateClipButtonUI(clip, currentLang);
         syncClipPlayback(clip);
       });
