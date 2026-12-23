@@ -82,7 +82,7 @@ body {
 
 ::selection {
   background-color: var(--accent);
-  color: var(--ink);
+  color: var(--ink-strong);
 }
 
 img,
@@ -241,7 +241,9 @@ main {
 .pixel-btn--sm {
   height: 2.5rem;
   padding-inline: 1rem;
-  font-size: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
   gap: 0.5rem;
 }
 
@@ -383,6 +385,13 @@ main {
   color: var(--ink);
 }
 
+.nav-link::before,
+.hero-scroll-cue::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem -0.5rem;
+}
+
 .nav-link::after {
   content: "";
   position: absolute;
@@ -429,7 +438,8 @@ main {
   align-items: center;
   justify-content: center;
   padding: 0.4375rem 0.625rem;
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 0.875rem;
   line-height: 1;
   cursor: pointer;
@@ -567,7 +577,7 @@ main {
   border-bottom: 2px solid var(--ink);
   padding: 0.5rem 0.75rem;
   background-color: var(--accent);
-  color: var(--ink);
+  color: var(--ink-strong);
 }
 
 .retro-window__bar--ink {
@@ -580,7 +590,8 @@ main {
   min-width: 0;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 0.875rem;
 }
 
@@ -764,7 +775,8 @@ main {
   border: 2px solid var(--ink);
   background-color: var(--cloud);
   padding: 0.375rem 0.75rem;
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 0.875rem;
   box-shadow: var(--shadow-pixel-sm);
   animation: pop-in 0.3s steps(3, end) both;
@@ -974,7 +986,7 @@ main {
 
 .hero-ctas .inline-cta.is-stepped {
   transform: translateY(3px);
-  color: var(--accent);
+  color: var(--accent-deep);
   text-decoration-color: var(--accent);
 }
 
@@ -1012,6 +1024,22 @@ main {
 @media (min-width: 48rem) {
   .hero-ctas {
     margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .hero-center {
+    z-index: auto;
+  }
+
+  .hero-ctas {
+    position: relative;
+    z-index: 5;
+  }
+
+  .hero-ctas .inline-cta {
+    background-color: var(--paper);
+    padding-inline: 0.25rem;
   }
 }
 
@@ -1167,7 +1195,8 @@ main {
   background-color: var(--cloud);
   color: var(--ink);
   padding: 0.25rem 0.55rem;
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 0.75rem;
   box-shadow: var(--shadow-pixel-sm);
 }
@@ -1225,10 +1254,12 @@ main {
 }
 
 .hero-scroll-cue {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 0.875rem;
   text-transform: lowercase;
 }
@@ -1243,6 +1274,7 @@ main {
 /* ── About Section (Word-lit + Stats) ──────────────────────────────────── */
 .about {
   position: relative;
+  isolation: isolate;
   overflow-x: clip;
   padding-block: 6rem;
 }
@@ -1256,9 +1288,11 @@ main {
 .about-star-tl {
   pointer-events: none;
   position: absolute;
+  z-index: -1;
   top: 2.5rem;
   left: -3rem;
   width: 9rem;
+  opacity: 0.35;
 }
 
 @media (min-width: 48rem) {
@@ -1272,9 +1306,18 @@ main {
 .about-star-br {
   pointer-events: none;
   position: absolute;
+  z-index: -1;
   right: -5rem;
   bottom: -7rem;
   width: 16rem;
+  opacity: 0.35;
+}
+
+@media (min-width: 64rem) {
+  .about-star-tl,
+  .about-star-br {
+    opacity: 1;
+  }
 }
 
 @media (min-width: 48rem) {
@@ -1298,11 +1341,12 @@ main {
 }
 
 .word-lit {
-  text-align: center;
-  font-size: 1.05rem;
-  line-height: 1.5;
+  max-width: 48rem;
+  margin-inline: auto;
+  text-align: left;
+  font-size: 1.125rem;
+  line-height: 1.55;
   font-weight: 700;
-  text-transform: uppercase;
   --lit: 0;
 }
 
@@ -1320,6 +1364,7 @@ main {
 
 .word-lit__word--hi {
   background-color: var(--accent);
+  color: var(--ink-strong);
   padding-inline: 0.25rem;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -1798,8 +1843,7 @@ main {
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  opacity: 0.7;
+  color: var(--ink-strong);
 }
 
 @media (min-width: 48rem) {
@@ -1860,10 +1904,9 @@ main {
 .accordion-name {
   display: block;
   font-family: var(--font-heading);
-  font-size: clamp(1.65rem, 5vw, 3.5rem);
+  font-size: clamp(1.4rem, 5.6vw, 3.5rem);
   line-height: 0.95;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  overflow-wrap: break-word;
   transition: transform 0.2s steps(3, end);
 }
 
@@ -1888,8 +1931,7 @@ main {
   font-size: 0.875rem;
   line-height: 1.55;
   font-weight: 600;
-  color: var(--ink);
-  opacity: 0.88;
+  color: var(--ink-strong);
 }
 
 @media (min-width: 48rem) {
@@ -1975,7 +2017,8 @@ main {
 }
 
 .project-detail__label {
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -2000,7 +2043,8 @@ main {
   border: 2px solid var(--ink);
   background-color: var(--cloud);
   padding: 0.25rem 0.625rem;
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 0.875rem;
   box-shadow: var(--shadow-pixel-sm);
 }
@@ -2188,7 +2232,8 @@ main {
 }
 
 .skill-card__label {
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 0.8125rem;
   line-height: 1;
   letter-spacing: 0.03em;
@@ -2201,8 +2246,9 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 0.3125rem;
-  height: 1.375rem;
-  padding: 0 0.375rem;
+  height: 1.75rem;
+  min-width: 2rem;
+  padding: 0 0.5rem;
   flex-shrink: 0;
   cursor: pointer;
   border: 1px solid rgba(247, 247, 244, 0.32);
@@ -2580,7 +2626,7 @@ main {
 }
 
 .pixel-input::placeholder {
-  color: rgba(20, 20, 20, 0.42);
+  color: var(--muted-foreground);
 }
 
 .pixel-input:focus {
@@ -2614,7 +2660,8 @@ main {
   border: 2px solid var(--ink);
   background-color: var(--cloud);
   padding: 0.5rem 0.875rem;
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 0.9375rem;
   box-shadow: var(--shadow-pixel-sm);
   transition: background-color 0.15s steps(2, end), color 0.15s steps(2, end), translate 0.15s steps(2, end);
@@ -2745,6 +2792,8 @@ main {
 }
 
 .footer-link {
+  display: inline-block;
+  padding-block: 0.25rem;
   font-size: 0.875rem;
   font-weight: 600;
   color: rgba(247, 247, 244, 0.82);
@@ -2784,7 +2833,8 @@ main {
   gap: 0.5rem;
   border: 2px solid var(--paper);
   padding: 0.5rem 0.875rem;
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 0.9375rem;
   color: var(--paper);
   transition: background-color 0.15s steps(2, end), color 0.15s steps(2, end);
@@ -3353,6 +3403,7 @@ main {
 
 .xmas-tree-btn--header {
   width: 28px;
+  flex-shrink: 0;
   height: 34px;
   padding: 1px;
 }
@@ -3511,7 +3562,7 @@ main {
 
 .audio-toggle[aria-pressed="true"] {
   background-color: var(--accent);
-  color: var(--ink);
+  color: var(--ink-strong);
 }
 
 .audio-toggle__icon {
@@ -3559,7 +3610,7 @@ main {
   align-items: center;
   gap: 0.4rem;
   padding: 0.32rem 0.62rem;
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 700;
   line-height: 1;
@@ -3609,7 +3660,7 @@ main {
 
 .xmas-track-toast__bar {
   padding: 0.34rem 0.5rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .xmas-track-toast__next {
@@ -3619,7 +3670,7 @@ main {
 
 .xmas-track-toast__next:hover {
   background-color: var(--accent);
-  color: var(--ink);
+  color: var(--ink-strong);
 }
 
 .xmas-track-toast__body {
@@ -3637,7 +3688,7 @@ main {
   background-color: #f0efe9;
   color: var(--ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-align: center;
   letter-spacing: 0.02em;
@@ -3665,7 +3716,7 @@ main {
 
 .xmas-track-toast__dl:hover {
   background-color: var(--accent);
-  color: #ffffff;
+  color: var(--ink-strong);
 }
 
 /* ── Hero Tree Tap-×3 Indicator Badge ─────────────────────────────────── */
@@ -3682,7 +3733,7 @@ main {
   border: 2px solid var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
@@ -3763,7 +3814,7 @@ main {
     bottom: calc(100% + 7px);
     right: -2px;
     width: max-content;
-    font-size: 10.5px;
+    font-size: 12px;
     padding: 4px 7px;
   }
   .xmas-tree-hint.is-unlocked {
@@ -3846,7 +3897,7 @@ main {
   border: 2px solid var(--ink);
   box-shadow: 3px 3px 0 var(--accent);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
@@ -3910,7 +3961,7 @@ main {
 
 .xmas-track-toast__sub {
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--muted-foreground);
 }
