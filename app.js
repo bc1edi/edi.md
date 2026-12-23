@@ -3,7 +3,7 @@
 
   const I18N = {
     en: {
-      metaTitle: "edi.md — Vibecoder, Orchestrator, Enthusiast",
+      metaTitle: "Edi — Vibecoder, Orchestrator, Enthusiast",
       metaDesc: "I build digital products with code, AI agents, and human direction. Explore Edi's projects across vibecoding, automation, and Bitcoin.",
       skipLink: "Skip to content",
       brandAria: "edi.md, back to top",
@@ -197,7 +197,7 @@
       mascotLivePrefix: "Edi:",
     },
     it: {
-      metaTitle: "edi.md — Vibecoder, Orchestrator, Enthusiast",
+      metaTitle: "Edi — Vibecoder, Orchestrator, Enthusiast",
       metaDesc: "Creo prodotti digitali con codice, agenti AI e una direzione umana. Esplora i progetti di Edi tra vibecoding, automazione e Bitcoin.",
       skipLink: "Salta al contenuto",
       brandAria: "edi.md, torna all'inizio",
