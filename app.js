@@ -707,9 +707,15 @@
       (previewItPopup || (!savedLang && !promptDismissed && !queryLang && isLikelyInItaly()));
 
     if (shouldShowPopup) {
-      window.setTimeout(() => {
+      const revealPopup = () => {
         if (currentLang === "en") langPopup.hidden = false;
-      }, 900);
+      };
+      const isNarrowScreen = window.matchMedia("(max-width: 39.99rem)").matches;
+      if (isNarrowScreen) {
+        window.addEventListener("scroll", revealPopup, { once: true, passive: true });
+      } else {
+        window.setTimeout(revealPopup, 900);
+      }
     }
   }
 
